@@ -1,0 +1,225 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "Academy English Quest (Offline HTML5/PWA)",
+  "art_direction": "Hades / Arcane stylized 2D fantasy RPG, midnight-navy + cyan + molten-gold, tone anchored to age 12, zero official IP",
+  "totals": {
+    "static_webp": 140,
+    "animations_mp4": 28,
+    "grand_total": 168
+  },
+  "directory_convention": {
+    "images": "assets/img/",
+    "animations": "assets/anim/",
+    "audio_en_gb": "assets/audio/"
+  },
+  "cache_policy": {
+    "v1_core": "Pre-cached by Service Worker on first open for 100% airplane-mode offline play.",
+    "lazy_season2": "Cached on demand when player unlocks Season 2, late-stage PvP, or high-tier cosmetics."
+  },
+  "assets": {
+    "maps": [
+      { "file": "map-world.webp", "tier": "v1_core", "role": "Season 1 Overworld Progression Map (9:16)" },
+      { "file": "map-world-outer.webp", "tier": "lazy_season2", "role": "Season 2 Outer Realms Map (9:16)" }
+    ],
+    "backgrounds": [
+      { "file": "bg-home.webp", "tier": "v1_core", "role": "Title / Home Screen (9:16)" },
+      { "file": "bg-battle.webp", "tier": "v1_core", "role": "Chapter 1 Courtyard Battle Arena (9:16)" },
+      { "file": "bg-boss.webp", "tier": "v1_core", "role": "Chapter 1 Storm Observatory Boss Arena (9:16)" },
+      { "file": "bg-library.webp", "tier": "v1_core", "role": "Grammar Trial Archive Library (9:16)" },
+      { "file": "bg-sanctum.webp", "tier": "v1_core", "role": "Diagnostic & House Sorting Sanctum (9:16)" },
+      { "file": "bg-forge.webp", "tier": "lazy_season2", "role": "Chapter 3 Magma Forge Arena (9:16)" },
+      { "file": "bg-glacier.webp", "tier": "lazy_season2", "role": "Chapter 4 Aurora Glacier Arena (9:16)" },
+      { "file": "bg-pvp-arena.webp", "tier": "lazy_season2", "role": "Late-Stage Sibling PvP Colosseum (9:16)" },
+      { "file": "bg-sunken-ruins.webp", "tier": "lazy_season2", "role": "Season 2 Sunken Astral Ruins (9:16)" },
+      { "file": "bg-sky-shipyard.webp", "tier": "lazy_season2", "role": "Season 2 Celestial Sky-Dock (9:16)" },
+      { "file": "bg-clockwork-tower.webp", "tier": "lazy_season2", "role": "Season 2 Infinite Clocktower (9:16)" },
+      { "file": "bg-nebula-throne.webp", "tier": "lazy_season2", "role": "Season 2 Final Boss Nebula Throne (9:16)" }
+    ],
+    "house_hubs": [
+      { "file": "bg-house-storm.webp", "tier": "v1_core", "role": "Tempest Spire House Hub (9:16)" },
+      { "file": "bg-house-ember.webp", "tier": "v1_core", "role": "Ember Forge House Hub (9:16)" },
+      { "file": "bg-house-aegis.webp", "tier": "v1_core", "role": "Obsidian Aegis House Hub (9:16)" },
+      { "file": "bg-house-cipher.webp", "tier": "v1_core", "role": "Cipher Vault House Hub (9:16)" }
+    ],
+    "avatars": [
+      { "file": "avatar-ranger.webp", "tier": "v1_core", "unlock": "starter", "role": "Starter Hero A — Astral Ranger" },
+      { "file": "avatar-knight.webp", "tier": "v1_core", "unlock": "starter", "role": "Starter Hero B — Rune Forger" },
+      { "file": "avatar-weaver.webp", "tier": "v1_core", "unlock": "level_5", "role": "Evolved Hero C — Astral Weaver" },
+      { "file": "avatar-sentinel.webp", "tier": "v1_core", "unlock": "level_5", "role": "Evolved Hero D — Shadow Sentinel" },
+      { "file": "avatar-chronomancer.webp", "tier": "lazy_season2", "unlock": "level_15", "role": "Awakened Hero — Chrono Striker" },
+      { "file": "avatar-dragonrider.webp", "tier": "lazy_season2", "unlock": "level_15", "role": "Awakened Hero — Storm Lancer" },
+      { "file": "avatar-alchemist.webp", "tier": "lazy_season2", "unlock": "level_15", "role": "Awakened Hero — Arcane Alchemist" },
+      { "file": "avatar-blade.webp", "tier": "lazy_season2", "unlock": "level_15", "role": "Awakened Hero — Starlight Blade" }
+    ],
+    "npcs": [
+      { "file": "npc-mentor.webp", "tier": "v1_core", "role": "Tactical Mentor (Diagnostic & Leitner Tips)" },
+      { "file": "npc-smith.webp", "tier": "v1_core", "role": "Rune Blacksmith (Armory & Loot)" },
+      { "file": "npc-oracle.webp", "tier": "v1_core", "role": "Celestial Archivist (Daily Streak & Quests)" }
+    ],
+    "enemies": [
+      { "file": "enemy-1-wraith.webp", "tier": "v1_core", "rank": "mob_t1", "role": "Ink Wraith" },
+      { "file": "enemy-2-gargoyle.webp", "tier": "v1_core", "rank": "mob_t2", "role": "Clockwork Gargoyle" },
+      { "file": "enemy-3-drake.webp", "tier": "v1_core", "rank": "miniboss", "role": "Storm Wyvern" },
+      { "file": "enemy-4-boss.webp", "tier": "v1_core", "rank": "boss_ch1", "role": "The Void Archivist (Ch.1 Boss)" },
+      { "file": "enemy-5-golem.webp", "tier": "v1_core", "rank": "mob_t2", "role": "Rune Golem" },
+      { "file": "enemy-6-serpent.webp", "tier": "v1_core", "rank": "mob_t2", "role": "Astral Serpent" },
+      { "file": "enemy-7-knight.webp", "tier": "v1_core", "rank": "miniboss", "role": "Eclipse Knight" },
+      { "file": "enemy-8-titan.webp", "tier": "v1_core", "rank": "boss_ch2", "role": "Chronos Titan (Ch.2 Boss)" },
+      { "file": "enemy-9-phoenix.webp", "tier": "lazy_season2", "rank": "miniboss", "role": "Void Phoenix" },
+      { "file": "enemy-10-leviathan.webp", "tier": "lazy_season2", "rank": "boss_ch3", "role": "Abyssal Leviathan" },
+      { "file": "enemy-11-kraken.webp", "tier": "lazy_season2", "rank": "boss_s2", "role": "Astral Kraken" },
+      { "file": "enemy-12-automaton.webp", "tier": "lazy_season2", "rank": "mob_t3", "role": "Clockwork Sentinel" },
+      { "file": "enemy-13-manticore.webp", "tier": "lazy_season2", "rank": "mob_t3", "role": "Storm Manticore" },
+      { "file": "enemy-14-hydra.webp", "tier": "lazy_season2", "rank": "miniboss", "role": "Crystal Hydra" },
+      { "file": "enemy-15-reaper.webp", "tier": "lazy_season2", "rank": "mob_t3", "role": "Chrono Wraith" },
+      { "file": "enemy-16-overlord.webp", "tier": "lazy_season2", "rank": "boss_final", "role": "Nebula Overlord (Season 2 Final Boss)" },
+      { "file": "enemy-17-mimic.webp", "tier": "v1_core", "rank": "mob_t1", "role": "Rune Mimic" },
+      { "file": "enemy-18-hound.webp", "tier": "v1_core", "rank": "mob_t1", "role": "Shadow Hound" },
+      { "file": "enemy-19-scarab.webp", "tier": "v1_core", "rank": "mob_t1", "role": "Obsidian Scarab" },
+      { "file": "enemy-20-phantom.webp", "tier": "v1_core", "rank": "mob_t2", "role": "Grimoire Phantom" }
+    ],
+    "companions": [
+      { "file": "pet-spark.webp", "tier": "v1_core", "unlock": "streak_3", "role": "Ember Drone" },
+      { "file": "pet-lynx.webp", "tier": "v1_core", "unlock": "streak_7", "role": "Astral Lynx" },
+      { "file": "pet-drakelet.webp", "tier": "v1_core", "unlock": "boss_ch1", "role": "Spark Wyvern" },
+      { "file": "pet-kestrel.webp", "tier": "v1_core", "unlock": "house_storm", "role": "Clockwork Kestrel" },
+      { "file": "pet-fox.webp", "tier": "v1_core", "unlock": "house_cipher", "role": "Cipher Fox" },
+      { "file": "pet-wolf.webp", "tier": "lazy_season2", "unlock": "ch4_clear", "role": "Frost Pup" },
+      { "file": "pet-finch.webp", "tier": "v1_core", "unlock": "house_ember", "role": "Ember Finch" },
+      { "file": "pet-tortoise.webp", "tier": "v1_core", "unlock": "house_aegis", "role": "Aegis Tortoise" }
+    ],
+    "gear": [
+      { "file": "gear-blade.webp", "tier": "v1_core", "slot": "weapon", "role": "Runic Blade" },
+      { "file": "gear-shield.webp", "tier": "v1_core", "slot": "offhand", "role": "Aether Shield" },
+      { "file": "gear-lantern.webp", "tier": "v1_core", "slot": "relic", "role": "Arcane Lantern" },
+      { "file": "gear-amulet.webp", "tier": "v1_core", "slot": "accessory", "role": "Storm Core Amulet" },
+      { "file": "gear-spear.webp", "tier": "lazy_season2", "slot": "weapon", "role": "Stormglass Spear" },
+      { "file": "gear-cloak.webp", "tier": "lazy_season2", "slot": "armor", "role": "Starweave Cloak" },
+      { "file": "gear-gauntlet.webp", "tier": "lazy_season2", "slot": "hands", "role": "Obsidian Gauntlet" },
+      { "file": "gear-circlet.webp", "tier": "lazy_season2", "slot": "head", "role": "Astral Circlet" },
+      { "file": "gear-bow.webp", "tier": "lazy_season2", "slot": "weapon", "role": "Astral Longbow" },
+      { "file": "gear-boots.webp", "tier": "lazy_season2", "slot": "feet", "role": "Tempest Greaves" },
+      { "file": "gear-ring.webp", "tier": "lazy_season2", "slot": "ring", "role": "Void Signet Ring" },
+      { "file": "gear-daggers.webp", "tier": "lazy_season2", "slot": "weapon", "role": "Twin Volt Daggers" }
+    ],
+    "items": [
+      { "file": "item-hint-prism.webp", "tier": "v1_core", "role": "Truth Prism (50/50 eliminate 2 choices)" },
+      { "file": "item-hourglass.webp", "tier": "v1_core", "role": "Star-Sand Hourglass (Streak Shield)" },
+      { "file": "item-audio-crystal.webp", "tier": "v1_core", "role": "Echo Crystal (Slow Audio Replay)" },
+      { "file": "item-potion.webp", "tier": "v1_core", "role": "Starlight Elixir (+1 HP)" }
+    ],
+    "houses": [
+      { "file": "house-storm.webp", "tier": "v1_core", "role": "Tempest Spire Crest" },
+      { "file": "house-ember.webp", "tier": "v1_core", "role": "Ember Forge Crest" },
+      { "file": "house-aegis.webp", "tier": "v1_core", "role": "Obsidian Aegis Crest" },
+      { "file": "house-cipher.webp", "tier": "v1_core", "role": "Cipher Vault Crest" }
+    ],
+    "ranks": [
+      { "file": "rank-1-bronze.webp", "tier": "v1_core", "role": "Tier 1 — Bronze Initiate (A1)" },
+      { "file": "rank-2-silver.webp", "tier": "v1_core", "role": "Tier 2 — Silver Adept (A2)" },
+      { "file": "rank-3-gold.webp", "tier": "v1_core", "role": "Tier 3 — Gold Vanguard (B1)" },
+      { "file": "rank-4-platinum.webp", "tier": "v1_core", "role": "Tier 4 — Platinum Archon (B2)" },
+      { "file": "rank-5-mythic.webp", "tier": "v1_core", "role": "Tier 5 — Mythic Legend (C1)" }
+    ],
+    "trophies": [
+      { "file": "trophy-first-victory.webp", "tier": "v1_core", "role": "First Victory" },
+      { "file": "trophy-streak-7.webp", "tier": "v1_core", "role": "7-Day Streak" },
+      { "file": "trophy-streak-30.webp", "tier": "lazy_season2", "role": "30-Day Streak" },
+      { "file": "trophy-flawless.webp", "tier": "v1_core", "role": "100% Flawless Battle" },
+      { "file": "trophy-comeback.webp", "tier": "v1_core", "role": "Leitner Comeback (20 Mistakes Cleared)" },
+      { "file": "trophy-speedrun.webp", "tier": "v1_core", "role": "Speedrun (<3 min Clear)" },
+      { "file": "trophy-vocab-master.webp", "tier": "v1_core", "role": "100 Words Mastered" },
+      { "file": "trophy-grammar-lord.webp", "tier": "v1_core", "role": "Grammar Boss Cleared" }
+    ],
+    "frames": [
+      { "file": "frame-bronze.webp", "tier": "v1_core", "unlock": "starter", "role": "Bronze Rune Frame" },
+      { "file": "frame-lightning.webp", "tier": "v1_core", "unlock": "streak_7", "role": "Lightning Frame" },
+      { "file": "frame-gold.webp", "tier": "v1_core", "unlock": "boss_ch1", "role": "Molten Gold Frame" },
+      { "file": "frame-cosmic.webp", "tier": "lazy_season2", "unlock": "boss_final", "role": "Cosmic Void Frame" }
+    ],
+    "banners": [
+      { "file": "banner-victory.webp", "tier": "v1_core", "role": "Victory Modal Header (16:9)" },
+      { "file": "banner-defeat.webp", "tier": "v1_core", "role": "Retry Modal Header (16:9)" },
+      { "file": "banner-boss-warning.webp", "tier": "v1_core", "role": "Boss Alert Banner (16:9)" },
+      { "file": "banner-diagnostic.webp", "tier": "v1_core", "role": "Diagnostic Gate Banner (16:9)" }
+    ],
+    "card_banners": [
+      { "file": "card-banner-storm.webp", "tier": "v1_core", "role": "Tempest Spire Profile Calling Card (16:9)" },
+      { "file": "card-banner-ember.webp", "tier": "v1_core", "role": "Ember Forge Profile Calling Card (16:9)" },
+      { "file": "card-banner-aegis.webp", "tier": "v1_core", "role": "Obsidian Aegis Profile Calling Card (16:9)" },
+      { "file": "card-banner-cipher.webp", "tier": "v1_core", "role": "Cipher Vault Profile Calling Card (16:9)" }
+    ],
+    "vfx": [
+      { "file": "vfx-slash-cyan.webp", "tier": "v1_core", "blend": "screen", "role": "Normal Correct Answer Slash" },
+      { "file": "vfx-lightning-strike.webp", "tier": "v1_core", "blend": "screen", "role": "3-Combo Critical Lightning" },
+      { "file": "vfx-nova-burst.webp", "tier": "v1_core", "blend": "screen", "role": "Boss Defeat Ultimate Burst" },
+      { "file": "vfx-heal-aura.webp", "tier": "v1_core", "blend": "screen", "role": "Potion Heal Effect" }
+    ],
+    "ui_core": [
+      { "file": "app-icon.webp", "tier": "v1_core", "role": "PWA Home Screen App Icon" },
+      { "file": "badge-levelup.webp", "tier": "v1_core", "role": "Level-Up Medal" },
+      { "file": "reward-chest.webp", "tier": "v1_core", "role": "Standard Session Reward Chest" },
+      { "file": "fx-streak.webp", "tier": "v1_core", "role": "Daily Streak Flame" },
+      { "file": "fx-combo.webp", "tier": "v1_core", "role": "Combo Strike Icon" },
+      { "file": "fx-shield-break.webp", "tier": "v1_core", "role": "Leitner Weakness Break Icon" },
+      { "file": "icon-shard.webp", "tier": "v1_core", "role": "Star Shard Currency HUD" },
+      { "file": "icon-xp-orb.webp", "tier": "v1_core", "role": "XP Orb HUD" },
+      { "file": "icon-hp-crystal.webp", "tier": "v1_core", "role": "HP Crystal HUD" },
+      { "file": "icon-mode-vocab.webp", "tier": "v1_core", "role": "Vocab Mode Icon" },
+      { "file": "icon-mode-grammar.webp", "tier": "v1_core", "role": "Grammar Mode Icon" },
+      { "file": "icon-mode-review.webp", "tier": "v1_core", "role": "Leitner Weakness Review Mode Icon" },
+      { "file": "ui-chest-legendary.webp", "tier": "v1_core", "role": "Legendary Closed Chest" },
+      { "file": "ui-chest-open.webp", "tier": "v1_core", "role": "Opened Chest Glow Frame" },
+      { "file": "ui-card-aura.webp", "tier": "v1_core", "role": "Epic Loot Card Glow Backdrop" },
+      { "file": "ui-locked-monolith.webp", "tier": "v1_core", "role": "Locked Collection Slot" },
+      { "file": "ui-daily-stamp.webp", "tier": "v1_core", "role": "14-Day Calendar Completion Stamp" },
+      { "file": "ui-pvp-clash.webp", "tier": "lazy_season2", "role": "Sibling PvP VS Clash Emblem" },
+      { "file": "nav-home.webp", "tier": "v1_core", "role": "Bottom Nav — Home" },
+      { "file": "nav-map.webp", "tier": "v1_core", "role": "Bottom Nav — World Map" },
+      { "file": "nav-battle.webp", "tier": "v1_core", "role": "Bottom Nav — Quick Battle" },
+      { "file": "nav-armory.webp", "tier": "v1_core", "role": "Bottom Nav — Armory & Pets" },
+      { "file": "nav-trophies.webp", "tier": "v1_core", "role": "Bottom Nav — Trophies & Profile" },
+      { "file": "node-current.webp", "tier": "v1_core", "role": "Map Node — Active Stage" },
+      { "file": "node-cleared.webp", "tier": "v1_core", "role": "Map Node — Cleared Stage" },
+      { "file": "node-boss.webp", "tier": "v1_core", "role": "Map Node — Boss Stage" },
+      { "file": "ui-btn-audio.webp", "tier": "v1_core", "role": "Audio Pronunciation Play Button" },
+      { "file": "ui-all-clear.webp", "tier": "v1_core", "role": "Leitner Pool Empty All-Clear State" },
+      { "file": "ui-offline-ready.webp", "tier": "v1_core", "role": "Offline Cached Ready Badge" },
+      { "file": "ui-parent-vault.webp", "tier": "v1_core", "role": "Hidden Parent Dashboard Entry Icon" },
+      { "file": "ui-panel-obsidian.webp", "tier": "v1_core", "role": "Question Card Dark Texture (16:9)" },
+      { "file": "ui-divider-rune.webp", "tier": "v1_core", "role": "Horizontal Section Divider (16:9)" },
+      { "file": "ui-splash-screen.webp", "tier": "v1_core", "role": "PWA Launch Splash Screen (9:16)" },
+      { "file": "ui-tutorial-banner.webp", "tier": "v1_core", "role": "First-Run Mentor Tutorial Header (16:9)" }
+    ],
+    "animations": [
+      { "file": "anim-splash.mp4", "tier": "v1_core", "source_img": "ui-splash-screen.webp", "role": "App Launch Intro" },
+      { "file": "anim-home.mp4", "tier": "v1_core", "source_img": "bg-home.webp", "role": "Home Screen Live Loop" },
+      { "file": "anim-diagnostic-gate.mp4", "tier": "v1_core", "source_img": "banner-diagnostic.webp", "role": "Diagnostic Gate Intro" },
+      { "file": "anim-npc-mentor.mp4", "tier": "v1_core", "source_img": "npc-mentor.webp", "role": "Mentor Dialogue Idle" },
+      { "file": "anim-chest-open.mp4", "tier": "v1_core", "source_img": "reward-chest.webp", "role": "Standard Chest Open" },
+      { "file": "anim-chest-legendary.mp4", "tier": "v1_core", "source_img": "ui-chest-legendary.webp", "role": "Legendary Chest Open" },
+      { "file": "anim-levelup.mp4", "tier": "v1_core", "source_img": "badge-levelup.webp", "role": "Level-Up Ceremony" },
+      { "file": "anim-streak.mp4", "tier": "v1_core", "source_img": "fx-streak.webp", "role": "Daily Streak Flame Loop" },
+      { "file": "anim-victory.mp4", "tier": "v1_core", "source_img": "banner-victory.webp", "role": "Victory Banner Loop" },
+      { "file": "anim-defeat.mp4", "tier": "v1_core", "source_img": "banner-defeat.webp", "role": "Retry Banner Loop" },
+      { "file": "anim-boss-warning.mp4", "tier": "v1_core", "source_img": "banner-boss-warning.webp", "role": "Boss Alert Rift" },
+      { "file": "anim-boss-drake.mp4", "tier": "v1_core", "source_img": "enemy-3-drake.webp", "role": "Storm Wyvern Idle" },
+      { "file": "anim-boss-void.mp4", "tier": "v1_core", "source_img": "enemy-4-boss.webp", "role": "Void Archivist Idle" },
+      { "file": "anim-boss-titan.mp4", "tier": "v1_core", "source_img": "enemy-8-titan.webp", "role": "Chronos Titan Idle" },
+      { "file": "anim-avatar-ranger.mp4", "tier": "v1_core", "source_img": "avatar-ranger.webp", "role": "Starter Hero A Idle" },
+      { "file": "anim-avatar-knight.mp4", "tier": "v1_core", "source_img": "avatar-knight.webp", "role": "Starter Hero B Idle" },
+      { "file": "anim-avatar-weaver.mp4", "tier": "lazy_season2", "source_img": "avatar-weaver.webp", "role": "Evolved Hero C Idle" },
+      { "file": "anim-avatar-sentinel.mp4", "tier": "lazy_season2", "source_img": "avatar-sentinel.webp", "role": "Evolved Hero D Idle" },
+      { "file": "anim-avatar-chronomancer.mp4", "tier": "lazy_season2", "source_img": "avatar-chronomancer.webp", "role": "Awakened Chrono Idle" },
+      { "file": "anim-avatar-dragonrider.mp4", "tier": "lazy_season2", "source_img": "avatar-dragonrider.webp", "role": "Awakened Dragonrider Idle" },
+      { "file": "anim-avatar-alchemist.mp4", "tier": "lazy_season2", "source_img": "avatar-alchemist.webp", "role": "Awakened Alchemist Idle" },
+      { "file": "anim-avatar-blade.mp4", "tier": "lazy_season2", "source_img": "avatar-blade.webp", "role": "Awakened Blade Idle" },
+      { "file": "anim-house-storm.mp4", "tier": "lazy_season2", "source_img": "bg-house-storm.webp", "role": "Tempest Spire Live Hub" },
+      { "file": "anim-house-ember.mp4", "tier": "lazy_season2", "source_img": "bg-house-ember.webp", "role": "Ember Forge Live Hub" },
+      { "file": "anim-house-aegis.mp4", "tier": "lazy_season2", "source_img": "bg-house-aegis.webp", "role": "Obsidian Aegis Live Hub" },
+      { "file": "anim-house-cipher.mp4", "tier": "lazy_season2", "source_img": "bg-house-cipher.webp", "role": "Cipher Vault Live Hub" },
+      { "file": "anim-boss-overlord.mp4", "tier": "lazy_season2", "source_img": "enemy-16-overlord.webp", "role": "Season 2 Final Boss Idle" },
+      { "file": "anim-pvp-clash.mp4", "tier": "lazy_season2", "source_img": "ui-pvp-clash.webp", "role": "Sibling PvP Clash Loop" }
+    ]
+  }
+}

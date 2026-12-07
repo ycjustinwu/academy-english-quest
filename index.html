@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Academy Quest">
+  <title>Academy English Quest</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/img/app-icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/img/app-icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/img/app-icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop Layer -->
+    <div id="backdrop" class="backdrop">
+      <video id="home-video-bg" src="assets/anim/anim-home.mp4" autoplay loop muted playsinline poster="assets/img/bg-home.webp"></video>
+      <img id="battle-img-bg" src="assets/img/bg-battle.webp" alt="" style="display:none;">
+    </div>
+
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <main id="screen-home" class="screen active">
+      <header class="top-hud">
+        <div class="hud-pills">
+          <div id="offline-pill" class="pill offline-caching" title="Offline Cache Status">
+            <img src="assets/img/ui-offline-ready.webp" alt="">
+            <span id="offline-status-text">Caching offline...</span>
+          </div>
+        </div>
+        <div class="hud-pills">
+          <div class="pill">
+            <img src="assets/img/fx-streak.webp" alt="">
+            <span id="hud-streak">0d</span>
+          </div>
+          <div class="pill">
+            <img src="assets/img/icon-shard.webp" alt="">
+            <span id="hud-shards">0</span>
+          </div>
+          <button id="btn-sfx-toggle" class="icon-btn-mini" type="button" aria-label="Toggle Sound Effects" title="Toggle SFX">🔊</button>
+        </div>
+      </header>
+
+      <!-- Long-press title for 3s to open Hidden Parent Dashboard -->
+      <section id="title-hold-zone" class="title-block" aria-label="Academy English Quest">
+        <div class="title-kicker">Phase 1 · Offline Trial</div>
+        <h1 class="game-title">Academy English Quest</h1>
+        <div class="title-sub">Master Words. Break Spells. Defeat the Void Archivist.</div>
+        <div id="parent-hold-bar" class="parent-hold-bar">
+          <div id="parent-hold-fill" class="parent-hold-fill"></div>
+        </div>
+      </section>
+
+      <!-- Hero Profile Card -->
+      <section class="hero-card">
+        <div class="hero-top">
+          <div class="avatar-stage">
+            <video id="home-avatar-video" class="avatar-img" src="assets/anim/anim-avatar-ranger.mp4" autoplay loop muted playsinline poster="assets/img/avatar-ranger.webp"></video>
+            <img class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
+          </div>
+          <div class="hero-info">
+            <div class="hero-name-row">
+              <input id="hero-name-input" class="hero-name-input" type="text" maxlength="16" value="Cadet" aria-label="Hero Name">
+              <span id="hero-level-badge" class="level-badge">LV. 1</span>
+            </div>
+            <div class="hero-meta">
+              <span id="hero-house-label">Tempest Spire</span>
+              <span>·</span>
+              <span id="hero-cefr-label">A2–B2 Trial</span>
+            </div>
+            <div class="xp-track">
+              <div id="hero-xp-fill" class="xp-fill" style="width: 0%;"></div>
+            </div>
+            <div class="xp-label">
+              <span>XP</span>
+              <span id="hero-xp-text">0 / 100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Avatar Switcher -->
+        <div class="selector-row" role="group" aria-label="Choose Hero">
+          <button id="pick-ranger" class="mini-choice selected" type="button" data-avatar="ranger">
+            <img src="assets/img/avatar-ranger.webp" alt="">
+            <span>Astral Ranger</span>
+          </button>
+          <button id="pick-knight" class="mini-choice" type="button" data-avatar="knight">
+            <img src="assets/img/avatar-knight.webp" alt="">
+            <span>Rune Forger</span>
+          </button>
+        </div>
+
+        <!-- Academy House Switcher -->
+        <div class="house-strip" role="group" aria-label="Choose House">
+          <button class="house-btn selected" type="button" data-house="storm">
+            <img src="assets/img/house-storm.webp" alt="">
+            <span>Tempest</span>
+          </button>
+          <button class="house-btn" type="button" data-house="ember">
+            <img src="assets/img/house-ember.webp" alt="">
+            <span>Ember</span>
+          </button>
+          <button class="house-btn" type="button" data-house="aegis">
+            <img src="assets/img/house-aegis.webp" alt="">
+            <span>Aegis</span>
+          </button>
+          <button class="house-btn" type="button" data-house="cipher">
+            <img src="assets/img/house-cipher.webp" alt="">
+            <span>Cipher</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Action CTAs -->
+      <section class="cta-stack">
+        <button id="btn-start-trial" class="btn-primary" type="button">
+          <span>⚔️</span>
+          <span>Enter 10-Question Trial</span>
+        </button>
+
+        <button id="btn-start-forge" class="btn-secondary" type="button">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <img src="assets/img/icon-mode-review.webp" alt="">
+            <span>Weakness Forge (Leitner Review)</span>
+          </span>
+          <span id="forge-count-badge" class="tag">0 due</span>
+        </button>
+
+        <div class="home-footnote">
+          Pre-baked en-GB audio · Zero internet needed after first load
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 2: BATTLE ==================== -->
+    <section id="screen-battle" class="screen">
+      <header class="battle-header">
+        <button id="btn-quit-battle" class="icon-btn-mini" type="button" aria-label="Exit Battle" title="Exit">✕</button>
+        <div id="player-hp-row" class="hp-row" aria-label="Player HP"></div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="battle-q-counter">Q 1 / 10</span>
+            <span id="battle-cefr-tag">A2</span>
+          </div>
+          <div class="progress-bar">
+            <div id="battle-progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+        <div id="combo-pill" class="combo-pill">
+          <img src="assets/img/fx-combo.webp" alt="">
+          <span id="combo-count">0x</span>
+        </div>
+      </header>
+
+      <!-- Enemy Stage -->
+      <div id="enemy-stage" class="enemy-stage">
+        <div id="enemy-visual" class="enemy-visual">
+          <img id="enemy-img" src="assets/img/enemy-1-wraith.webp" alt="Enemy">
+          <video id="enemy-video" autoplay loop muted playsinline style="display:none;"></video>
+          <img id="vfx-overlay" class="vfx-overlay" src="assets/img/vfx-slash-cyan.webp" alt="">
+        </div>
+        <div class="enemy-meta">
+          <div id="enemy-tags" class="enemy-tags"></div>
+          <h2 id="enemy-name" class="enemy-name">Ink Wraith</h2>
+          <div class="enemy-hp-track">
+            <div id="enemy-hp-fill" class="enemy-hp-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div id="dmg-pop" class="dmg-pop">-100 CRIT!</div>
+      </div>
+
+      <!-- Question Panel -->
+      <div class="question-card">
+        <div class="q-top-row">
+          <div id="q-mechanic-label" class="q-mechanic-label">
+            <img id="q-mode-icon" src="assets/img/icon-mode-vocab.webp" alt="">
+            <span id="q-mode-text">Audio Context · Vocab</span>
+          </div>
+          <button id="btn-play-audio" class="audio-btn" type="button">
+            <img src="assets/img/ui-btn-audio.webp" alt="">
+            <span id="audio-btn-label">Play en-GB</span>
+          </button>
+        </div>
+
+        <p id="q-prompt" class="q-prompt">Loading trial...</p>
+
+        <!-- Dynamic Mechanic Container -->
+        <div id="mechanic-container"></div>
+
+        <!-- Answer Feedback Box -->
+        <div id="feedback-box" class="feedback-box">
+          <div id="feedback-head" class="feedback-head ok">
+            <span id="feedback-title">Direct Hit!</span>
+            <span id="feedback-xp">+20 XP</span>
+          </div>
+          <div id="feedback-answer" class="feedback-answer" style="display:none;"></div>
+          <div id="feedback-expl" class="feedback-expl"></div>
+          <button id="btn-next-q" class="btn-primary" type="button" style="padding:11px 14px;font-size:14px;">
+            Next Turn →
+          </button>
+        </div>
+
+        <!-- Tactical Items Bar -->
+        <div class="items-bar">
+          <button id="item-prism" class="item-btn" type="button">
+            <img src="assets/img/item-hint-prism.webp" alt="">
+            <div>
+              <strong>50/50 Prism</strong>
+              <span id="charge-prism">×2</span>
+            </div>
+          </button>
+          <button id="item-echo" class="item-btn" type="button">
+            <img src="assets/img/item-audio-crystal.webp" alt="">
+            <div>
+              <strong>0.75× Echo</strong>
+              <span id="charge-echo">Slow</span>
+            </div>
+          </button>
+          <button id="item-potion" class="item-btn" type="button">
+            <img src="assets/img/item-potion.webp" alt="">
+            <div>
+              <strong>+1 HP Elixir</strong>
+              <span id="charge-potion">×1</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULT ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-banner">
+        <video id="result-banner-video" autoplay loop muted playsinline poster="assets/img/banner-victory.webp"></video>
+      </div>
+
+      <div class="chest-row">
+        <div class="chest-visual">
+          <video id="result-chest-video" src="assets/anim/anim-chest-open.mp4" autoplay loop muted playsinline poster="assets/img/reward-chest.webp"></video>
+        </div>
+        <div style="flex:1;">
+          <div id="result-headline" style="font-size:18px;font-weight:900;color:var(--gold);">Trial Complete!</div>
+          <div id="result-subline" style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+            Reward chest unlocked.
+          </div>
+          <div id="result-rewards" style="display:flex;gap:10px;margin-top:7px;">
+            <span class="pill"><img src="assets/img/icon-xp-orb.webp" alt=""><span id="res-xp">+0 XP</span></span>
+            <span class="pill"><img src="assets/img/icon-shard.webp" alt=""><span id="res-shards">+0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div id="res-acc" class="stat-val">0%</div>
+          <div class="stat-lbl">Accuracy</div>
+        </div>
+        <div class="stat-tile">
+          <div id="res-time" class="stat-val">0:00</div>
+          <div class="stat-lbl">Duration</div>
+        </div>
+        <div class="stat-tile">
+          <div id="res-combo" class="stat-val">0x</div>
+          <div class="stat-lbl">Best Combo</div>
+        </div>
+      </div>
+
+      <div class="missed-box">
+        <h3 id="res-missed-title">Leitner Weakness Pool</h3>
+        <div id="res-missed-list" class="chip-list"></div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="btn-replay" class="btn-primary" type="button">⚔️ Play Again (Leitner Mix)</button>
+        <button id="btn-go-home" class="btn-secondary" type="button" style="justify-content:center;">
+          Return to Academy Hub
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: BOSS WARNING ==================== -->
+    <div id="modal-boss" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card boss-splash">
+        <video id="boss-warn-video" src="assets/anim/anim-boss-warning.mp4" autoplay loop muted playsinline poster="assets/img/banner-boss-warning.webp"></video>
+        <h2 style="margin:4px 0;color:var(--crimson);text-transform:uppercase;letter-spacing:0.06em;">Boss Alert: The Void Archivist</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">
+          Final 2 B2 turns! Stay sharp and land the finishing blow.
+        </p>
+        <button id="btn-enter-boss" class="btn-primary" type="button">Face the Boss</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: EMPTY WEAKNESS FORGE ==================== -->
+    <div id="modal-forge-empty" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card empty-forge">
+        <img src="assets/img/ui-all-clear.webp" alt="All Clear">
+        <h3 style="margin:4px 0;color:var(--emerald);">Weakness Forge All Clear!</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">
+          Zero missed words waiting in your Leitner pool. Complete a Trial first — any missed word or grammar rule will automatically appear here until you ace it twice in a row.
+        </p>
+        <button id="btn-close-forge-empty" class="btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: HIDDEN PARENT DASHBOARD ==================== -->
+    <div id="modal-parent" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img src="assets/img/ui-parent-vault.webp" alt="">
+            <span>Parent Telemetry &amp; Backup</span>
+          </div>
+          <button id="btn-close-parent" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div id="parent-summary" class="stat-grid"></div>
+
+        <div class="parent-section">
+          <h4>Offline PWA Diagnostic</h4>
+          <div id="parent-sw-info" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Checking cache...</div>
+          <div class="btn-row">
+            <button id="btn-test-offline-audio" class="btn-small" type="button">Test en-GB Audio</button>
+            <button id="btn-warm-v1-cache" class="btn-small gold" type="button">Verify / Warm Cache</button>
+          </div>
+        </div>
+
+        <div class="parent-section">
+          <h4>Leitner Weakness Pool</h4>
+          <div id="parent-leitner-list" class="chip-list"></div>
+        </div>
+
+        <div class="parent-section">
+          <h4>Daily Session Logs (HKT / UTC+8)</h4>
+          <div style="overflow-x:auto;">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Date (HKT)</th>
+                  <th>Time</th>
+                  <th>Score</th>
+                  <th>Missed Keys</th>
+                </tr>
+              </thead>
+              <tbody id="parent-logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="parent-section">
+          <h4>Progress Backup Code (iOS 7-Day Safety)</h4>
+          <textarea id="parent-backup-code" class="backup-area" placeholder="Tap 'Generate & Copy' to export, or paste a backup code here to restore..."></textarea>
+          <div class="btn-row">
+            <button id="btn-copy-backup" class="btn-small" type="button">Copy Backup Code</button>
+            <button id="btn-restore-backup" class="btn-small gold" type="button">Restore Code</button>
+            <button id="btn-reset-save" class="btn-small danger" type="button">Reset Local Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

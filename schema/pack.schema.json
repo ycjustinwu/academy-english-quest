@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://academy-english-quest.local/schemas/pack.schema.json",
+  "title": "Academy English Quest — Offline Question Pack Schema (v1.0)",
+  "description": "Strict data contract between Plan E (LLM/Adult-approved content pipeline) and Plan B (Offline HTML5/PWA client). Zero runtime LLM calls allowed.",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "pack_version",
+    "track",
+    "title",
+    "accent",
+    "approval",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,48}$",
+      "description": "Unique slug, e.g. 'v1-diagnostic', 'v1-track-a-core', 'v1-track-b-core'."
+    },
+    "pack_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version, e.g. '1.0.0'."
+    },
+    "track": {
+      "type": "string",
+      "enum": ["diagnostic", "track_a", "track_b"],
+      "description": "Diagnostic routes players into track_a (foundational) or track_b (advanced)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "cefr_range": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "enum": ["A1", "A2", "B1", "B2", "C1"]
+      }
+    },
+    "accent": {
+      "type": "string",
+      "const": "en-GB",
+      "description": "Locked to British English pre-baked MP3 audio."
+    },
+    "approval": {
+      "type": "object",
+      "required": ["status", "approved_by", "approved_at", "review_method"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["draft", "approved"]
+        },
+        "approved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_method": {
+          "type": "string",
+          "enum": ["wordlist_scan_plus_20pct_sample", "full_manual_review"]
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "leitner_key",
+        "domain",
+        "cefr",
+        "level_tier",
+        "mechanic",
+        "prompt",
+        "answer",
+        "explanation_brief"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_-]{4,32}$",
+          "description": "Unique question ID, e.g. 'TA-V-001'."
+        },
+        "leitner_key": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "description": "Canonical word or grammar rule key tracked in local Leitner weakness pool (e.g. 'vocab:reluctant', 'grammar:past_perfect')."
+        },
+        "domain": {
+          "type": "string",
+          "enum": ["vocab", "grammar"]
+        },
+        "cefr": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1"]
+        },
+        "level_tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Maps question progression to RPG stage/chapter difficulty."
+        },
+        "mechanic": {
+          "type": "string",
+          "enum": [
+            "mcq_audio_context",
+            "tile_cloze_spell",
+            "grammar_fix_order"
+          ],
+          "description": "Three low-friction mobile mechanics: (1) audio/context 4-choice, (2) tap-tile cloze/spelling, (3) grammar correction or sentence reordering."
+        },
+        "target_word": {
+          "type": "string",
+          "description": "Primary vocabulary word (optional for pure grammar items)."
+        },
+        "audio_en_gb": {
+          "type": ["string", "null"],
+          "pattern": "^assets/audio/[a-z0-9/_-]+\\.mp3$",
+          "description": "Relative path to pre-baked en-GB MP3 audio clip."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 280,
+          "description": "Question stem or cloze sentence (use '___' for blank)."
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Required for 'mcq_audio_context' (4 distinct choices)."
+        },
+        "tiles": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tap-to-select letter/syllable/word tiles (shuffled by client). Required for 'tile_cloze_spell' and 'grammar_fix_order'."
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact canonical answer string."
+        },
+        "hint_eliminates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          },
+          "description": "Two distractor choices removed when player activates Truth Prism (50/50 item)."
+        },
+        "explanation_brief": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180,
+          "description": "One-sentence crisp English feedback shown after an answer."
+        },
+        "boss_eligible": {
+          "type": "boolean",
+          "default": false,
+          "description": "True if suitable for Boss battle turns."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mechanic": { "const": "mcq_audio_context" } }
+          },
+          "then": {
+            "required": ["choices"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mechanic": {
+                "enum": ["tile_cloze_spell", "grammar_fix_order"]
+              }
+            }
+          },
+          "then": {
+            "required": ["tiles"]
+          }
+        }
+      ]
+    }
+  }
+}

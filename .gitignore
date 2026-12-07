@@ -1,0 +1,12 @@
+# Raw uncompressed animations from Google Drive (compressed copies live in assets/anim/)
+raw_anim/
+
+# Drive reference exports (canonical copies live in schema/)
+00_docs/
+01_schema/
+
+# macOS / Python clutter
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
