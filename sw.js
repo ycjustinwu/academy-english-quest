@@ -5,7 +5,7 @@
  * - Full HTTP 206 Partial Content Range handling for iOS Safari offline <video>/<audio>.
  */
 
-const CORE_CACHE = "aeq-core-v1.1";
+const CORE_CACHE = "aeq-core-v1.2.1";
 const LAZY_CACHE = "aeq-lazy-v1";
 
 const PHASE1_ESSENTIAL_URLS = [
@@ -54,6 +54,23 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/img/ui-offline-ready.webp",
   "./assets/img/ui-parent-vault.webp",
   "./assets/img/ui-all-clear.webp",
+  "./assets/img/ui-tutorial-banner.webp",
+  "./assets/img/ui-chest-legendary.webp",
+  "./assets/img/ui-card-aura.webp",
+  "./assets/img/ui-daily-stamp.webp",
+  "./assets/img/ui-locked-monolith.webp",
+  "./assets/img/npc-mentor.webp",
+  "./assets/img/npc-smith.webp",
+  "./assets/img/nav-armory.webp",
+  "./assets/img/gear-blade.webp",
+  "./assets/img/gear-lantern.webp",
+  "./assets/img/gear-shield.webp",
+  "./assets/img/gear-amulet.webp",
+  "./assets/img/pet-kestrel.webp",
+  "./assets/img/pet-finch.webp",
+  "./assets/img/pet-tortoise.webp",
+  "./assets/img/pet-fox.webp",
+  "./assets/img/pet-drakelet.webp",
   "./assets/img/banner-victory.webp",
   "./assets/img/banner-defeat.webp",
   "./assets/img/banner-boss-warning.webp",
@@ -68,6 +85,7 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/anim/anim-victory.mp4",
   "./assets/anim/anim-defeat.mp4",
   "./assets/anim/anim-chest-open.mp4",
+  "./assets/anim/anim-chest-legendary.mp4",
   "./assets/anim/anim-levelup.mp4",
   "./assets/audio/s1-001-cautious.mp3",
   "./assets/audio/s1-002-vanish.mp3",
