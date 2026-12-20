@@ -9,7 +9,7 @@
  *    - Warmed silently in background after activation; full HTTP 206 Range support for iOS Safari.
  */
 
-const SHELL_CACHE = "aeq-shell-v2.0";
+const SHELL_CACHE = "aeq-shell-v2.1";
 const MEDIA_CACHE = "aeq-media-v1";
 const LAZY_CACHE = "aeq-lazy-v1";
 
@@ -27,6 +27,23 @@ const ESSENTIAL_MEDIA_URLS = [
   "./assets/img/app-icon.webp",
   "./assets/img/app-icon-192.png",
   "./assets/img/app-icon-512.png",
+  "./assets/img/bg-home-day.webp",
+  "./assets/img/bg-battle-day.webp",
+  "./assets/img/bg-library-day.webp",
+  "./assets/img/bg-sanctum-day.webp",
+  "./assets/img/hero-full-ranger.webp",
+  "./assets/img/hero-full-knight.webp",
+  "./assets/img/hero-full-weaver.webp",
+  "./assets/img/hero-full-sentinel.webp",
+  "./assets/img/skill-bolt.webp",
+  "./assets/img/skill-spark.webp",
+  "./assets/img/skill-nova.webp",
+  "./assets/img/skill-shield.webp",
+  "./assets/img/skill-phoenix.webp",
+  "./assets/img/skill-elixir.webp",
+  "./assets/img/skill-echo.webp",
+  "./assets/img/skill-sight.webp",
+  "./assets/img/skill-bane.webp",
   "./assets/img/bg-home.webp",
   "./assets/img/bg-battle.webp",
   "./assets/img/bg-library.webp",

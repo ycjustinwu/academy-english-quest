@@ -27,8 +27,7 @@
       id: "ranger",
       name: "Astral Ranger",
       role: "Fast Crit Archer",
-      img: "assets/img/avatar-ranger.webp",
-      anim: "assets/anim/anim-avatar-ranger.mp4",
+      img: "assets/img/hero-full-ranger.webp",
       unlockText: "Starter",
       isUnlocked: () => true,
       baseHp: 5,
@@ -42,6 +41,7 @@
         id: "volley",
         name: "Volley of Stars",
         icon: "🏹",
+        img: "assets/img/skill-bolt.webp",
         mana: 3,
         desc: "1.8× Pierce damage (ignores Ward!) + removes 1 wrong MCQ choice"
       }
@@ -50,8 +50,7 @@
       id: "knight",
       name: "Rune Forger",
       role: "Armored Tank",
-      img: "assets/img/avatar-knight.webp",
-      anim: "assets/anim/anim-avatar-knight.mp4",
+      img: "assets/img/hero-full-knight.webp",
       unlockText: "Starter",
       isUnlocked: () => true,
       baseHp: 5,
@@ -65,6 +64,7 @@
         id: "aegis_slam",
         name: "Aegis Slam",
         icon: "🔨",
+        img: "assets/img/skill-shield.webp",
         mana: 3,
         desc: "1.5× Heavy Slam + STUNS monster (cancels Heavy Charge!) +1 Armor"
       }
@@ -73,8 +73,7 @@
       id: "weaver",
       name: "Astral Weaver",
       role: "Arcane Mage",
-      img: "assets/img/avatar-weaver.webp",
-      anim: null,
+      img: "assets/img/hero-full-weaver.webp",
       unlockText: "Lv.3 or 1 Win",
       isUnlocked: (p) => p.level >= 3 || (p.battles_won || 0) >= 1,
       baseHp: 4,
@@ -88,6 +87,7 @@
         id: "time_warp",
         name: "Time Warp",
         icon: "⏳",
+        img: "assets/img/skill-spark.webp",
         mana: 3,
         desc: "Auto-reveals 1st tile (or cuts 2 MCQ) + 1.6× Chain Lightning!"
       }
@@ -96,8 +96,7 @@
       id: "sentinel",
       name: "Shadow Sentinel",
       role: "Vampire Assassin",
-      img: "assets/img/avatar-sentinel.webp",
-      anim: null,
+      img: "assets/img/hero-full-sentinel.webp",
       unlockText: "Beat Boss / Lv.5",
       isUnlocked: (p) => p.level >= 5 || (p.boss_defeats || 0) >= 1,
       baseHp: 4,
@@ -111,6 +110,7 @@
         id: "void_execute",
         name: "Void Execute",
         icon: "🗡️",
+        img: "assets/img/skill-bane.webp",
         mana: 4,
         desc: "2.5× Execution strike if monster <50% HP (else 1.7×)!"
       }
@@ -251,17 +251,17 @@
   /* ==================== 3-BRANCH 9-NODE MAGIC SKILL TREE ==================== */
   const SKILL_TREE = [
     // Combat Branch
-    { id: "arcane_bolt", branch: "combat", tier: 1, req: null, icon: "⚡", name: "Arcane Bolt", active: true, mana: 1, desc: "1 💧: Next right answer deals +30% DMG!" },
-    { id: "chain_spark", branch: "combat", tier: 2, req: "arcane_bolt", icon: "🌩️", name: "Chain Spark", active: false, mana: 0, desc: "Passive: Crit Lightning triggers at 2× Combo!" },
-    { id: "nova_rupture", branch: "combat", tier: 3, req: "chain_spark", icon: "💥", name: "Nova Rupture", active: true, mana: 4, desc: "4 💧: Shatters Ward + 2.2× Nova Ultimate!" },
+    { id: "arcane_bolt", branch: "combat", tier: 1, req: null, icon: "⚡", img: "assets/img/skill-bolt.webp", name: "Arcane Bolt", active: true, mana: 1, desc: "1 💧: Next right answer deals +30% DMG!" },
+    { id: "chain_spark", branch: "combat", tier: 2, req: "arcane_bolt", icon: "🌩️", img: "assets/img/skill-spark.webp", name: "Chain Spark", active: false, mana: 0, desc: "Passive: Crit Lightning triggers at 2× Combo!" },
+    { id: "nova_rupture", branch: "combat", tier: 3, req: "chain_spark", icon: "💥", img: "assets/img/skill-nova.webp", name: "Nova Rupture", active: true, mana: 4, desc: "4 💧: Shatters Ward + 2.2× Nova Ultimate!" },
     // Ward Branch
-    { id: "mana_shield", branch: "ward", tier: 1, req: null, icon: "🛡️", name: "Mana Shield", active: true, mana: 2, desc: "2 💧: Gain +1 Armor Ward right now!" },
-    { id: "second_wind", branch: "ward", tier: 2, req: "mana_shield", icon: "🔥", name: "Second Wind", active: false, mana: 0, desc: "Passive: 1× per battle, survive lethal blow at 1 HP!" },
-    { id: "elixir_mastery", branch: "ward", tier: 3, req: "second_wind", icon: "🧪", name: "Elixir Mastery", active: false, mana: 0, desc: "Passive: HP Elixir heals +2 HP & grants +1 Mana!" },
+    { id: "mana_shield", branch: "ward", tier: 1, req: null, icon: "🛡️", img: "assets/img/skill-shield.webp", name: "Mana Shield", active: true, mana: 2, desc: "2 💧: Gain +1 Armor Ward right now!" },
+    { id: "second_wind", branch: "ward", tier: 2, req: "mana_shield", icon: "🔥", img: "assets/img/skill-phoenix.webp", name: "Second Wind", active: false, mana: 0, desc: "Passive: 1× per battle, survive lethal blow at 1 HP!" },
+    { id: "elixir_mastery", branch: "ward", tier: 3, req: "second_wind", icon: "🧪", img: "assets/img/skill-elixir.webp", name: "Elixir Mastery", active: false, mana: 0, desc: "Passive: HP Elixir heals +2 HP & grants +1 Mana!" },
     // Scholar Branch
-    { id: "echo_sense", branch: "scholar", tier: 1, req: null, icon: "🎧", name: "Echo Sense", active: false, mana: 0, desc: "Passive: +10% XP & slower audio highlights clues!" },
-    { id: "truth_sight", branch: "scholar", tier: 2, req: "echo_sense", icon: "🔮", name: "Truth Sight", active: true, mana: 2, desc: "2 💧: Marks 1 trap tile red (or cuts 2 MCQ)!" },
-    { id: "leitner_bane", branch: "scholar", tier: 3, req: "truth_sight", icon: "🗡️", name: "Leitner Bane", active: false, mana: 0, desc: "Passive: 2× Crit DMG + 50% XP on old mistakes!" }
+    { id: "echo_sense", branch: "scholar", tier: 1, req: null, icon: "🎧", img: "assets/img/skill-echo.webp", name: "Echo Sense", active: false, mana: 0, desc: "Passive: +10% XP & slower audio highlights clues!" },
+    { id: "truth_sight", branch: "scholar", tier: 2, req: "echo_sense", icon: "🔮", img: "assets/img/skill-sight.webp", name: "Truth Sight", active: true, mana: 2, desc: "2 💧: Marks 1 trap tile red (or cuts 2 MCQ)!" },
+    { id: "leitner_bane", branch: "scholar", tier: 3, req: "truth_sight", icon: "🗡️", img: "assets/img/skill-bane.webp", name: "Leitner Bane", active: false, mana: 0, desc: "Passive: 2× Crit DMG + 50% XP on old mistakes!" }
   ];
 
   /* ==================== STORYLINE & CAMPAIGN SEALS ==================== */
@@ -762,17 +762,16 @@
     $(`screen-${name}`).classList.add("active");
 
     const backdrop = $("backdrop");
-    const homeVid = $("home-video-bg");
+    const homeImg = $("home-img-bg");
     const battleImg = $("battle-img-bg");
 
     if (name === "home" || name === "result") {
       backdrop.classList.remove("battle-dim");
-      homeVid.style.display = "block";
+      homeImg.style.display = "block";
       battleImg.style.display = "none";
-      homeVid.play().catch(() => {});
     } else {
       backdrop.classList.add("battle-dim");
-      homeVid.style.display = "none";
+      homeImg.style.display = "none";
       battleImg.style.display = "block";
     }
   }
@@ -857,22 +856,7 @@
     $("hud-shards").textContent = String(p.shards);
     $("btn-sfx-toggle").textContent = sfxEnabled ? "🔊" : "🔇";
 
-    const avVid = $("home-avatar-video");
-    const avImg = $("home-avatar-static");
-    if (cls.anim) {
-      avImg.style.display = "none";
-      avVid.style.display = "block";
-      if (avVid.getAttribute("src") !== cls.anim) {
-        avVid.poster = cls.img;
-        avVid.src = cls.anim;
-        avVid.load();
-        avVid.play().catch(() => {});
-      }
-    } else {
-      avVid.style.display = "none";
-      avImg.style.display = "block";
-      avImg.src = cls.img;
-    }
+    $("home-avatar-img").src = cls.img;
 
     const eqPet = getPetById(p.equipped_pet);
     const petBadge = $("home-pet-badge");
@@ -942,23 +926,8 @@
     const cls = stats.cls;
     $("sheet-shards").textContent = String(p.shards);
 
-    // Center Hero Paper-Doll
-    const pdVid = $("paperdoll-hero-video");
-    const pdImg = $("paperdoll-hero-img");
-    if (cls.anim) {
-      pdImg.style.display = "none";
-      pdVid.style.display = "block";
-      if (pdVid.getAttribute("src") !== cls.anim) {
-        pdVid.poster = cls.img;
-        pdVid.src = cls.anim;
-        pdVid.load();
-        pdVid.play().catch(() => {});
-      }
-    } else {
-      pdVid.style.display = "none";
-      pdImg.style.display = "block";
-      pdImg.src = cls.img;
-    }
+    // Center Full-Body Hero Paper-Doll
+    $("paperdoll-hero-img").src = cls.img;
     $("paperdoll-class-banner").textContent = `LV.${p.level} ${cls.name}`;
 
     // Pet pedestal
@@ -1168,7 +1137,7 @@
         btn.type = "button";
         btn.className = "skill-node" + (learned ? " learned" : canLearn ? " unlockable" : "");
         btn.innerHTML = `
-          <div class="skill-orb">${skill.icon}</div>
+          <div class="skill-orb"><img src="${skill.img}" alt="${escapeHtml(skill.name)}"></div>
           <strong>${escapeHtml(skill.name)}</strong>
           <small>${escapeHtml(skill.desc)}</small>
           <span class="node-badge">${learned ? "Learned ✓" : canLearn ? "Learn (1 SP)" : reqMet ? "Need 1 SP" : "🔒 Tier " + skill.tier}</span>
@@ -1445,7 +1414,7 @@
       btn.className = "cast-skill-btn" + (isArmed ? " armed" : "");
       btn.disabled = !canUse && !isArmed;
       btn.title = sk.desc;
-      btn.innerHTML = `<span>${sk.icon}</span><span>${escapeHtml(sk.name)}</span><span>(${sk.mana}💧)</span>`;
+      btn.innerHTML = `${sk.img ? `<img src="${sk.img}" alt="">` : `<span>${sk.icon}</span>`}<span>${escapeHtml(sk.name)}</span><span>(${sk.mana}💧)</span>`;
       btn.addEventListener("click", () => activateBattleSkill(sk));
       bar.appendChild(btn);
     });
@@ -1590,8 +1559,8 @@
   function updateBattleBackdrop(q, wave) {
     const img = $("battle-img-bg");
     if (wave.boss) img.src = "assets/img/bg-boss.webp";
-    else if (q.domain === "grammar") img.src = "assets/img/bg-library.webp";
-    else img.src = "assets/img/bg-battle.webp";
+    else if (q.domain === "grammar") img.src = "assets/img/bg-library-day.webp";
+    else img.src = "assets/img/bg-battle-day.webp";
   }
 
   function renderEnemy(q, wave) {

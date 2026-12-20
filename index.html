@@ -18,10 +18,10 @@
   <div id="app-shell" class="app-shell">
     <div id="damage-vignette" class="damage-vignette"></div>
 
-    <!-- Brightened Full-Bleed Backdrop -->
+    <!-- Sunlit Daylight Full-Bleed Backdrop -->
     <div id="backdrop" class="backdrop">
-      <video id="home-video-bg" src="assets/anim/anim-home.mp4" autoplay loop muted playsinline poster="assets/img/bg-home.webp"></video>
-      <img id="battle-img-bg" src="assets/img/bg-battle.webp" alt="" style="display:none;">
+      <img id="home-img-bg" src="assets/img/bg-home-day.webp" alt="">
+      <img id="battle-img-bg" src="assets/img/bg-battle-day.webp" alt="" style="display:none;">
     </div>
 
     <!-- ==================== SCREEN 1: HOME ==================== -->
@@ -49,7 +49,7 @@
 
       <!-- Long-press title for 3s to open Hidden Parent Dashboard -->
       <section id="title-hold-zone" class="title-block" aria-label="Academy English Quest">
-        <div class="title-kicker">v2.0 · The Shattered Lexicon</div>
+        <div class="title-kicker">v2.1 · Sunlit Academy Edition</div>
         <h1 class="game-title">Academy English Quest</h1>
         <div class="title-sub">Choose your Class · Learn Magic · Reforge the 4 Seals!</div>
         <div id="parent-hold-bar" class="parent-hold-bar">
@@ -65,8 +65,7 @@
         </div>
         <div class="hero-top">
           <div class="avatar-stage">
-            <video id="home-avatar-video" class="avatar-img" src="assets/anim/anim-avatar-ranger.mp4" autoplay loop muted playsinline poster="assets/img/avatar-ranger.webp"></video>
-            <img id="home-avatar-static" class="avatar-img" src="assets/img/avatar-weaver.webp" alt="" style="display:none;">
+            <img id="home-avatar-img" class="avatar-img" src="assets/img/hero-full-ranger.webp" alt="Your Hero">
             <img class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
             <img id="home-pet-badge" class="home-pet-badge spotlight-art" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
           </div>
@@ -388,8 +387,7 @@
 
             <div class="paperdoll-center">
               <div class="paperdoll-hero-box">
-                <video id="paperdoll-hero-video" autoplay loop muted playsinline poster="assets/img/avatar-ranger.webp"></video>
-                <img id="paperdoll-hero-img" src="assets/img/avatar-weaver.webp" alt="Hero" style="display:none;">
+                <img id="paperdoll-hero-img" src="assets/img/hero-full-ranger.webp" alt="Hero Full Body">
                 <div id="paperdoll-class-banner" class="paperdoll-class-banner">LV.1 Astral Ranger</div>
               </div>
               <button id="slot-pet" class="paperdoll-pet-btn" type="button" data-slot="pet">
