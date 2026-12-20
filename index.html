@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0b132b">
+  <meta name="theme-color" content="#152654">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Academy Quest">
@@ -16,10 +16,9 @@
 </head>
 <body>
   <div id="app-shell" class="app-shell">
-    <!-- Red Screen-Edge Vignette on Monster Counter-Attack -->
     <div id="damage-vignette" class="damage-vignette"></div>
 
-    <!-- Backdrop Layer -->
+    <!-- Brightened Full-Bleed Backdrop -->
     <div id="backdrop" class="backdrop">
       <video id="home-video-bg" src="assets/anim/anim-home.mp4" autoplay loop muted playsinline poster="assets/img/bg-home.webp"></video>
       <img id="battle-img-bg" src="assets/img/bg-battle.webp" alt="" style="display:none;">
@@ -31,7 +30,7 @@
         <div class="hud-pills">
           <div id="offline-pill" class="pill offline-caching" title="Offline Cache Status">
             <img src="assets/img/ui-offline-ready.webp" alt="">
-            <span id="offline-status-text">Caching...</span>
+            <span id="offline-status-text">Ready...</span>
           </div>
         </div>
         <div class="hud-pills">
@@ -50,90 +49,76 @@
 
       <!-- Long-press title for 3s to open Hidden Parent Dashboard -->
       <section id="title-hold-zone" class="title-block" aria-label="Academy English Quest">
-        <div class="title-kicker">Phase 1.2 · Offline RPG</div>
+        <div class="title-kicker">v2.0 · The Shattered Lexicon</div>
         <h1 class="game-title">Academy English Quest</h1>
-        <div class="title-sub">Answer right to strike monsters · Earn shards to unlock gear &amp; pets!</div>
+        <div class="title-sub">Choose your Class · Learn Magic · Reforge the 4 Seals!</div>
         <div id="parent-hold-bar" class="parent-hold-bar">
           <div id="parent-hold-fill" class="parent-hold-fill"></div>
         </div>
       </section>
 
-      <!-- Hero Setup Card with Clear 3-Step Instructions -->
+      <!-- Hero Setup Card -->
       <section class="hero-card">
         <div class="step-label">
-          <span>1. Name Your Hero</span>
-          <span class="step-hint">Tap box to edit</span>
+          <span>1. Your Hero &amp; Level</span>
+          <span id="home-sp-pill" class="sp-pill">0 SP</span>
         </div>
         <div class="hero-top">
           <div class="avatar-stage">
             <video id="home-avatar-video" class="avatar-img" src="assets/anim/anim-avatar-ranger.mp4" autoplay loop muted playsinline poster="assets/img/avatar-ranger.webp"></video>
+            <img id="home-avatar-static" class="avatar-img" src="assets/img/avatar-weaver.webp" alt="" style="display:none;">
             <img class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
-            <img id="home-pet-badge" class="home-pet-badge" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
+            <img id="home-pet-badge" class="home-pet-badge spotlight-art" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
           </div>
           <div class="hero-info">
             <div class="hero-name-row">
-              <input id="hero-name-input" class="hero-name-input" type="text" maxlength="16" value="Cadet" placeholder="Your hero name" aria-label="Hero Name">
+              <input id="hero-name-input" class="hero-name-input" type="text" maxlength="16" value="Cadet" placeholder="Hero name" aria-label="Hero Name">
               <span id="hero-level-badge" class="level-badge">LV. 1</span>
             </div>
             <div class="hero-meta">
-              <span id="hero-house-label">Tempest Spire</span>
+              <span id="hero-class-label">Astral Ranger</span>
               <span>·</span>
-              <span id="hero-loadout-label">No gear yet</span>
+              <span id="hero-house-label">Tempest Spire</span>
             </div>
             <div class="xp-track">
               <div id="hero-xp-fill" class="xp-fill" style="width: 0%;"></div>
             </div>
             <div class="xp-label">
-              <span>XP Progress</span>
-              <span id="hero-xp-text">0 / 100</span>
+              <span id="hero-stats-mini">ATK 26 · CRIT 20%</span>
+              <span id="hero-xp-text">0 / 100 XP</span>
             </div>
           </div>
         </div>
 
         <div class="step-label">
-          <span>2. Pick Your Hero</span>
-          <span class="step-hint">Who fights for you?</span>
+          <span>2. Pick Your RPG Class</span>
+          <span class="step-hint">Unique passive + ultimate!</span>
         </div>
-        <div class="selector-row" role="group" aria-label="Choose Hero">
-          <button id="pick-ranger" class="mini-choice selected" type="button" data-avatar="ranger">
-            <img src="assets/img/avatar-ranger.webp" alt="">
-            <div class="mini-choice-text">
-              <strong>Astral Ranger</strong>
-              <small>Fast Arcane Bow</small>
-            </div>
-          </button>
-          <button id="pick-knight" class="mini-choice" type="button" data-avatar="knight">
-            <img src="assets/img/avatar-knight.webp" alt="">
-            <div class="mini-choice-text">
-              <strong>Rune Forger</strong>
-              <small>Heavy Star Blade</small>
-            </div>
-          </button>
-        </div>
+        <div id="class-picker-grid" class="selector-row" role="group" aria-label="Choose Class"></div>
+        <div id="class-passive-banner" class="class-passive-banner"></div>
 
         <div class="step-label">
           <span>3. Pick Your Academy House</span>
-          <span class="step-hint">Choose your team!</span>
+          <span class="step-hint">Tap a crest</span>
         </div>
         <div class="house-strip" role="group" aria-label="Choose House">
           <button class="house-btn selected" type="button" data-house="storm">
-            <img src="assets/img/house-storm.webp" alt="">
+            <img class="spotlight-art" src="assets/img/house-storm.webp" alt="">
             <span>Tempest</span>
           </button>
           <button class="house-btn" type="button" data-house="ember">
-            <img src="assets/img/house-ember.webp" alt="">
+            <img class="spotlight-art" src="assets/img/house-ember.webp" alt="">
             <span>Ember</span>
           </button>
           <button class="house-btn" type="button" data-house="aegis">
-            <img src="assets/img/house-aegis.webp" alt="">
+            <img class="spotlight-art" src="assets/img/house-aegis.webp" alt="">
             <span>Aegis</span>
           </button>
           <button class="house-btn" type="button" data-house="cipher">
-            <img src="assets/img/house-cipher.webp" alt="">
+            <img class="spotlight-art" src="assets/img/house-cipher.webp" alt="">
             <span>Cipher</span>
           </button>
         </div>
-        <div id="house-motto" class="house-motto">Tempest Spire — Lightning scouts who strike fast!</div>
       </section>
 
       <!-- Daily 3 Mini-Quests -->
@@ -147,31 +132,36 @@
 
       <!-- Action CTAs -->
       <section class="cta-stack">
+        <!-- Normal vs Heroic Challenge Toggle -->
+        <div class="mode-toggle-row">
+          <span style="font-weight:800;color:#eaf3ff;">⚔️ Challenge:</span>
+          <div class="mode-pills">
+            <button id="btn-mode-normal" class="mode-pill active-normal" type="button">Normal (5 HP)</button>
+            <button id="btn-mode-heroic" class="mode-pill" type="button">🔥 Heroic (+50% ✦)</button>
+          </div>
+        </div>
+
         <button id="btn-start-trial" class="btn-primary" type="button">
           <span>⚔️</span>
-          <span>Start Battle (10 Questions)</span>
+          <span>Enter Campaign Battle</span>
         </button>
 
         <div class="hub-sub-row">
-          <button id="btn-open-armory" class="btn-secondary cyan-accent" type="button">
-            <img src="assets/img/nav-armory.webp" alt="">
+          <button id="btn-open-hero-sheet" class="btn-secondary cyan-accent" type="button">
+            <img class="spotlight-art" src="assets/img/nav-armory.webp" alt="">
             <div class="btn-sec-copy">
-              <strong>Armory &amp; Pets</strong>
-              <small id="armory-sub-badge">Spend shards!</small>
+              <strong>Hero &amp; Skills</strong>
+              <small id="armory-sub-badge">Gear · Magic · Lore</small>
             </div>
           </button>
 
           <button id="btn-start-forge" class="btn-secondary" type="button">
-            <img src="assets/img/icon-mode-review.webp" alt="">
+            <img class="spotlight-art" src="assets/img/icon-mode-review.webp" alt="">
             <div class="btn-sec-copy">
               <strong>Weakness Forge</strong>
-              <small id="forge-count-badge">0 missed words</small>
+              <small id="forge-count-badge">0 words waiting</small>
             </div>
           </button>
-        </div>
-
-        <div class="home-footnote">
-          Pre-baked en-GB audio · Tap ? anytime for How to Play
         </div>
       </section>
     </main>
@@ -196,59 +186,63 @@
         </div>
       </header>
 
-      <!-- Upgraded Duel Arena: Hero (+ Pet) vs BIG Monster -->
+      <!-- Duel Arena: Hero (+ Pet) vs BIG Monster + Slay-the-Spire Enemy Intent -->
       <div id="enemy-stage" class="duel-arena">
         <div class="arena-top-bar">
           <div class="enemy-name-wrap">
             <h2 id="enemy-name" class="enemy-name">Ink Wraith</h2>
             <div id="enemy-tags" class="enemy-tags"></div>
           </div>
+          <div id="enemy-intent-pill" class="intent-pill">⚔️ Strike · 1 HP</div>
         </div>
 
         <div class="arena-fighters">
-          <!-- Hero Side -->
           <div class="hero-fighter-col">
             <div id="hero-battle-wrap" class="hero-battle-wrap">
               <img id="hero-battle-avatar" class="hero-battle-avatar" src="assets/img/avatar-ranger.webp" alt="Your Hero">
               <img class="hero-battle-frame" src="assets/img/frame-bronze.webp" alt="">
               <img id="hero-vfx-overlay" class="hero-vfx-overlay" src="assets/img/vfx-heal-aura.webp" alt="">
               <div id="hero-hurt-slash" class="hero-hurt-slash"></div>
-              <img id="battle-pet-slot" class="battle-pet-slot" src="assets/img/pet-kestrel.webp" alt="Companion">
+              <img id="battle-pet-slot" class="battle-pet-slot spotlight-art" src="assets/img/pet-kestrel.webp" alt="Companion">
             </div>
             <div class="hero-battle-tag">
               <span id="hero-battle-name">YOU</span>
-              <img id="shield-pip" class="shield-pip" src="assets/img/gear-shield.webp" alt="Shield Ready" title="Aether Shield ready to block 1 hit">
+              <span id="armor-badge" class="armor-badge">🛡️ <span id="armor-count">1</span></span>
             </div>
             <div id="hero-dmg-pop" class="dmg-pop hero-pop">-1 HP!</div>
           </div>
 
-          <!-- Center Projectile Lane -->
           <div class="projectile-lane">
             <div id="projectile-bolt" class="projectile-bolt"></div>
           </div>
 
-          <!-- Big Monster Side -->
           <div id="enemy-visual" class="enemy-visual">
-            <img id="enemy-img" class="monster-art" src="assets/img/enemy-1-wraith.webp" alt="Monster">
-            <video id="enemy-video" class="monster-art" autoplay loop muted playsinline style="display:none;"></video>
+            <img id="enemy-img" class="monster-art spotlight-art" src="assets/img/enemy-1-wraith.webp" alt="Monster">
+            <video id="enemy-video" class="monster-art spotlight-art" autoplay loop muted playsinline style="display:none;"></video>
             <img id="vfx-overlay" class="vfx-overlay" src="assets/img/vfx-slash-cyan.webp" alt="">
-            <div id="dmg-pop" class="dmg-pop">-25!</div>
+            <div id="dmg-pop" class="dmg-pop">-32!</div>
           </div>
         </div>
 
-        <!-- Bottom Arena Bars: 3-Pip Overcharge + Enemy Double-Layer HP -->
+        <!-- Mana Meter + Real Monster HP Bar -->
         <div class="arena-bars">
-          <div id="overcharge-wrap" class="overcharge-wrap" title="Answer 3 in a row for Lightning Overdrive!">
-            <span>⚡</span>
-            <span id="oc-1" class="oc-pip"></span>
-            <span id="oc-2" class="oc-pip"></span>
-            <span id="oc-3" class="oc-pip"></span>
+          <div id="mana-pill" class="mana-pill" title="Answer right to gain Mana for Class & Magic Skills!">
+            <span>💧</span>
+            <span id="mp-1" class="mana-pip"></span>
+            <span id="mp-2" class="mana-pip"></span>
+            <span id="mp-3" class="mana-pip"></span>
+            <span id="mp-4" class="mana-pip"></span>
+            <span id="mp-5" class="mana-pip"></span>
           </div>
           <div class="enemy-hp-track">
             <div id="enemy-hp-trail" class="enemy-hp-trail" style="width: 100%;"></div>
             <div id="enemy-hp-fill" class="enemy-hp-fill" style="width: 100%;"></div>
+            <div id="enemy-hp-label" class="enemy-hp-label">80 / 80 HP</div>
           </div>
         </div>
+
+        <!-- Class Signature Skill + Learned Magic Active Skills -->
+        <div id="skill-cast-bar" class="skill-cast-bar"></div>
       </div>
 
       <!-- Question Panel -->
@@ -256,7 +250,7 @@
         <div class="q-top-row">
           <div id="q-mechanic-label" class="q-mechanic-label">
             <img id="q-mode-icon" src="assets/img/icon-mode-vocab.webp" alt="">
-            <span id="q-mode-text">LISTEN &amp; PICK 1</span>
+            <span id="q-mode-text">🎧 Listen &amp; Pick 1</span>
           </div>
           <button id="btn-play-audio" class="audio-btn" type="button">
             <img src="assets/img/ui-btn-audio.webp" alt="">
@@ -265,11 +259,9 @@
         </div>
 
         <p id="q-prompt" class="q-prompt">Loading battle...</p>
-
-        <!-- Dynamic Mechanic Container -->
         <div id="mechanic-container"></div>
 
-        <!-- Answer Feedback Box -->
+        <!-- Feedback Box -->
         <div id="feedback-box" class="feedback-box">
           <div id="feedback-head" class="feedback-head ok">
             <span id="feedback-title">Direct Hit!</span>
@@ -282,11 +274,11 @@
           </button>
         </div>
 
-        <!-- Bigger Tactical Items Bar with Plain Kid Hints -->
+        <!-- Tactical Items Bar -->
         <div class="items-bar">
           <button id="item-prism" class="item-btn" type="button">
             <div class="item-btn-top">
-              <img src="assets/img/item-hint-prism.webp" alt="">
+              <img class="spotlight-art" src="assets/img/item-hint-prism.webp" alt="">
               <span id="charge-prism" class="item-charge">×2</span>
             </div>
             <strong>50/50 Prism</strong>
@@ -294,7 +286,7 @@
           </button>
           <button id="item-echo" class="item-btn" type="button">
             <div class="item-btn-top">
-              <img src="assets/img/item-audio-crystal.webp" alt="">
+              <img class="spotlight-art" src="assets/img/item-audio-crystal.webp" alt="">
               <span id="charge-echo" class="item-charge">0.75×</span>
             </div>
             <strong>Slow Echo</strong>
@@ -302,11 +294,11 @@
           </button>
           <button id="item-potion" class="item-btn" type="button">
             <div class="item-btn-top">
-              <img src="assets/img/item-potion.webp" alt="">
+              <img class="spotlight-art" src="assets/img/item-potion.webp" alt="">
               <span id="charge-potion" class="item-charge">×1</span>
             </div>
             <strong>HP Elixir</strong>
-            <small>Heal +1 HP</small>
+            <small id="potion-hint-txt">Heal +1 HP</small>
           </button>
         </div>
       </div>
@@ -318,18 +310,15 @@
         <video id="result-banner-video" autoplay loop muted playsinline poster="assets/img/banner-victory.webp"></video>
       </div>
 
-      <!-- Interactive Tap-to-Open Treasure Chest -->
       <div id="chest-card" class="chest-interactive-card">
         <img class="chest-aura-bg" src="assets/img/ui-card-aura.webp" alt="">
         <button id="btn-tap-chest" class="chest-tap-btn unopened" type="button" aria-label="Tap to open reward chest">
-          <img id="result-chest-closed" src="assets/img/reward-chest.webp" alt="Closed Chest">
+          <img id="result-chest-closed" class="spotlight-art" src="assets/img/reward-chest.webp" alt="Closed Chest">
           <video id="result-chest-video" src="assets/anim/anim-chest-open.mp4" autoplay loop muted playsinline poster="assets/img/reward-chest.webp" style="display:none;"></video>
         </button>
         <div style="flex:1;position:relative;z-index:2;">
-          <div id="result-headline" style="font-size:18px;font-weight:900;color:var(--gold);">Tap the Chest to Open!</div>
-          <div id="result-subline" style="font-size:12px;color:#dceaff;margin-top:3px;">
-            Your battle loot is locked inside!
-          </div>
+          <div id="result-headline" style="font-size:18px;font-weight:900;color:var(--gold);">Tap Chest to Open!</div>
+          <div id="result-subline" style="font-size:12px;color:#eaf3ff;margin-top:3px;">Your battle loot is waiting inside!</div>
           <div id="result-rewards" style="display:none;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <span class="pill"><img src="assets/img/icon-xp-orb.webp" alt=""><span id="res-xp">+0 XP</span></span>
             <span class="pill"><img src="assets/img/icon-shard.webp" alt=""><span id="res-shards">+0</span></span>
@@ -337,33 +326,21 @@
         </div>
       </div>
 
-      <!-- Near-Miss Next Unlock Hook -->
       <div id="next-unlock-box" class="next-unlock-box">
         <div class="next-unlock-top">
-          <img id="next-unlock-img" src="assets/img/gear-blade.webp" alt="">
+          <img id="next-unlock-img" class="spotlight-art" src="assets/img/gear-blade.webp" alt="">
           <div style="flex:1;min-width:0;">
-            <div id="next-unlock-title" style="font-size:13px;font-weight:900;color:var(--gold);">Next Unlock: Runic Blade</div>
-            <div id="next-unlock-sub" style="font-size:11px;color:var(--text-muted);margin:2px 0 5px;">Collect Star Shards to unlock!</div>
-            <div class="xp-track">
-              <div id="next-unlock-fill" class="xp-fill" style="width: 40%;"></div>
-            </div>
+            <div id="next-unlock-title" style="font-size:13px;font-weight:900;color:var(--gold);">Next Unlock</div>
+            <div id="next-unlock-sub" style="font-size:11px;color:var(--text-muted);margin:2px 0 5px;">Collect Star Shards!</div>
+            <div class="xp-track"><div id="next-unlock-fill" class="xp-fill" style="width: 40%;"></div></div>
           </div>
         </div>
       </div>
 
       <div class="stat-grid">
-        <div class="stat-tile">
-          <div id="res-acc" class="stat-val">0%</div>
-          <div class="stat-lbl">Accuracy</div>
-        </div>
-        <div class="stat-tile">
-          <div id="res-time" class="stat-val">0:00</div>
-          <div class="stat-lbl">Duration</div>
-        </div>
-        <div class="stat-tile">
-          <div id="res-combo" class="stat-val">0x</div>
-          <div class="stat-lbl">Best Combo</div>
-        </div>
+        <div class="stat-tile"><div id="res-acc" class="stat-val">0%</div><div class="stat-lbl">Accuracy</div></div>
+        <div class="stat-tile"><div id="res-time" class="stat-val">0:00</div><div class="stat-lbl">Duration</div></div>
+        <div class="stat-tile"><div id="res-combo" class="stat-val">0x</div><div class="stat-lbl">Best Combo</div></div>
       </div>
 
       <div class="missed-box">
@@ -374,73 +351,142 @@
       <div class="cta-stack">
         <button id="btn-replay" class="btn-primary" type="button">⚔️ Battle Again!</button>
         <div class="hub-sub-row">
-          <button id="btn-result-armory" class="btn-secondary cyan-accent" type="button" style="justify-content:center;">
-            🛡️ Open Armory
-          </button>
-          <button id="btn-go-home" class="btn-secondary" type="button" style="justify-content:center;">
-            🏰 Academy Hub
-          </button>
+          <button id="btn-result-armory" class="btn-secondary cyan-accent" type="button" style="justify-content:center;">🛡️ Hero &amp; Skills</button>
+          <button id="btn-go-home" class="btn-secondary" type="button" style="justify-content:center;">🏰 Academy Hub</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MODAL: MENTOR QUICK GUIDE (FIRST RUN / ?) ==================== -->
+    <!-- ==================== MODAL: DIABLO PAPER-DOLL HERO SHEET + SKILL TREE + CHRONICLE ==================== -->
+    <div id="modal-hero-sheet" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img class="spotlight-art" src="assets/img/npc-smith.webp" alt="">
+            <span>Hero Sheet &amp; Magic</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pill"><img src="assets/img/icon-shard.webp" alt=""><span id="sheet-shards">0</span></span>
+            <button id="btn-close-hero-sheet" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="sheet-tabs" role="tablist">
+          <button id="tab-gear" class="sheet-tab active" type="button" data-tab="gear">⚔️ Equipment</button>
+          <button id="tab-skills" class="sheet-tab" type="button" data-tab="skills">✨ Skill Tree</button>
+          <button id="tab-lore" class="sheet-tab" type="button" data-tab="lore">📖 Chronicle</button>
+        </div>
+
+        <!-- TAB 1: DIABLO PAPER-DOLL EQUIPMENT -->
+        <div id="pane-gear" class="sheet-pane active">
+          <div class="paperdoll-stage">
+            <div class="slot-col">
+              <button id="slot-head" class="equip-slot" type="button" data-slot="head"></button>
+              <button id="slot-weapon" class="equip-slot selected-slot" type="button" data-slot="weapon"></button>
+              <button id="slot-armor" class="equip-slot" type="button" data-slot="armor"></button>
+            </div>
+
+            <div class="paperdoll-center">
+              <div class="paperdoll-hero-box">
+                <video id="paperdoll-hero-video" autoplay loop muted playsinline poster="assets/img/avatar-ranger.webp"></video>
+                <img id="paperdoll-hero-img" src="assets/img/avatar-weaver.webp" alt="Hero" style="display:none;">
+                <div id="paperdoll-class-banner" class="paperdoll-class-banner">LV.1 Astral Ranger</div>
+              </div>
+              <button id="slot-pet" class="paperdoll-pet-btn" type="button" data-slot="pet">
+                <img id="paperdoll-pet-img" class="spotlight-art" src="assets/img/ui-locked-monolith.webp" alt="">
+                <span id="paperdoll-pet-label">Tap to Equip Pet</span>
+              </button>
+            </div>
+
+            <div class="slot-col">
+              <button id="slot-amulet" class="equip-slot" type="button" data-slot="amulet"></button>
+              <button id="slot-offhand" class="equip-slot" type="button" data-slot="offhand"></button>
+              <button id="slot-relic" class="equip-slot" type="button" data-slot="relic"></button>
+            </div>
+          </div>
+
+          <div id="paperdoll-stats-ribbon" class="stats-ribbon"></div>
+
+          <div class="inspector-panel">
+            <div class="inspector-head">
+              <span id="inspector-title">Weapon Slot · Master Torin's Forge</span>
+              <span id="inspector-tip" style="color:var(--cyan);font-size:11px;">Tap any slot above</span>
+            </div>
+            <div id="inspector-list" class="inspector-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 3-BRANCH MAGIC SKILL TREE -->
+        <div id="pane-skills" class="sheet-pane">
+          <div class="skill-header-bar">
+            <span id="skill-sp-display">✨ Available Skill Points: 0 SP</span>
+            <button id="btn-respec-skills" class="btn-small gold" type="button" style="flex:0 0 auto;min-width:auto;padding:5px 10px;">Respec (Free)</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+            Earn <strong>+1 SP every Level-Up</strong> from English battles. Active skills spend Mana (💧) earned by answering correctly!
+          </div>
+          <div id="skill-tree-grid" class="skill-tree-grid"></div>
+        </div>
+
+        <!-- TAB 3: CHRONICLE STORYLINE & BESTIARY -->
+        <div id="pane-lore" class="sheet-pane">
+          <div style="font-size:12px;color:#eaf3ff;margin-bottom:8px;">
+            <strong>The Shattered Lexicon:</strong> Defeat corrupted Word-Beasts to restore all 4 Seal Fragments of Aetherium Academy!
+          </div>
+          <div id="chronicle-seals"></div>
+          <div style="font-size:12px;font-weight:900;color:var(--cyan);margin:10px 0 6px;text-transform:uppercase;">Monster Bestiary</div>
+          <div id="bestiary-grid" class="bestiary-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: STORYLINE BRIEFING CARD ==================== -->
+    <div id="modal-story" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img id="story-npc-icon" class="spotlight-art" src="assets/img/npc-mentor.webp" alt="">
+            <span id="story-title">Act I · Courtyard of Whispers</span>
+          </div>
+          <button id="btn-skip-story" class="icon-btn-mini" type="button" aria-label="Skip">✕</button>
+        </div>
+        <div class="mentor-row">
+          <img id="story-npc-portrait" class="spotlight-art" src="assets/img/npc-mentor.webp" alt="NPC">
+          <div>
+            <strong id="story-speaker" style="color:var(--gold);display:block;margin-bottom:3px;">Commander Aldric</strong>
+            <div id="story-dialogue" style="font-size:14px;line-height:1.42;color:#fff;"></div>
+          </div>
+        </div>
+        <button id="btn-continue-story" class="btn-primary" type="button">⚔️ Into Battle!</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MENTOR QUICK GUIDE ==================== -->
     <div id="modal-guide" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="modal-card">
         <div class="modal-header">
           <div class="modal-title">
-            <img src="assets/img/npc-mentor.webp" alt="">
+            <img class="spotlight-art" src="assets/img/npc-mentor.webp" alt="">
             <span>How to Play</span>
           </div>
           <button id="btn-close-guide-x" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
         </div>
         <img class="tutorial-banner" src="assets/img/ui-tutorial-banner.webp" alt="Academy Welcome">
-        <div class="mentor-row">
-          <img src="assets/img/npc-mentor.webp" alt="Mentor">
-          <div style="font-size:13px;line-height:1.4;">
-            <strong style="color:var(--gold);">Welcome, Hero!</strong> Pick your hero &amp; house, then defeat 4 monsters using British English!
-          </div>
-        </div>
         <div class="guide-steps">
           <div class="guide-item">
-            <img src="assets/img/ui-btn-audio.webp" alt="">
-            <div><strong>1. Listen &amp; Answer:</strong> Tap <em>Play en-GB</em> to hear the word, then pick an option or tap word tiles (no typing!).</div>
+            <img class="spotlight-art" src="assets/img/ui-btn-audio.webp" alt="">
+            <div><strong>1. Answer to Gain Mana (💧):</strong> Tap <em>Play en-GB</em> and answer right to strike the monster &amp; charge your Class Skill!</div>
           </div>
           <div class="guide-item">
-            <img src="assets/img/fx-combo.webp" alt="">
-            <div><strong>2. Right = Attack Monster!</strong> Get 3 right in a row to charge <strong>Lightning Overdrive ⚡⚡⚡</strong>!</div>
+            <img class="spotlight-art" src="assets/img/fx-combo.webp" alt="">
+            <div><strong>2. Watch Enemy Intent:</strong> When a monster glows <strong>🔥 Heavy Charge (2 HP)</strong>, cast a Shield or Stun skill!</div>
           </div>
           <div class="guide-item">
-            <img src="assets/img/icon-hp-crystal.webp" alt="">
-            <div><strong>3. Wrong = Monster Hits You!</strong> You lose 1 HP crystal, and missed words wait in <em>Weakness Forge</em> for bonus shards!</div>
+            <img class="spotlight-art" src="assets/img/gear-blade.webp" alt="">
+            <div><strong>3. Diablo Gear &amp; Skill Tree:</strong> Open <strong>Hero &amp; Skills</strong> to equip 6 slots, temper weapons, and spend Level-Up Skill Points!</div>
           </div>
         </div>
-        <button id="btn-close-guide" class="btn-primary" type="button">Got It — Let's Battle!</button>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL: ARMORY & PETS ==================== -->
-    <div id="modal-armory" class="modal-overlay" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div class="modal-header">
-          <div class="modal-title">
-            <img src="assets/img/npc-smith.webp" alt="">
-            <span>Armory &amp; Pets</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pill"><img src="assets/img/icon-shard.webp" alt=""><span id="armory-shards-count">0</span></span>
-            <button id="btn-close-armory" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
-          </div>
-        </div>
-        <div style="font-size:12px;color:#dceaff;margin-bottom:6px;">
-          Spend Star Shards on real battle powers — equip 1 Gear and 1 Pet to fight beside you!
-        </div>
-
-        <div class="armory-section-title">⚔️ Battle Gear (Equip 1)</div>
-        <div id="armory-gear-grid" class="armory-grid"></div>
-
-        <div class="armory-section-title">🐉 Companion Pets (Fights With You!)</div>
-        <div id="armory-pet-grid" class="armory-grid"></div>
+        <button id="btn-close-guide" class="btn-primary" type="button">Got It — Let's Play!</button>
       </div>
     </div>
 
@@ -448,9 +494,9 @@
     <div id="modal-boss" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="modal-card boss-splash">
         <video id="boss-warn-video" src="assets/anim/anim-boss-warning.mp4" autoplay loop muted playsinline poster="assets/img/banner-boss-warning.webp"></video>
-        <h2 style="margin:4px 0;color:#ff6b89;text-transform:uppercase;letter-spacing:0.06em;">Boss Alert: The Void Archivist</h2>
-        <p style="font-size:13px;color:#dceaff;margin:0 0 14px;">
-          Final 2 turns! Defeat the Boss to unlock a Legendary Chest &amp; hatch <strong>Spark Wyvern</strong>!
+        <h2 style="margin:4px 0;color:#ff809a;text-transform:uppercase;">Boss: The Void Archivist</h2>
+        <p style="font-size:13px;color:#eaf3ff;margin:0 0 12px;">
+          Watch his <strong>Arcane Ward</strong> &amp; <strong>Heavy Charge (2 HP)</strong>! Defeat him to claim the Seal of Truth &amp; hatch <strong>Spark Wyvern</strong>!
         </p>
         <button id="btn-enter-boss" class="btn-primary" type="button">⚔️ Face the Boss!</button>
       </div>
@@ -461,8 +507,8 @@
       <div class="modal-card empty-forge">
         <img src="assets/img/ui-all-clear.webp" alt="All Clear">
         <h3 style="margin:4px 0;color:var(--emerald);">Weakness Forge All Clear!</h3>
-        <p style="font-size:13px;color:#dceaff;margin:0 0 14px;">
-          Zero missed words waiting right now. Play a Battle first — any missed word comes here so you can master it and earn bonus Star Shards!
+        <p style="font-size:13px;color:#eaf3ff;margin:0 0 14px;">
+          Zero missed words waiting. Play a Campaign Battle first — missed words wait here for bonus shards &amp; Leitner Bane 2× crits!
         </p>
         <button id="btn-close-forge-empty" class="btn-primary" type="button">Got It</button>
       </div>
@@ -473,7 +519,7 @@
       <div class="modal-card">
         <div class="modal-header">
           <div class="modal-title">
-            <img src="assets/img/ui-parent-vault.webp" alt="">
+            <img class="spotlight-art" src="assets/img/ui-parent-vault.webp" alt="">
             <span>Parent Telemetry &amp; Backup</span>
           </div>
           <button id="btn-close-parent" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
@@ -482,11 +528,12 @@
         <div id="parent-summary" class="stat-grid"></div>
 
         <div class="parent-section">
-          <h4>Offline PWA Diagnostic</h4>
+          <h4>Offline PWA Diagnostic (v2.0)</h4>
           <div id="parent-sw-info" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Checking cache...</div>
           <div class="btn-row">
             <button id="btn-test-offline-audio" class="btn-small" type="button">Test en-GB Audio</button>
-            <button id="btn-warm-v1-cache" class="btn-small gold" type="button">Verify / Warm Cache</button>
+            <button id="btn-warm-v1-cache" class="btn-small gold" type="button">Warm Cache</button>
+            <button id="btn-force-update" class="btn-small" type="button">Force App Update</button>
           </div>
         </div>
 
@@ -499,14 +546,7 @@
           <h4>Daily Session Logs (HKT / UTC+8)</h4>
           <div style="overflow-x:auto;">
             <table class="log-table">
-              <thead>
-                <tr>
-                  <th>Date (HKT)</th>
-                  <th>Time</th>
-                  <th>Score</th>
-                  <th>Missed Keys</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date (HKT)</th><th>Time</th><th>Score</th><th>Missed Keys</th></tr></thead>
               <tbody id="parent-logs-body"></tbody>
             </table>
           </div>
@@ -514,7 +554,7 @@
 
         <div class="parent-section">
           <h4>Progress Backup Code (iOS 7-Day Safety)</h4>
-          <textarea id="parent-backup-code" class="backup-area" placeholder="Tap 'Copy Backup Code' to export, or paste a backup code here to restore..."></textarea>
+          <textarea id="parent-backup-code" class="backup-area" placeholder="Tap 'Copy Backup Code' to export, or paste a code to restore..."></textarea>
           <div class="btn-row">
             <button id="btn-copy-backup" class="btn-small" type="button">Copy Backup Code</button>
             <button id="btn-restore-backup" class="btn-small gold" type="button">Restore Code</button>

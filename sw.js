@@ -1,21 +1,29 @@
-/* Academy English Quest — Offline-First Two-Tier Service Worker (Phase 1)
- * - Pre-caches Phase 1 essentials immediately on install so Airplane Mode works right away.
- * - Background-warms remaining v1_core assets from schema/assets-manifest.json.
- * - Lazy-caches lazy_season2 assets strictly on demand.
- * - Full HTTP 206 Partial Content Range handling for iOS Safari offline <video>/<audio>.
+/* Academy English Quest — v2.0 Fast-Update Offline-First Service Worker
+ * Architecture:
+ * 1. SHELL_CACHE (aeq-shell-v2.0): Small core app shell (7 files, ~80 KB).
+ *    - Installs in <0.5s and activates immediately via skipWaiting() + clients.claim().
+ *    - Served Network-First (2.8s timeout) when online so updates appear on the VERY FIRST visit,
+ *      with instant cache fallback in Airplane Mode!
+ * 2. MEDIA_CACHE (aeq-media-v1): Immutable images, compressed MP4s, and en-GB MP3 audio.
+ *    - Persists across app updates so phones NEVER re-download ~16 MB of media on code updates!
+ *    - Warmed silently in background after activation; full HTTP 206 Range support for iOS Safari.
  */
 
-const CORE_CACHE = "aeq-core-v1.2.1";
+const SHELL_CACHE = "aeq-shell-v2.0";
+const MEDIA_CACHE = "aeq-media-v1";
 const LAZY_CACHE = "aeq-lazy-v1";
 
-const PHASE1_ESSENTIAL_URLS = [
+const SHELL_URLS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
   "./packs/v1-sample-10.json",
-  "./schema/assets-manifest.json",
+  "./schema/assets-manifest.json"
+];
+
+const ESSENTIAL_MEDIA_URLS = [
   "./assets/img/app-icon.webp",
   "./assets/img/app-icon-192.png",
   "./assets/img/app-icon-512.png",
@@ -23,9 +31,15 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/img/bg-battle.webp",
   "./assets/img/bg-library.webp",
   "./assets/img/bg-boss.webp",
+  "./assets/img/bg-sanctum.webp",
+  "./assets/img/map-world.webp",
   "./assets/img/avatar-ranger.webp",
   "./assets/img/avatar-knight.webp",
+  "./assets/img/avatar-weaver.webp",
+  "./assets/img/avatar-sentinel.webp",
   "./assets/img/frame-bronze.webp",
+  "./assets/img/frame-gold.webp",
+  "./assets/img/frame-lightning.webp",
   "./assets/img/house-storm.webp",
   "./assets/img/house-ember.webp",
   "./assets/img/house-aegis.webp",
@@ -34,6 +48,11 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/img/enemy-2-gargoyle.webp",
   "./assets/img/enemy-3-drake.webp",
   "./assets/img/enemy-4-boss.webp",
+  "./assets/img/enemy-5-golem.webp",
+  "./assets/img/enemy-7-knight.webp",
+  "./assets/img/enemy-8-titan.webp",
+  "./assets/img/enemy-17-mimic.webp",
+  "./assets/img/enemy-18-hound.webp",
   "./assets/img/vfx-slash-cyan.webp",
   "./assets/img/vfx-lightning-strike.webp",
   "./assets/img/vfx-nova-burst.webp",
@@ -61,11 +80,14 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/img/ui-locked-monolith.webp",
   "./assets/img/npc-mentor.webp",
   "./assets/img/npc-smith.webp",
+  "./assets/img/npc-oracle.webp",
   "./assets/img/nav-armory.webp",
   "./assets/img/gear-blade.webp",
   "./assets/img/gear-lantern.webp",
   "./assets/img/gear-shield.webp",
   "./assets/img/gear-amulet.webp",
+  "./assets/img/gear-circlet.webp",
+  "./assets/img/gear-cloak.webp",
   "./assets/img/pet-kestrel.webp",
   "./assets/img/pet-finch.webp",
   "./assets/img/pet-tortoise.webp",
@@ -79,6 +101,7 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/anim/anim-home.mp4",
   "./assets/anim/anim-avatar-ranger.mp4",
   "./assets/anim/anim-avatar-knight.mp4",
+  "./assets/anim/anim-npc-mentor.mp4",
   "./assets/anim/anim-boss-warning.mp4",
   "./assets/anim/anim-boss-drake.mp4",
   "./assets/anim/anim-boss-void.mp4",
@@ -99,6 +122,20 @@ const PHASE1_ESSENTIAL_URLS = [
   "./assets/audio/s1-010-conditional.mp3"
 ];
 
+function isShellRequest(req, url) {
+  if (req.mode === "navigate") return true;
+  const p = url.pathname;
+  return (
+    p.endsWith("/") ||
+    p.endsWith(".html") ||
+    p.endsWith(".css") ||
+    p.endsWith(".js") ||
+    p.endsWith("manifest.json") ||
+    p.includes("/packs/") ||
+    p.includes("/schema/")
+  );
+}
+
 async function notifyClients(payload) {
   const clients = await self.clients.matchAll({ includeUncontrolled: true });
   for (const client of clients) {
@@ -106,7 +143,13 @@ async function notifyClients(payload) {
   }
 }
 
-async function cacheInBatches(cache, urls, batchSize = 6, progressTag = "essential") {
+async function getTotalCachedCount() {
+  const [s, m] = await Promise.all([caches.open(SHELL_CACHE), caches.open(MEDIA_CACHE)]);
+  const [sk, mk] = await Promise.all([s.keys(), m.keys()]);
+  return sk.length + mk.length;
+}
+
+async function cacheInBatches(cache, urls, batchSize = 6, progressTag = "media", forceRefresh = false) {
   let done = 0;
   const total = urls.length;
   for (let i = 0; i < total; i += batchSize) {
@@ -114,7 +157,7 @@ async function cacheInBatches(cache, urls, batchSize = 6, progressTag = "essenti
     await Promise.all(
       slice.map(async (url) => {
         try {
-          const existing = await cache.match(url, { ignoreSearch: true });
+          const existing = forceRefresh ? null : await cache.match(url, { ignoreSearch: true });
           if (!existing) {
             const resp = await fetch(url, { cache: "no-cache" });
             if (resp && resp.ok) {
@@ -122,7 +165,7 @@ async function cacheInBatches(cache, urls, batchSize = 6, progressTag = "essenti
             }
           }
         } catch (_err) {
-          // Ignore individual failures during background warming so install stays resilient
+          // Offline or individual asset hiccup; keep moving
         } finally {
           done++;
         }
@@ -132,59 +175,77 @@ async function cacheInBatches(cache, urls, batchSize = 6, progressTag = "essenti
   }
 }
 
-async function warmRemainingV1Core() {
+async function warmMediaInBackground() {
   try {
-    const cache = await caches.open(CORE_CACHE);
-    const manifestResp = await cache.match("./schema/assets-manifest.json") || await fetch("./schema/assets-manifest.json");
-    if (!manifestResp || !manifestResp.ok) return;
-    const manifest = await manifestResp.clone().json();
-    const extraUrls = [];
-    const seen = new Set(PHASE1_ESSENTIAL_URLS);
-    for (const [cat, items] of Object.entries(manifest.assets || {})) {
-      const prefix = cat === "animations" ? "./assets/anim/" : "./assets/img/";
-      for (const it of items) {
-        if (it.tier === "v1_core") {
-          const u = prefix + it.file;
-          if (!seen.has(u)) {
-            seen.add(u);
-            extraUrls.push(u);
+    const media = await caches.open(MEDIA_CACHE);
+    await cacheInBatches(media, ESSENTIAL_MEDIA_URLS, 6, "essential", false);
+
+    const shell = await caches.open(SHELL_CACHE);
+    const manifestResp =
+      (await shell.match("./schema/assets-manifest.json", { ignoreSearch: true })) ||
+      (await fetch("./schema/assets-manifest.json"));
+    if (manifestResp && manifestResp.ok) {
+      const manifest = await manifestResp.clone().json();
+      const extraUrls = [];
+      const seen = new Set(ESSENTIAL_MEDIA_URLS);
+      for (const [cat, items] of Object.entries(manifest.assets || {})) {
+        const prefix = cat === "animations" ? "./assets/anim/" : "./assets/img/";
+        for (const it of items) {
+          if (it.tier === "v1_core") {
+            const u = prefix + it.file;
+            if (!seen.has(u)) {
+              seen.add(u);
+              extraUrls.push(u);
+            }
           }
         }
       }
+      if (extraUrls.length > 0) {
+        await cacheInBatches(media, extraUrls, 6, "v1_core", false);
+      }
     }
-    await cacheInBatches(cache, extraUrls, 6, "v1_core");
-    const keys = await cache.keys();
-    await notifyClients({ type: "CACHE_COMPLETE", cachedCount: keys.length });
+
+    const totalCount = await getTotalCachedCount();
+    await notifyClients({
+      type: "CACHE_COMPLETE",
+      cachedCount: totalCount,
+      essentialCount: SHELL_URLS.length + ESSENTIAL_MEDIA_URLS.length
+    });
   } catch (_err) {
-    // Offline during background warm is harmless; Phase 1 essentials are already cached
+    // Harmless when offline
   }
 }
 
+/* Fast install: ONLY cache the 7 tiny shell files (~80 KB) so SW updates activate in <0.5s! */
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      const cache = await caches.open(CORE_CACHE);
-      await cacheInBatches(cache, PHASE1_ESSENTIAL_URLS, 6, "essential");
+      const shell = await caches.open(SHELL_CACHE);
+      await cacheInBatches(shell, SHELL_URLS, 7, "shell", true);
       await self.skipWaiting();
     })()
   );
 });
 
+/* Activate: clean up old shell/core caches while preserving immutable MEDIA_CACHE across updates */
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((n) => n !== CORE_CACHE && n !== LAZY_CACHE)
+          .filter((n) => n !== SHELL_CACHE && n !== MEDIA_CACHE && n !== LAZY_CACHE)
           .map((n) => caches.delete(n))
       );
       await self.clients.claim();
-      const core = await caches.open(CORE_CACHE);
-      const keys = await core.keys();
-      await notifyClients({ type: "SW_READY", cachedCount: keys.length, essentialCount: PHASE1_ESSENTIAL_URLS.length });
-      // Warm remaining v1_core assets silently in background
-      warmRemainingV1Core();
+      const count = await getTotalCachedCount();
+      await notifyClients({
+        type: "SW_READY",
+        cachedCount: count,
+        essentialCount: SHELL_URLS.length + ESSENTIAL_MEDIA_URLS.length
+      });
+      // Background-warm any missing media without blocking app boot
+      warmMediaInBackground();
     })()
   );
 });
@@ -194,23 +255,24 @@ self.addEventListener("message", (event) => {
   if (event.data.type === "GET_CACHE_STATUS") {
     event.waitUntil(
       (async () => {
-        const core = await caches.open(CORE_CACHE);
-        const keys = await core.keys();
+        const count = await getTotalCachedCount();
         await notifyClients({
           type: "CACHE_STATUS",
-          cachedCount: keys.length,
-          essentialCount: PHASE1_ESSENTIAL_URLS.length
+          cachedCount: count,
+          essentialCount: SHELL_URLS.length + ESSENTIAL_MEDIA_URLS.length
         });
       })()
     );
   } else if (event.data.type === "WARM_ALL_V1") {
     event.waitUntil(
       (async () => {
-        const core = await caches.open(CORE_CACHE);
-        await cacheInBatches(core, PHASE1_ESSENTIAL_URLS, 6, "essential");
-        await warmRemainingV1Core();
+        const shell = await caches.open(SHELL_CACHE);
+        await cacheInBatches(shell, SHELL_URLS, 7, "shell", true);
+        await warmMediaInBackground();
       })()
     );
+  } else if (event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
   }
 });
 
@@ -261,22 +323,54 @@ async function handleRangeRequest(request, cachedResponse) {
   });
 }
 
+async function fetchWithTimeout(req, ms = 2800) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(req, { cache: "no-cache", signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // 1. App Shell (HTML / CSS / JS / JSON): Network-First with fast timeout -> Instant Offline Cache Fallback
+  if (isShellRequest(req, url)) {
+    event.respondWith(
+      (async () => {
+        const shell = await caches.open(SHELL_CACHE);
+        const indexUrl = new URL("./index.html", self.registration.scope).href;
+        try {
+          const netResp = await fetchWithTimeout(req, 2800);
+          if (netResp && netResp.ok && netResp.status === 200) {
+            await shell.put(req.mode === "navigate" ? indexUrl : req.url, netResp.clone());
+            return netResp;
+          }
+        } catch (_offlineOrSlow) {
+          // Fall back to cached shell immediately
+        }
+        const cached =
+          (await shell.match(req.url, { ignoreSearch: true })) ||
+          (req.mode === "navigate" ? await shell.match(indexUrl, { ignoreSearch: true }) : null);
+        return cached || new Response("Offline app shell unavailable", { status: 503 });
+      })()
+    );
+    return;
+  }
+
+  // 2. Media Assets (.webp / .png / .mp4 / .mp3): Cache-First + full HTTP 206 Range Support for iOS Safari
   event.respondWith(
     (async () => {
-      // Normalize navigation requests to index.html scoped cleanly for root or GitHub Pages subpaths
-      const indexUrl = new URL("./index.html", self.registration.scope).href;
-      const core = await caches.open(CORE_CACHE);
+      const media = await caches.open(MEDIA_CACHE);
       const lazy = await caches.open(LAZY_CACHE);
 
       let cached =
-        (await core.match(req.url, { ignoreSearch: true })) ||
-        (req.mode === "navigate" ? await core.match(indexUrl, { ignoreSearch: true }) : null) ||
+        (await media.match(req.url, { ignoreSearch: true })) ||
         (await lazy.match(req.url, { ignoreSearch: true }));
 
       if (cached) {
@@ -286,9 +380,7 @@ self.addEventListener("fetch", (event) => {
         return cached;
       }
 
-      // Not in cache: try network, and cache into lazy tier for future offline use
       try {
-        // Strip Range header for clean cacheable full fetch if media
         const netReq = req.headers.has("range") ? new Request(req.url, { method: "GET" }) : req;
         const netResp = await fetch(netReq);
         if (netResp && netResp.ok && netResp.status === 200) {
@@ -299,11 +391,7 @@ self.addEventListener("fetch", (event) => {
         }
         return netResp;
       } catch (_err) {
-        if (req.mode === "navigate") {
-          const fallback = await core.match("./index.html");
-          if (fallback) return fallback;
-        }
-        return new Response("Offline asset unavailable", { status: 503 });
+        return new Response("Offline media unavailable", { status: 503 });
       }
     })()
   );
