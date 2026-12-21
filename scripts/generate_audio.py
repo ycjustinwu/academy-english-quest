@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate pre-baked en-GB MP3 audio clips for a question pack using edge-tts."""
+"""Batch-generate pre-baked en-GB MP3 audio clips for one or more question packs using edge-tts."""
 import asyncio
 import json
 import os
@@ -12,37 +12,68 @@ VOICE_VOCAB = "en-GB-RyanNeural"
 VOICE_GRAMMAR = "en-GB-SoniaNeural"
 
 
-async def synth_one(text, voice, out_path, rate="-5%"):
+async def synth_one(sem, rel_audio, text, voice, rate):
+    out_path = os.path.join(ROOT, rel_audio)
+    if os.path.exists(out_path) and os.path.getsize(out_path) >= 2048:
+        return (rel_audio, "skip", os.path.getsize(out_path))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-    await comm.save(out_path)
+    async with sem:
+        last_err = ""
+        for attempt in range(4):
+            try:
+                comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+                await comm.save(out_path)
+                sz = os.path.getsize(out_path)
+                if sz >= 1024:
+                    return (rel_audio, "ok", sz)
+                last_err = f"tiny file {sz}B"
+            except Exception as e:
+                last_err = str(e)
+            await asyncio.sleep(1.5 * (attempt + 1))
+    return (rel_audio, f"fail:{last_err[:120]}", 0)
 
 
 async def main():
-    pack_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "packs", "v1-sample-10.json")
-    with open(pack_path, "r", encoding="utf-8") as f:
-        pack = json.load(f)
+    pack_paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not pack_paths:
+        pack_paths = [
+            os.path.join(ROOT, "packs", "v1-diagnostic.json"),
+            os.path.join(ROOT, "packs", "v1-track-a.json"),
+            os.path.join(ROOT, "packs", "v1-track-b.json"),
+        ]
 
-    generated = 0
-    for q in pack["questions"]:
-        rel_audio = q.get("audio_en_gb")
-        if not rel_audio:
-            continue
-        out_path = os.path.join(ROOT, rel_audio)
-        if q["domain"] == "vocab" and q.get("target_word"):
-            text = q["target_word"]
-            voice = VOICE_VOCAB
-            rate = "-8%"
+    jobs = []
+    for p in pack_paths:
+        pack = json.load(open(p, "r", encoding="utf-8"))
+        for q in pack["questions"]:
+            rel = q.get("audio_en_gb")
+            if not rel:
+                continue
+            if q["domain"] == "vocab" and q.get("target_word"):
+                jobs.append((rel, q["target_word"], VOICE_VOCAB, "-8%"))
+            else:
+                jobs.append((rel, q["answer"], VOICE_GRAMMAR, "-5%"))
+
+    print(f"Total audio targets: {len(jobs)}", flush=True)
+    sem = asyncio.Semaphore(6)
+    tasks = [synth_one(sem, rel, txt, voice, rate) for rel, txt, voice, rate in jobs]
+
+    ok = skip = fail = total_bytes = 0
+    for idx, coro in enumerate(asyncio.as_completed(tasks), 1):
+        rel, status, sz = await coro
+        total_bytes += sz
+        if status == "ok":
+            ok += 1
+        elif status == "skip":
+            skip += 1
         else:
-            text = q["answer"]
-            voice = VOICE_GRAMMAR
-            rate = "-5%"
-        await synth_one(text, voice, out_path, rate=rate)
-        size = os.path.getsize(out_path)
-        print(f"OK {rel_audio} ({size} bytes) <- [{voice}] {text!r}", flush=True)
-        generated += 1
+            fail += 1
+            print(f"FAIL {rel}: {status}", flush=True)
+        if idx % 40 == 0 or idx == len(jobs):
+            print(f"Progress {idx}/{len(jobs)} (ok={ok}, skip={skip}, fail={fail}, {total_bytes/1e6:.2f} MB)", flush=True)
 
-    print(f"Generated {generated} en-GB MP3 files.")
+    print(f"DONE: ok={ok}, skip={skip}, fail={fail}, total={total_bytes/1e6:.2f} MB", flush=True)
+    sys.exit(0 if fail == 0 else 1)
 
 
 if __name__ == "__main__":

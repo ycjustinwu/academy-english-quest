@@ -1,18 +1,26 @@
-/* Academy English Quest — v2.0 Offline-First RPG PWA
+/* Academy English Quest — v3.0 Full Campaign Offline-First RPG PWA
  * Features:
- * - Fast-update SW integration (updateViaCache: 'none' + controllerchange reload)
- * - Diablo-style Paper-Doll Character Sheet (6 anatomical slots + Companion + Tempering +1..+3)
- * - 4 Distinct RPG Classes (Astral Ranger, Rune Forger, Astral Weaver, Shadow Sentinel)
- * - 3-Branch 9-Node Magic Skill Tree (SP from XP Level-Ups, Mana from English answers)
- * - Slay-the-Spire Enemy Intent + Real Monster HP + Normal / Heroic Mode
- * - The Shattered Lexicon 4-Act Storyline + Monster Bestiary + Hidden Parent Vault
+ * - 20-Question CEFR Diagnostic Sorting Gate (A1–B2) -> automatic Track A (A1–B1) / Track B (B1–C1) routing
+ * - 10-Stage World Map across 4 Acts (120 Qs per Track, all 12 v1_core Monsters, Void Archivist & Chronos Titan bosses)
+ * - Cross-Pack Leitner Weakness Forge (20–30% weakness re-injection across all 260 approved questions)
+ * - Diablo Paper-Doll Character Sheet (6 slots + Tempering +1..+3), 4 Classes, 3-Branch 9-Node Skill Tree
+ * - 7 Unlockable Trophies, CEFR Rank Emblems, Unlockable Frames, Streak Companions, and 14-Day Parent Vault
  */
 (() => {
   "use strict";
 
   const SAVE_KEY = "aeq_save_v1";
   const SFX_KEY = "aeq_sfx_enabled";
-  const PACK_URL = "packs/v1-sample-10.json";
+  const PACK_URLS = {
+    diagnostic: "packs/v1-diagnostic.json",
+    track_a: "packs/v1-track-a.json",
+    track_b: "packs/v1-track-b.json"
+  };
+
+  const TRACK_META = {
+    track_a: { id: "track_a", name: "Track A · Academy Core", range: "A1–B1", packId: "v1-track-a" },
+    track_b: { id: "track_b", name: "Track B · Academy Vanguard", range: "B1–C1", packId: "v1-track-b" }
+  };
 
   const HOUSES = {
     storm: { name: "Tempest Spire", crest: "assets/img/house-storm.webp" },
@@ -245,7 +253,39 @@
       cost: 45,
       img: "assets/img/pet-fox.webp",
       desc: "Cipher Companion · Grants +1 Mana on 3× Combo"
+    },
+    {
+      id: "spark",
+      name: "Aether Spark",
+      cost: 0,
+      streakUnlock: 3,
+      img: "assets/img/pet-spark.webp",
+      desc: "3-Day Streak Reward (FREE) · +12 DMG & +1 Mana on 3× Combo!"
+    },
+    {
+      id: "lynx",
+      name: "Starlight Lynx",
+      cost: 0,
+      streakUnlock: 7,
+      img: "assets/img/pet-lynx.webp",
+      desc: "7-Day Streak Reward (FREE) · +16 DMG & Crit Burst on 3× Combo!"
     }
+  ];
+
+  const FRAME_CATALOG = [
+    { id: "bronze", name: "Bronze Cadet", img: "assets/img/frame-bronze.webp", unlockText: "Starter", check: () => true },
+    { id: "gold", name: "Golden Aegis", img: "assets/img/frame-gold.webp", unlockText: "Beat Stage 8 Boss", check: (p) => (p.boss_defeats || 0) >= 1 },
+    { id: "lightning", name: "Storm Sovereign", img: "assets/img/frame-lightning.webp", unlockText: "7d Streak or Titan", check: (p) => (p.streak_days || 0) >= 7 || (p.titan_defeats || 0) >= 1 }
+  ];
+
+  const TROPHY_CATALOG = [
+    { id: "first_victory", name: "First Victory", img: "assets/img/trophy-first-victory.webp", desc: "Win your first battle" },
+    { id: "flawless", name: "Flawless Mind", img: "assets/img/trophy-flawless.webp", desc: "100% accuracy in a 10-Q stage" },
+    { id: "speedrun", name: "Swift Scholar", img: "assets/img/trophy-speedrun.webp", desc: "Win a 10-Q stage under 3 min" },
+    { id: "comeback", name: "Forge Master", img: "assets/img/trophy-comeback.webp", desc: "Graduate 5 missed words" },
+    { id: "streak_7", name: "7-Day Flame", img: "assets/img/trophy-streak-7.webp", desc: "Reach a 7-day study streak" },
+    { id: "vocab_master", name: "Lexicon Master", img: "assets/img/trophy-vocab-master.webp", desc: "Master 50 unique vocab words" },
+    { id: "grammar_lord", name: "Grammar Lord", img: "assets/img/trophy-grammar-lord.webp", desc: "Beat Stage 8 or 25 grammar Qs" }
   ];
 
   /* ==================== 3-BRANCH 9-NODE MAGIC SKILL TREE ==================== */
@@ -268,35 +308,35 @@
   const STORY_SEALS = [
     {
       act: 1,
-      title: "Act I · Seal of Echoes",
+      title: "Act I · Courtyard of Whispers",
       npcName: "Commander Aldric",
       npcImg: "assets/img/npc-mentor.webp",
-      summary: "Ink Wraiths have invaded the Courtyard of Whispers. Speak true en-GB words to break their spell!",
-      unlockCheck: (p) => (p.battles_won || 0) >= 1
+      summary: "Ink Wraiths, Shadow Hounds, and Rune Mimics prowl Stages 1–3. Speak true British English to reclaim the Seal of Echoes!",
+      unlockCheck: (p) => getTrackStageCleared(p) >= 3
     },
     {
       act: 2,
-      title: "Act II · Seal of Syntax",
+      title: "Act II · The Broken Archive",
       npcName: "Archivist Lyra",
       npcImg: "assets/img/npc-oracle.webp",
-      summary: "Clockwork Gargoyles guard the Broken Archive. Watch their Arcane Ward & strike with Magic!",
-      unlockCheck: (p) => (p.battles_won || 0) >= 2
+      summary: "Clockwork Gargoyles and Eclipse Knights guard Stages 4–6. Watch their Arcane Ward & strike with Class Skills!",
+      unlockCheck: (p) => getTrackStageCleared(p) >= 6
     },
     {
       act: 3,
-      title: "Act III · Seal of Truth",
+      title: "Act III · Storm Observatory",
       npcName: "Master Torin",
       npcImg: "assets/img/npc-smith.webp",
-      summary: "The Void Archivist awaits atop Storm Observatory. Watch his 2-HP Heavy Charge and shatter him!",
-      unlockCheck: (p) => (p.boss_defeats || 0) >= 1
+      summary: "The Void Archivist awaits atop Stage 8. Shatter his 2-HP Heavy Charge to claim the Golden Frame & hatch Spark Wyvern!",
+      unlockCheck: (p) => (p.boss_defeats || 0) >= 1 || getTrackStageCleared(p) >= 8
     },
     {
       act: 4,
       title: "Act IV · Chronos Crucible",
       npcName: "Commander Aldric",
       npcImg: "assets/img/npc-mentor.webp",
-      summary: "Conquer Heroic Mode to prove your mastery before the 280-question Chronos Titan awakens!",
-      unlockCheck: (p) => (p.heroic_wins || 0) >= 1
+      summary: "Stages 9–10 lead to Chronos Titan, Season 1's Final Boss! Bring your strongest Diablo gear & Magic Skill Tree!",
+      unlockCheck: (p) => (p.titan_defeats || 0) >= 1 || getTrackStageCleared(p) >= 10
     }
   ];
 
@@ -306,48 +346,47 @@
     { id: "forge", label: "Clear 1 Forge Word", reward: 30 }
   ];
 
-  const ENCOUNTER_WAVES = [
-    {
-      id: "wraith",
-      name: "Ink Wraith",
-      rank: "Act I · Mob",
-      maxHp: 75,
-      img: "assets/img/enemy-1-wraith.webp",
-      anim: null,
-      boss: false,
-      intents: ["strike", "strike", "heavy"]
+  /* ==================== ALL 12 v1_core MONSTERS & 10 CAMPAIGN STAGES ==================== */
+  const MONSTERS = {
+    wraith: { id: "wraith", name: "Ink Wraith", rank: "Act I · Mob", maxHp: 75, img: "assets/img/enemy-1-wraith.webp", anim: null, boss: false, intents: ["strike", "strike", "heavy"] },
+    hound: { id: "hound", name: "Shadow Hound", rank: "Act I · Mob", maxHp: 85, img: "assets/img/enemy-18-hound.webp", anim: null, boss: false, intents: ["strike", "heavy", "strike"] },
+    mimic: { id: "mimic", name: "Rune Mimic", rank: "Act I · Mob", maxHp: 90, img: "assets/img/enemy-17-mimic.webp", anim: null, boss: false, intents: ["ward", "strike", "heavy"] },
+    drake: { id: "drake", name: "Storm Wyvern", rank: "Act I Miniboss", maxHp: 125, img: "assets/img/enemy-3-drake.webp", anim: "assets/anim/anim-boss-drake.mp4", boss: false, intents: ["heavy", "ward", "strike"] },
+    gargoyle: { id: "gargoyle", name: "Clockwork Gargoyle", rank: "Act II · Mob", maxHp: 105, img: "assets/img/enemy-2-gargoyle.webp", anim: null, boss: false, intents: ["ward", "strike", "heavy"] },
+    scarab: { id: "scarab", name: "Obsidian Scarab", rank: "Act II · Mob", maxHp: 110, img: "assets/img/enemy-19-scarab.webp", anim: null, boss: false, intents: ["ward", "ward", "heavy"] },
+    phantom: { id: "phantom", name: "Grimoire Phantom", rank: "Act II · Mob", maxHp: 115, img: "assets/img/enemy-20-phantom.webp", anim: null, boss: false, intents: ["strike", "heavy", "ward"] },
+    knight: { id: "knight", name: "Eclipse Knight", rank: "Act II Miniboss", maxHp: 145, img: "assets/img/enemy-7-knight.webp", anim: null, boss: false, intents: ["ward", "heavy", "strike"] },
+    golem: { id: "golem", name: "Rune Golem", rank: "Act III · Elite", maxHp: 150, img: "assets/img/enemy-5-golem.webp", anim: null, boss: false, intents: ["ward", "heavy", "strike"] },
+    serpent: { id: "serpent", name: "Astral Serpent", rank: "Act III · Elite", maxHp: 155, img: "assets/img/enemy-6-serpent.webp", anim: null, boss: false, intents: ["strike", "heavy", "ward"] },
+    void_boss: {
+      id: "void_boss", name: "The Void Archivist", rank: "Act III Boss", maxHp: 190,
+      img: "assets/img/enemy-4-boss.webp", anim: "assets/anim/anim-boss-void.mp4", boss: true, intents: ["ward", "heavy"],
+      warnTitle: "Boss: The Void Archivist",
+      warnDesc: "Watch his Arcane Ward & Heavy Charge (2 HP)! Defeat him to unlock the Golden Frame, Shadow Sentinel & hatch Spark Wyvern!"
     },
-    {
-      id: "gargoyle",
-      name: "Clockwork Gargoyle",
-      rank: "Act II · Mob",
-      maxHp: 100,
-      img: "assets/img/enemy-2-gargoyle.webp",
-      anim: null,
-      boss: false,
-      intents: ["ward", "strike", "heavy"]
-    },
-    {
-      id: "drake",
-      name: "Storm Wyvern",
-      rank: "Miniboss",
-      maxHp: 120,
-      img: "assets/img/enemy-3-drake.webp",
-      anim: "assets/anim/anim-boss-drake.mp4",
-      boss: false,
-      intents: ["heavy", "ward"]
-    },
-    {
-      id: "void_boss",
-      name: "The Void Archivist",
-      rank: "Act III Boss",
-      maxHp: 180,
-      img: "assets/img/enemy-4-boss.webp",
-      anim: "assets/anim/anim-boss-void.mp4",
-      boss: true,
-      intents: ["ward", "heavy"]
+    titan: {
+      id: "titan", name: "Chronos Titan", rank: "Final Boss", maxHp: 240,
+      img: "assets/img/enemy-8-titan.webp", anim: "assets/anim/anim-boss-titan.mp4", boss: true, isFinalBoss: true, intents: ["heavy", "ward"],
+      warnTitle: "Final Boss: Chronos Titan",
+      warnDesc: "Season 1's supreme guardian! Save Aegis Slam, Nova Rupture & Mana Shield for his Enraged 2-HP Heavy Charge!"
     }
+  };
+
+  const CAMPAIGN_STAGES = [
+    { stage: 1, act: 1, name: "Whispering Courtyard", tier: 1, waves: ["wraith", "hound"], isBoss: false },
+    { stage: 2, act: 1, name: "Mimic Cloister", tier: 2, waves: ["mimic", "wraith"], isBoss: false },
+    { stage: 3, act: 1, name: "Tempest Spire (Miniboss)", tier: 3, waves: ["hound", "drake"], isBoss: false },
+    { stage: 4, act: 2, name: "Clockwork Stacks", tier: 4, waves: ["gargoyle", "scarab"], isBoss: false },
+    { stage: 5, act: 2, name: "Haunted Scriptorium", tier: 5, waves: ["phantom", "gargoyle"], isBoss: false },
+    { stage: 6, act: 2, name: "Eclipse Bridge (Miniboss)", tier: 6, waves: ["scarab", "knight"], isBoss: false },
+    { stage: 7, act: 3, name: "Astral Conduit", tier: 7, waves: ["golem", "serpent"], isBoss: false },
+    { stage: 8, act: 3, name: "Observatory Apex · Void Boss", tier: 8, waves: ["serpent", "void_boss"], isBoss: true },
+    { stage: 9, act: 4, name: "Hall of Echoes", tier: 9, waves: ["golem", "knight"], isBoss: false },
+    { stage: 10, act: 4, name: "Chronos Crucible · Final Boss", tier: 10, waves: ["knight", "titan"], isBoss: true }
   ];
+
+  const DIAGNOSTIC_WAVES = ["wraith", "gargoyle", "drake", "void_boss"];
+  const ENCOUNTER_WAVES = Object.values(MONSTERS);
 
   /* ---------------- HKT (UTC+8) Time Helpers ---------------- */
   function nowHKTParts(date = new Date()) {
@@ -391,6 +430,9 @@
         companion: null,
         track: "track_a",
         cefr_start: "A2",
+        diagnostic_done: false,
+        diagnostic_scores: null,
+        stage_cleared: { track_a: 0, track_b: 0 },
         xp: 0,
         level: 1,
         shards: 0,
@@ -406,8 +448,13 @@
         respecs_used: 0,
         battles_won: 0,
         boss_defeats: 0,
+        titan_defeats: 0,
         heroic_wins: 0,
         heroic_mode: false,
+        graduated_count: 0,
+        mastered_keys: [],
+        trophies: [],
+        unlocked_frames: ["bronze"],
         bestiary: {},
         story_seen_acts: [],
         tutorial_seen: false,
@@ -426,6 +473,16 @@
     if (!Array.isArray(p.owned_pets)) p.owned_pets = [];
     if (!Array.isArray(p.skills)) p.skills = [];
     if (!Array.isArray(p.story_seen_acts)) p.story_seen_acts = [];
+    if (!Array.isArray(p.mastered_keys)) p.mastered_keys = [];
+    if (!Array.isArray(p.trophies)) p.trophies = [];
+    if (!Array.isArray(p.unlocked_frames) || p.unlocked_frames.length === 0) p.unlocked_frames = ["bronze"];
+    if (!p.stage_cleared || typeof p.stage_cleared !== "object") {
+      p.stage_cleared = { track_a: 0, track_b: 0 };
+    } else {
+      p.stage_cleared = { track_a: p.stage_cleared.track_a || 0, track_b: p.stage_cleared.track_b || 0 };
+    }
+    if (p.track !== "track_a" && p.track !== "track_b") p.track = "track_a";
+    if (!FRAME_CATALOG.some((f) => f.id === p.frame)) p.frame = "bronze";
     if (!p.slots || typeof p.slots !== "object") {
       p.slots = { ...base.profile.slots };
     } else {
@@ -630,15 +687,97 @@
 
   /* ---------------- App State ---------------- */
   let save = loadSave();
-  let packData = null;
+  let packs = { diagnostic: null, track_a: null, track_b: null };
+  let questionByKey = {};
+  let packsLoadedPromise = null;
   let session = null;
   let pendingResult = null;
   let selectedSlot = "weapon";
   let cachedCount = 0;
-  let essentialCount = 98;
+  let essentialCount = 396;
   let swStateLabel = "Ready";
   let feedbackDelayTimer = null;
   let storyContinueCb = null;
+
+  function getTrackStageCleared(p = save.profile) {
+    const tr = p.track === "track_b" ? "track_b" : "track_a";
+    return (p.stage_cleared && p.stage_cleared[tr]) || 0;
+  }
+
+  function getCurrentStageNum(p = save.profile) {
+    return Math.min(10, getTrackStageCleared(p) + 1);
+  }
+
+  function getRankInfo(p = save.profile) {
+    const cleared = getTrackStageCleared(p);
+    if (cleared >= 10 || (p.track === "track_b" && cleared >= 8)) {
+      return { name: "Mythic Sovereign", img: "assets/img/rank-5-mythic.webp" };
+    }
+    if (cleared >= 8 || (p.track === "track_b" && cleared >= 4)) {
+      return { name: "Platinum Archon", img: "assets/img/rank-4-platinum.webp" };
+    }
+    if (cleared >= 5 || p.track === "track_b") {
+      return { name: "Gold Vanguard", img: "assets/img/rank-3-gold.webp" };
+    }
+    if (cleared >= 2 || p.cefr_start === "A2") {
+      return { name: "Silver Scholar", img: "assets/img/rank-2-silver.webp" };
+    }
+    return { name: "Bronze Cadet", img: "assets/img/rank-1-bronze.webp" };
+  }
+
+  function getFrameImg(p = save.profile) {
+    const fr = FRAME_CATALOG.find((f) => f.id === p.frame) || FRAME_CATALOG[0];
+    return fr.img;
+  }
+
+  function evaluateUnlocksAndTrophies(meta = {}) {
+    const p = save.profile;
+    const newlyUnlocked = [];
+
+    // Streak pets (FREE unlocks!)
+    PET_CATALOG.forEach((pet) => {
+      if (pet.streakUnlock && (p.streak_days || 0) >= pet.streakUnlock && !p.owned_pets.includes(pet.id)) {
+        p.owned_pets.push(pet.id);
+        newlyUnlocked.push(`🐾 Companion Unlocked: ${pet.name}!`);
+      }
+    });
+
+    // Unlockable Avatar Frames
+    FRAME_CATALOG.forEach((fr) => {
+      if (fr.check(p) && !p.unlocked_frames.includes(fr.id)) {
+        p.unlocked_frames.push(fr.id);
+        p.frame = fr.id;
+        newlyUnlocked.push(`✨ New Frame: ${fr.name}!`);
+      }
+    });
+
+    const vocabMastered = (p.mastered_keys || []).filter((k) => k.startsWith("vocab:")).length;
+    const grammarMastered = (p.mastered_keys || []).filter((k) => k.startsWith("grammar:")).length;
+
+    const checks = {
+      first_victory: (p.battles_won || 0) >= 1,
+      flawless: !!meta.flawlessStage,
+      speedrun: !!meta.speedrunStage,
+      comeback: (p.graduated_count || 0) >= 5,
+      streak_7: (p.streak_days || 0) >= 7,
+      vocab_master: vocabMastered >= 50,
+      grammar_lord: (p.boss_defeats || 0) >= 1 || getTrackStageCleared(p) >= 8 || grammarMastered >= 25
+    };
+
+    TROPHY_CATALOG.forEach((tr) => {
+      if (checks[tr.id] && !p.trophies.includes(tr.id)) {
+        p.trophies.push(tr.id);
+        p.shards += 15;
+        newlyUnlocked.push(`🏆 Trophy: ${tr.name} (+15 ✦)!`);
+      }
+    });
+
+    if (newlyUnlocked.length > 0) {
+      persistSave(save);
+      setTimeout(() => showToast(newlyUnlocked[0]), 600);
+    }
+    return newlyUnlocked;
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -857,6 +996,10 @@
     $("btn-sfx-toggle").textContent = sfxEnabled ? "🔊" : "🔇";
 
     $("home-avatar-img").src = cls.img;
+    $("home-frame-overlay").src = getFrameImg(p);
+    const rankInfo = getRankInfo(p);
+    $("home-rank-img").src = rankInfo.img;
+    $("home-rank-img").title = rankInfo.name;
 
     const eqPet = getPetById(p.equipped_pet);
     const petBadge = $("home-pet-badge");
@@ -876,6 +1019,28 @@
     $("btn-mode-normal").className = "mode-pill" + (!p.heroic_mode ? " active-normal" : "");
     $("btn-mode-heroic").className = "mode-pill" + (p.heroic_mode ? " active-heroic" : "");
 
+    // World Map & Sorting Gate Strip + Dynamic Primary CTA
+    const trMeta = TRACK_META[p.track] || TRACK_META.track_a;
+    const cleared = getTrackStageCleared(p);
+    const curStageNum = getCurrentStageNum(p);
+    const curStageObj = CAMPAIGN_STAGES[curStageNum - 1] || CAMPAIGN_STAGES[0];
+
+    if (!p.diagnostic_done) {
+      $("home-track-title").textContent = "Sorting Gate Ready (20 Qs)";
+      $("home-stage-sub").textContent = `CEFR A1–B2 Placement · ${cleared} / 10 Stages`;
+      $("btn-start-icon").textContent = "🚪";
+      $("btn-start-label").textContent = "Take 20-Q Sorting Trial";
+    } else {
+      $("home-track-title").textContent = `${trMeta.name} (${trMeta.range})`;
+      $("home-stage-sub").textContent = cleared >= 10
+        ? `🏆 Season 1 Cleared (10/10) · Replay any Stage!`
+        : `Stage ${curStageNum}/10: ${curStageObj.name} · ${cleared} Cleared`;
+      $("btn-start-icon").textContent = curStageObj.isBoss ? "💀" : "⚔️";
+      $("btn-start-label").textContent = cleared >= 10
+        ? "🗺️ Open World Map (10/10)"
+        : `Stage ${curStageNum}: ${curStageObj.name}`;
+    }
+
     const dueCount = Object.keys(save.leitner_pool).length;
     $("forge-count-badge").textContent = dueCount === 1 ? "1 word waiting" : `${dueCount} words waiting`;
 
@@ -885,7 +1050,7 @@
       ? `✨ ${sp} Skill Pt ready!`
       : buyable > 0
         ? `⚔️ ${buyable} gear ready!`
-        : "Gear · Magic · Lore";
+        : `${p.trophies.length}/7 Trophies · Gear`;
 
     renderDailyQuests();
   }
@@ -900,7 +1065,9 @@
   function refreshNetworkBadge() {
     if (!navigator.onLine) {
       updateOfflineBadge("Offline ✓", "offline-mode");
-    } else if (cachedCount >= 7) {
+    } else if (cachedCount >= 360 || swStateLabel === "All Cached") {
+      updateOfflineBadge("Offline Ready ✓", "offline-ready");
+    } else if (cachedCount >= 120 && swStateLabel === "Active") {
       updateOfflineBadge("Offline Ready ✓", "offline-ready");
     } else {
       updateOfflineBadge(swStateLabel, "offline-caching");
@@ -988,7 +1155,13 @@
       PET_CATALOG.forEach((pet) => {
         const owned = p.owned_pets.includes(pet.id);
         const equipped = p.equipped_pet === pet.id;
-        const canBuy = !owned && !pet.bossUnlock && p.shards >= pet.cost;
+        const isSpecial = !!pet.bossUnlock || !!pet.streakUnlock;
+        const canBuy = !owned && !isSpecial && p.shards >= pet.cost;
+        const lockedLabel = pet.bossUnlock
+          ? "Stage 8 Boss"
+          : pet.streakUnlock
+            ? `${pet.streakUnlock}d Streak`
+            : `Hatch ${pet.cost}✦`;
         const row = document.createElement("div");
         row.className = "forge-item-row" + (equipped ? " equipped" : "");
         row.innerHTML = `
@@ -999,14 +1172,15 @@
           </div>
           <div class="forge-actions">
             <button type="button" class="loot-action-btn ${equipped ? "equipped" : owned ? "equip" : canBuy ? "" : "locked-btn"}">
-              ${equipped ? "Equipped ✓" : owned ? "Equip" : pet.bossUnlock ? "Boss Drop" : `Hatch ${pet.cost}✦`}
+              ${equipped ? "Equipped ✓" : owned ? "Equip" : lockedLabel}
             </button>
           </div>
         `;
         row.querySelector("button").addEventListener("click", () => {
           if (equipped) { p.equipped_pet = null; }
           else if (owned) { p.equipped_pet = pet.id; playSfx("heal"); showToast(`${pet.name} joined you!`); }
-          else if (pet.bossUnlock) { showToast("Defeat The Void Archivist (Act III Boss) to hatch FREE!"); return; }
+          else if (pet.bossUnlock) { showToast("Defeat Stage 8 Boss (The Void Archivist) to hatch FREE!"); return; }
+          else if (pet.streakUnlock) { showToast(`Reach a ${pet.streakUnlock}-day streak to unlock ${pet.name} FREE!`); return; }
           else if (p.shards >= pet.cost) {
             p.shards -= pet.cost;
             p.owned_pets.push(pet.id);
@@ -1193,6 +1367,52 @@
       sealsDiv.appendChild(card);
     });
 
+    // 7 Academy Trophies
+    const trophyDiv = $("trophy-grid");
+    trophyDiv.innerHTML = "";
+    TROPHY_CATALOG.forEach((tr) => {
+      const earned = (p.trophies || []).includes(tr.id);
+      const tile = document.createElement("div");
+      tile.className = "trophy-tile" + (earned ? " earned" : "");
+      tile.innerHTML = `
+        <img class="spotlight-art" src="${tr.img}" alt="${escapeHtml(tr.name)}">
+        <div style="min-width:0;">
+          <strong>${earned ? "✓ " : "🔒 "}${escapeHtml(tr.name)}</strong>
+          <small>${escapeHtml(tr.desc)}</small>
+        </div>
+      `;
+      trophyDiv.appendChild(tile);
+    });
+
+    // 3 Unlockable Avatar Frames
+    const frameDiv = $("frame-picker-row");
+    frameDiv.innerHTML = "";
+    FRAME_CATALOG.forEach((fr) => {
+      const unlocked = (p.unlocked_frames || ["bronze"]).includes(fr.id) || fr.check(p);
+      const selected = p.frame === fr.id;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "frame-chip" + (selected ? " selected" : "") + (!unlocked ? " locked" : "");
+      btn.innerHTML = `
+        <img src="${fr.img}" alt="${escapeHtml(fr.name)}">
+        <span>${escapeHtml(fr.name)}</span>
+        <small style="font-size:9px;color:${selected ? "var(--emerald)" : "var(--text-muted)"};">${selected ? "Active ✓" : unlocked ? "Tap to Equip" : `🔒 ${fr.unlockText}`}</small>
+      `;
+      btn.addEventListener("click", () => {
+        if (!unlocked) {
+          playSfx("miss");
+          showToast(`Unlock ${fr.name}: ${fr.unlockText}`);
+          return;
+        }
+        p.frame = fr.id;
+        persistSave(save);
+        playSfx("heal");
+        renderChronicle();
+        renderHome();
+      });
+      frameDiv.appendChild(btn);
+    });
+
     const bestDiv = $("bestiary-grid");
     bestDiv.innerHTML = "";
     ENCOUNTER_WAVES.forEach((w) => {
@@ -1205,6 +1425,93 @@
         <small>${kills > 0 ? `Slain ×${kills}` : "Undefeated"}</small>
       `;
       bestDiv.appendChild(tile);
+    });
+  }
+
+  /* ==================== 10-STAGE WORLD MAP & DIAGNOSTIC MODALS ==================== */
+  function openDiagnosticIntro() {
+    playSfx("tap");
+    $("modal-diagnostic-intro").classList.add("show");
+    const vid = $("diag-gate-video");
+    if (vid) vid.play().catch(() => {});
+  }
+
+  function openWorldMap() {
+    playSfx("tap");
+    renderWorldMap();
+    $("modal-world-map").classList.add("show");
+  }
+
+  function renderWorldMap() {
+    const p = save.profile;
+    const trMeta = TRACK_META[p.track] || TRACK_META.track_a;
+    const cleared = getTrackStageCleared(p);
+    const maxUnlocked = Math.min(10, cleared + 1);
+    const rankInfo = getRankInfo(p);
+
+    $("map-track-label").textContent = `${trMeta.name} (${trMeta.range})`;
+    $("map-progress-label").textContent = `${cleared} / 10 Stages Cleared · 120 Approved Quests`;
+    $("map-rank-img").src = rankInfo.img;
+
+    const container = $("world-map-stages");
+    container.innerHTML = "";
+
+    const acts = [
+      { act: 1, title: "Act I · Courtyard of Whispers (Stages 1–3)" },
+      { act: 2, title: "Act II · The Broken Archive (Stages 4–6)" },
+      { act: 3, title: "Act III · Storm Observatory (Stages 7–8)" },
+      { act: 4, title: "Act IV · Chronos Crucible (Stages 9–10)" }
+    ];
+
+    acts.forEach((actDef) => {
+      const hdr = document.createElement("div");
+      hdr.className = "map-act-header";
+      hdr.innerHTML = `<span>${escapeHtml(actDef.title)}</span>`;
+      container.appendChild(hdr);
+
+      const list = document.createElement("div");
+      list.className = "map-stage-list";
+
+      CAMPAIGN_STAGES.filter((s) => s.act === actDef.act).forEach((st) => {
+        const isCleared = st.stage <= cleared;
+        const isCurrent = st.stage === maxUnlocked && cleared < 10;
+        const isLocked = st.stage > maxUnlocked;
+        const bossMon = MONSTERS[st.waves[1]];
+        const nodeImg = st.isBoss
+          ? "assets/img/node-boss.webp"
+          : isCleared
+            ? "assets/img/node-cleared.webp"
+            : "assets/img/node-current.webp";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isLocked;
+        btn.className =
+          "stage-node" +
+          (st.isBoss ? " boss-stage" : "") +
+          (isCleared ? " cleared" : isCurrent ? " current" : "") +
+          (isLocked ? " locked" : "");
+
+        btn.innerHTML = `
+          <div class="stage-node-icon">
+            <img class="spotlight-art" src="${isLocked ? nodeImg : bossMon.img}" alt="">
+            <span class="stage-num-pill">${st.stage}</span>
+          </div>
+          <div class="stage-node-copy">
+            <strong>${escapeHtml(st.name)}</strong>
+            <small>Tier ${st.tier} · ${escapeHtml(MONSTERS[st.waves[0]].name)} &amp; ${escapeHtml(bossMon.name)}</small>
+          </div>
+          <span class="stage-node-cta">${isLocked ? "🔒 Locked" : isCleared ? "✓ Replay" : "⚔️ Play"}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          $("modal-world-map").classList.remove("show");
+          startBattle("stage", st.stage);
+        });
+        list.appendChild(btn);
+      });
+
+      container.appendChild(list);
     });
   }
 
@@ -1227,56 +1534,129 @@
     if (cb) cb();
   }
 
-  /* ---------------- Pack & Session Construction ---------------- */
-  async function loadSamplePack() {
-    if (packData) return packData;
-    const resp = await fetch(PACK_URL);
-    if (!resp.ok) throw new Error(`Failed to load ${PACK_URL}`);
-    packData = await resp.json();
-    return packData;
+  /* ---------------- Multi-Pack Loader & Session Construction (260 Approved Qs) ---------------- */
+  async function loadAllPacks() {
+    if (packs.diagnostic && packs.track_a && packs.track_b) return packs;
+    if (packsLoadedPromise) return packsLoadedPromise;
+    packsLoadedPromise = (async () => {
+      const keys = Object.keys(PACK_URLS);
+      await Promise.all(
+        keys.map(async (k) => {
+          if (packs[k]) return;
+          const resp = await fetch(PACK_URLS[k]);
+          if (!resp.ok) throw new Error(`Failed to load ${PACK_URLS[k]}`);
+          const data = await resp.json();
+          packs[k] = data;
+          (data.questions || []).forEach((q) => {
+            questionByKey[q.leitner_key] = { ...q, _packId: data.pack_id };
+          });
+        })
+      );
+      return packs;
+    })();
+    try {
+      return await packsLoadedPromise;
+    } catch (err) {
+      packsLoadedPromise = null;
+      throw err;
+    }
   }
 
-  function buildSessionQueue(mode) {
-    const allQs = packData.questions.map((q) => ({ ...q, isWeaknessBreak: false }));
+  function buildSessionQueue(mode, stageNum = 1) {
     const poolKeys = Object.keys(save.leitner_pool);
 
-    if (mode === "forge") {
-      return allQs
-        .filter((q) => poolKeys.includes(q.leitner_key))
-        .sort((a, b) => {
-          const pa = save.leitner_pool[a.leitner_key];
-          const pb = save.leitner_pool[b.leitner_key];
-          return pa.box - pb.box || pb.misses - pa.misses;
-        })
-        .map((q) => ({ ...q, isWeaknessBreak: true }));
+    if (mode === "diagnostic") {
+      const order = { A1: 1, A2: 2, B1: 3, B2: 4 };
+      return (packs.diagnostic.questions || [])
+        .map((q) => ({ ...q, isWeaknessBreak: false }))
+        .sort((a, b) => (order[a.cefr] || 9) - (order[b.cefr] || 9) || a.level_tier - b.level_tier);
     }
 
-    const bossQs = allQs.filter((q) => q.id === "S1-V-009" || q.id === "S1-G-010");
-    const nonBoss = allQs.filter((q) => q.id !== "S1-V-009" && q.id !== "S1-G-010");
+    if (mode === "forge") {
+      const sortedDue = poolKeys
+        .filter((k) => !!questionByKey[k])
+        .sort((ka, kb) => {
+          const pa = save.leitner_pool[ka];
+          const pb = save.leitner_pool[kb];
+          return pa.box - pb.box || pb.misses - pa.misses;
+        })
+        .slice(0, 10);
+      return sortedDue.map((k) => ({ ...questionByKey[k], isWeaknessBreak: true }));
+    }
 
-    const dueSorted = poolKeys.sort((ka, kb) => {
-      const a = save.leitner_pool[ka];
-      const b = save.leitner_pool[kb];
-      return a.box - b.box || b.misses - a.misses;
-    });
-    const reinjectSet = new Set(dueSorted.slice(0, 3));
+    // Campaign Stage Mode (10 Questions: 20-30% Cross-Pack Leitner Weakness Break + Stage Tier Qs)
+    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    const trackPack = packs[activeTrack];
+    const allTrackQs = (trackPack.questions || []).map((q) => ({ ...q, isWeaknessBreak: false }));
+    const masteredSet = new Set(save.profile.mastered_keys || []);
+    const stageDef = CAMPAIGN_STAGES[stageNum - 1] || CAMPAIGN_STAGES[0];
+    const targetSize = 10;
 
-    const flaggedNonBoss = nonBoss.map((q) => ({ ...q, isWeaknessBreak: reinjectSet.has(q.leitner_key) }));
-    const flaggedBoss = bossQs.map((q) => ({ ...q, isWeaknessBreak: reinjectSet.has(q.leitner_key) }));
-    flaggedNonBoss.sort((a, b) => a.level_tier - b.level_tier || (b.isWeaknessBreak ? 1 : 0) - (a.isWeaknessBreak ? 1 : 0));
-    return [...flaggedNonBoss, ...flaggedBoss];
+    // 1. Pull up to 3 due Leitner items across ALL 260 questions (20-30% re-injection)
+    const dueSorted = poolKeys
+      .filter((k) => !!questionByKey[k])
+      .sort((ka, kb) => {
+        const a = save.leitner_pool[ka];
+        const b = save.leitner_pool[kb];
+        return a.box - b.box || b.misses - a.misses;
+      });
+    const weaknessQs = dueSorted.slice(0, 3).map((k) => ({ ...questionByKey[k], isWeaknessBreak: true }));
+    const usedKeys = new Set(weaknessQs.map((q) => q.leitner_key));
+
+    // 2. Pull primary stage tier questions (prefer unmastered first, save boss_eligible for finale)
+    const tierPrimary = allTrackQs.filter((q) => q.level_tier === stageDef.tier && !usedKeys.has(q.leitner_key));
+    const unmastered = shuffle(tierPrimary.filter((q) => !masteredSet.has(q.leitner_key)));
+    const mastered = shuffle(tierPrimary.filter((q) => masteredSet.has(q.leitner_key)));
+    const orderedPrimary = [...unmastered, ...mastered];
+
+    const selected = [...weaknessQs];
+    for (const q of orderedPrimary) {
+      if (selected.length >= targetSize) break;
+      selected.push(q);
+      usedKeys.add(q.leitner_key);
+    }
+
+    // 3. Top up from adjacent tiers if stage tier has <10 items (e.g. Stage 9/10 boss gauntlets)
+    if (selected.length < targetSize) {
+      const adj = shuffle(
+        allTrackQs.filter((q) => !usedKeys.has(q.leitner_key) && Math.abs(q.level_tier - stageDef.tier) <= 2)
+      ).sort((a, b) => {
+        if (stageDef.isBoss) return (b.boss_eligible ? 1 : 0) - (a.boss_eligible ? 1 : 0);
+        return Math.abs(a.level_tier - stageDef.tier) - Math.abs(b.level_tier - stageDef.tier);
+      });
+      for (const q of adj) {
+        if (selected.length >= targetSize) break;
+        selected.push(q);
+        usedKeys.add(q.leitner_key);
+      }
+    }
+
+    // Put boss-eligible questions near the climax (turns 8-10)
+    const bossPart = selected.filter((q) => q.boss_eligible).slice(-2);
+    const bossIds = new Set(bossPart.map((q) => q.id));
+    const rest = selected.filter((q) => !bossIds.has(q.id));
+    return [...rest, ...bossPart];
   }
 
   function getEncounterForIndex(idx, total) {
-    if (total <= 4) return idx === total - 1 ? ENCOUNTER_WAVES[3] : ENCOUNTER_WAVES[0];
-    if (idx <= 2) return ENCOUNTER_WAVES[0];
-    if (idx <= 5) return ENCOUNTER_WAVES[1];
-    if (idx <= 7) return ENCOUNTER_WAVES[2];
-    return ENCOUNTER_WAVES[3];
+    if (!session) return MONSTERS.wraith;
+    if (session.mode === "diagnostic") {
+      if (idx < 5) return MONSTERS[DIAGNOSTIC_WAVES[0]];
+      if (idx < 10) return MONSTERS[DIAGNOSTIC_WAVES[1]];
+      if (idx < 15) return MONSTERS[DIAGNOSTIC_WAVES[2]];
+      return MONSTERS[DIAGNOSTIC_WAVES[3]];
+    }
+    if (session.mode === "forge") {
+      return idx >= Math.floor(total / 2) ? MONSTERS.gargoyle : MONSTERS.wraith;
+    }
+    const stageDef = CAMPAIGN_STAGES[(session.stageNum || 1) - 1] || CAMPAIGN_STAGES[0];
+    const split = Math.ceil(total / 2);
+    const monId = idx < split ? stageDef.waves[0] : stageDef.waves[1];
+    return MONSTERS[monId] || MONSTERS.wraith;
   }
 
-  async function launchBattleAfterStory(mode) {
-    const queue = buildSessionQueue(mode);
+  async function launchBattleAfterStory(mode, stageNum = 1) {
+    const queue = buildSessionQueue(mode, stageNum);
     if (queue.length === 0) {
       $("modal-forge-empty").classList.add("show");
       return;
@@ -1284,26 +1664,35 @@
 
     const stats = computeHeroStats();
     const started = nowHKTParts();
-    const hpMult = save.profile.heroic_mode ? 1.25 : 1.0;
+    const isHeroic = mode !== "diagnostic" && save.profile.heroic_mode;
+    const hpMult = isHeroic ? 1.25 : 1.0;
 
-    // Build real HP tracker per wave
+    // Build real HP tracker per monster
     const waveHpMap = {};
     ENCOUNTER_WAVES.forEach((w) => {
       const maxHp = Math.round(w.maxHp * hpMult);
       waveHpMap[w.id] = { hp: maxHp, maxHp, turnCount: 0, slain: false };
     });
 
+    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    const packIdLabel = mode === "diagnostic"
+      ? "v1-diagnostic"
+      : mode === "forge"
+        ? "v1-forge-all"
+        : `${TRACK_META[activeTrack].packId}:s${stageNum}`;
+
     session = {
       mode,
-      packId: mode === "forge" ? `${packData.pack_id}-forge` : packData.pack_id,
+      stageNum,
+      packId: packIdLabel,
       startedAtIso: started.iso,
       startedMs: Date.now(),
       turnStartMs: Date.now(),
       queue,
       idx: 0,
       stats,
-      hp: stats.maxHp,
-      maxHp: stats.maxHp,
+      hp: mode === "diagnostic" ? 5 : stats.maxHp,
+      maxHp: mode === "diagnostic" ? 5 : stats.maxHp,
       armor: stats.armor,
       mana: Math.min(5, stats.startMana),
       maxMana: 5,
@@ -1313,9 +1702,11 @@
       xpEarned: 0,
       shardsEarned: 0,
       missedKeys: [],
+      diagScores: { A1: 0, A2: 0, B1: 0, B2: 0 },
       answered: false,
       bossAlertShown: false,
       bossDefeatedThisRun: false,
+      titanDefeatedThisRun: false,
       secondWindUsed: false,
       waveHpMap,
       currentIntent: "strike",
@@ -1332,6 +1723,7 @@
     };
 
     $("hero-battle-avatar").src = stats.cls.img;
+    $("hero-battle-frame").src = getFrameImg(save.profile);
     $("hero-battle-name").textContent = (save.profile.name || "YOU").slice(0, 10);
     $("potion-hint-txt").textContent = hasSkill("elixir_mastery") ? "Heal +2 & +1💧" : "Heal +1 HP";
 
@@ -1348,24 +1740,36 @@
     renderTurn();
   }
 
-  async function startBattle(mode = "trial") {
+  async function startBattle(mode = "stage", stageNum = null) {
     ensureAudioContext();
     playSfx("tap");
     clearTimeout(feedbackDelayTimer);
     try {
-      await loadSamplePack();
+      await loadAllPacks();
     } catch (_err) {
-      showToast("Could not load question pack offline yet.");
+      showToast("Could not load question packs offline yet.");
       return;
     }
 
-    if (mode === "trial" && !save.profile.story_seen_acts.includes(1)) {
-      save.profile.story_seen_acts.push(1);
-      persistSave(save);
-      showStoryCard(0, () => launchBattleAfterStory(mode));
+    if (mode === "diagnostic") {
+      launchBattleAfterStory("diagnostic", 0);
       return;
     }
-    launchBattleAfterStory(mode);
+
+    const targetStage = stageNum || getCurrentStageNum(save.profile);
+    if (mode === "stage") {
+      const stageDef = CAMPAIGN_STAGES[targetStage - 1] || CAMPAIGN_STAGES[0];
+      if (!save.profile.story_seen_acts.includes(stageDef.act)) {
+        save.profile.story_seen_acts.push(stageDef.act);
+        persistSave(save);
+        showStoryCard(stageDef.act - 1, () => launchBattleAfterStory("stage", targetStage));
+        return;
+      }
+      launchBattleAfterStory("stage", targetStage);
+      return;
+    }
+
+    launchBattleAfterStory(mode, targetStage);
   }
 
   /* ---------------- Battle Rendering & Skills ---------------- */
@@ -1643,8 +2047,10 @@
     const total = session.queue.length;
     const wave = getEncounterForIndex(session.idx, total);
 
-    if (wave.boss && !session.bossAlertShown && session.mode === "trial") {
+    if (wave.boss && !session.bossAlertShown && (session.mode === "stage" || session.mode === "diagnostic")) {
       session.bossAlertShown = true;
+      $("boss-warn-title").textContent = wave.warnTitle || `Boss: ${wave.name}`;
+      $("boss-warn-desc").textContent = wave.warnDesc || "Watch the Boss's Heavy Charge (2 HP) and unleash your Class Skill!";
       $("modal-boss").classList.add("show");
       $("boss-warn-video").play().catch(() => {});
     }
@@ -1926,6 +2332,7 @@
       const nextStreak = (existing.streak || 0) + 1;
       if (nextStreak >= 2) {
         delete save.leitner_pool[key];
+        save.profile.graduated_count = (save.profile.graduated_count || 0) + 1;
         return "graduated";
       }
       save.leitner_pool[key] = {
@@ -1957,15 +2364,22 @@
       session.correct += 1;
       session.combo += 1;
       if (session.combo > session.bestCombo) session.bestCombo = session.combo;
+      if (session.mode === "diagnostic" && session.diagScores[q.cefr] !== undefined) {
+        session.diagScores[q.cefr] += 1;
+      }
+      if (!save.profile.mastered_keys.includes(q.leitner_key)) {
+        save.profile.mastered_keys.push(q.leitner_key);
+      }
 
       const elapsedSec = (Date.now() - session.turnStartMs) / 1000;
       const comboThreshold = hasSkill("chain_spark") ? 2 : 3;
       const isComboLightning = session.combo >= comboThreshold;
 
-      // Crit calculation (Ranger Eagle Eye fast bonus + Leitner Bane guaranteed crit!)
+      // Crit calculation (Ranger Eagle Eye fast bonus + Leitner Bane + Starlight Lynx guaranteed crit!)
       let critChance = session.stats.crit;
       if (cls.id === "ranger" && elapsedSec < 6) critChance += 25;
-      const guaranteedCrit = isComboLightning || (q.isWeaknessBreak && hasSkill("leitner_bane"));
+      const eqPetPre = getPetById(save.profile.equipped_pet);
+      const guaranteedCrit = isComboLightning || (q.isWeaknessBreak && hasSkill("leitner_bane")) || (isComboLightning && eqPetPre && eqPetPre.id === "lynx");
       const isCrit = guaranteedCrit || Math.random() * 100 < critChance;
 
       // Skill multipliers & Ward piercing
@@ -1999,7 +2413,7 @@
       const eqPet = getPetById(save.profile.equipped_pet);
       const petAssist = isComboLightning && !!eqPet;
       if (petAssist) {
-        dmg += eqPet.id === "drakelet" ? 15 : 12;
+        dmg += eqPet.id === "lynx" ? 16 : eqPet.id === "drakelet" ? 15 : 12;
       }
 
       // Apply Arcane Ward reduction unless pierced or crit
@@ -2012,10 +2426,12 @@
         waveSt.slain = true;
         save.profile.bestiary[wave.id] = (save.profile.bestiary[wave.id] || 0) + 1;
         if (wave.boss) session.bossDefeatedThisRun = true;
+        if (wave.isFinalBoss) session.titanDefeatedThisRun = true;
       }
-      // Also count final boss hit on Q10 if player finished the 10th question cleanly
+      // Also count final boss hit on the last question of a boss stage
       if (wave.boss && session.idx === session.queue.length - 1) {
         session.bossDefeatedThisRun = true;
+        if (wave.isFinalBoss) session.titanDefeatedThisRun = true;
       }
 
       // Mana generation strictly from correct English answers!
@@ -2023,7 +2439,7 @@
       if (cls.id === "weaver") manaGain += 1;
       if (isCrit && hasEquippedGear("blade")) manaGain += 1;
       if (q.isWeaknessBreak && hasEquippedGear("lantern")) manaGain += 1;
-      if (petAssist && eqPet.id === "fox") manaGain += 1;
+      if (petAssist && (eqPet.id === "fox" || eqPet.id === "spark")) manaGain += 1;
       session.mana = Math.min(session.maxMana, session.mana + manaGain);
 
       // Shadow Sentinel Soul Siphon heal on 3x Combo
@@ -2095,6 +2511,7 @@
       let shatterIdx = -1;
       let secondWind = false;
 
+      let diagnosticShield = false;
       if (!stunned) {
         if (session.armor > 0) {
           session.armor -= 1;
@@ -2103,7 +2520,10 @@
         } else {
           shatterIdx = Math.max(0, session.hp - 1);
           session.hp = Math.max(0, session.hp - incomingHp);
-          if (session.hp === 0 && hasSkill("second_wind") && !session.secondWindUsed) {
+          if (session.hp === 0 && session.mode === "diagnostic") {
+            session.hp = 1;
+            diagnosticShield = true;
+          } else if (session.hp === 0 && hasSkill("second_wind") && !session.secondWindUsed) {
             session.secondWindUsed = true;
             session.hp = 1;
             secondWind = true;
@@ -2111,7 +2531,7 @@
         }
       }
 
-      playMonsterCounterSequence({ blocked, stunned, damageHp: incomingHp, shatterIdx, secondWind });
+      playMonsterCounterSequence({ blocked, stunned, damageHp: incomingHp, shatterIdx, secondWind: secondWind || diagnosticShield });
 
       fbBox.classList.add("wrong");
       fbHead.className = "feedback-head bad";
@@ -2119,12 +2539,14 @@
         ? "💫 Monster Stunned — 0 Damage!"
         : blocked
           ? "🛡️ Armor Blocked the Hit!"
-          : secondWind
-            ? "🔥 Second Wind Saved You (1 HP)!"
-            : incomingHp === 2
-              ? `🔥 ${wave.name} Heavy Charge Hit!`
-              : `${wave.name} Struck You!`;
-      fbXp.textContent = stunned || blocked ? "0 HP Lost" : secondWind ? "1 HP Left!" : `-${incomingHp} HP`;
+          : diagnosticShield
+            ? "🛡️ Sorting Shield — Keep Going!"
+            : secondWind
+              ? "🔥 Second Wind Saved You (1 HP)!"
+              : incomingHp === 2
+                ? `🔥 ${wave.name} Heavy Charge Hit!`
+                : `${wave.name} Struck You!`;
+      fbXp.textContent = stunned || blocked ? "0 HP Lost" : (secondWind || diagnosticShield) ? "1 HP Kept!" : `-${incomingHp} HP`;
       fbAns.style.display = "block";
       fbAns.textContent = `Correct Answer: ${q.answer}`;
     }
@@ -2143,8 +2565,10 @@
       $("audio-btn-label").textContent = "Hear en-GB";
     }
 
-    const isLast = session.idx >= session.queue.length - 1 || session.hp <= 0;
-    $("btn-next-q").textContent = isLast ? "Claim Chest & Loot →" : "Next Turn →";
+    const isLast = session.idx >= session.queue.length - 1 || (session.mode !== "diagnostic" && session.hp <= 0);
+    $("btn-next-q").textContent = isLast
+      ? (session.mode === "diagnostic" ? "Complete Sorting Ceremony →" : "Claim Chest & Loot →")
+      : "Next Turn →";
 
     clearTimeout(feedbackDelayTimer);
     feedbackDelayTimer = setTimeout(() => { fbBox.classList.add("show"); }, 260);
@@ -2204,13 +2628,86 @@
     }
   }
 
+  function finishDiagnostic() {
+    stopCurrentSpeech();
+    clearTimeout(feedbackDelayTimer);
+    const durationSec = Math.max(1, Math.round((Date.now() - session.startedMs) / 1000));
+    const totalQ = session.queue.length;
+    const totalRight = session.correct;
+    const bands = session.diagScores;
+    const upperRight = (bands.B1 || 0) + (bands.B2 || 0);
+
+    // Deterministic CEFR Track Routing Formula
+    const assignedTrack = totalRight >= 13 && upperRight >= 6 ? "track_b" : "track_a";
+    const cefrStart = assignedTrack === "track_b"
+      ? (totalRight >= 16 ? "B2" : "B1")
+      : (totalRight < 8 ? "A1" : "A2");
+
+    updateStreak();
+    save.profile.diagnostic_done = true;
+    save.profile.track = assignedTrack;
+    save.profile.cefr_start = cefrStart;
+    save.profile.diagnostic_scores = { total: totalRight, ...bands };
+
+    const bonusXp = 120;
+    const bonusShards = 50;
+    save.profile.shards += bonusShards;
+    addXpAndCheckLevel(bonusXp);
+
+    save.session_logs.unshift({
+      date: nowHKTParts().date,
+      started_at: session.startedAtIso,
+      duration_sec: durationSec,
+      pack_id: "v1-diagnostic",
+      total_q: totalQ,
+      correct_q: totalRight,
+      missed_keys: session.missedKeys.slice()
+    });
+    if (save.session_logs.length > 100) save.session_logs.length = 100;
+    evaluateUnlocksAndTrophies({});
+    persistSave(save);
+
+    const trMeta = TRACK_META[assignedTrack];
+    const rankImgMap = {
+      A1: "assets/img/rank-1-bronze.webp",
+      A2: "assets/img/rank-2-silver.webp",
+      B1: "assets/img/rank-3-gold.webp",
+      B2: "assets/img/rank-4-platinum.webp"
+    };
+    $("sort-rank-img").src = rankImgMap[cefrStart] || "assets/img/rank-2-silver.webp";
+    $("sort-track-headline").textContent = `${trMeta.name} (${trMeta.range})`;
+    $("sort-track-desc").textContent =
+      `Score ${totalRight}/${totalQ} · Starting CEFR: ${cefrStart} · Awarded +${bonusXp} XP & +${bonusShards} ✦!`;
+
+    $("sort-cefr-bars").innerHTML = ["A1", "A2", "B1", "B2"]
+      .map((b) => `<div class="cefr-bar-tile"><strong>${bands[b] || 0} / 5</strong><small>CEFR ${b}</small></div>`)
+      .join("");
+
+    $("sort-missed-note").textContent = session.missedKeys.length > 0
+      ? `${session.missedKeys.length} missed items were saved to Weakness Forge so you can master them for 2× bonus rewards!`
+      : "Flawless 20/20 placement — incredible British English mastery!";
+
+    session = null;
+    playSfx("victory");
+    renderHome();
+    switchScreen("home");
+    $("modal-sorting-result").classList.add("show");
+  }
+
   function finishSession() {
+    if (session && session.mode === "diagnostic") {
+      finishDiagnostic();
+      return;
+    }
     stopCurrentSpeech();
     clearTimeout(feedbackDelayTimer);
     const durationSec = Math.max(1, Math.round((Date.now() - session.startedMs) / 1000));
     const total = session.idx + 1;
     const accuracy = Math.round((session.correct / total) * 100);
     const won = session.hp > 0 && accuracy >= 50;
+    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    const stageNum = session.stageNum || 1;
+    const modeFinished = session.mode;
 
     const shardBonus = Math.round(session.shardsEarned * (session.stats.shardPct / 100));
     const totalShards = session.shardsEarned + shardBonus;
@@ -2219,10 +2716,18 @@
     save.profile.shards += totalShards;
     const leveledUp = addXpAndCheckLevel(session.xpEarned);
 
-    if (session.mode === "trial") completeDailyQuest("trial");
+    if (modeFinished === "stage") completeDailyQuest("trial");
+    let stageAdvanced = false;
     if (won) {
       save.profile.battles_won = (save.profile.battles_won || 0) + 1;
       if (save.profile.heroic_mode) save.profile.heroic_wins = (save.profile.heroic_wins || 0) + 1;
+      if (modeFinished === "stage") {
+        const prevCleared = getTrackStageCleared(save.profile);
+        if (stageNum > prevCleared) {
+          save.profile.stage_cleared[activeTrack] = stageNum;
+          stageAdvanced = true;
+        }
+      }
     }
 
     let hatchedWyvern = false;
@@ -2233,6 +2738,9 @@
         save.profile.equipped_pet = "drakelet";
         hatchedWyvern = true;
       }
+    }
+    if (won && session.titanDefeatedThisRun) {
+      save.profile.titan_defeats = (save.profile.titan_defeats || 0) + 1;
     }
 
     save.session_logs.unshift({
@@ -2245,14 +2753,24 @@
       missed_keys: session.missedKeys.slice()
     });
     if (save.session_logs.length > 100) save.session_logs.length = 100;
+
+    evaluateUnlocksAndTrophies({
+      flawlessStage: won && modeFinished === "stage" && accuracy === 100 && total >= 10,
+      speedrunStage: won && modeFinished === "stage" && durationSec < 180 && total >= 10
+    });
     persistSave(save);
 
     const isLegendary = won && (session.bossDefeatedThisRun || save.profile.heroic_mode || accuracy >= 90);
+    const nextStageNum = won && modeFinished === "stage" && stageNum < 10 ? stageNum + 1 : stageNum;
     pendingResult = {
       won,
       leveledUp,
       isLegendary,
       hatchedWyvern,
+      titanDefeated: won && session.titanDefeatedThisRun,
+      stageAdvanced,
+      modeFinished,
+      nextStageNum,
       xpEarned: session.xpEarned,
       totalShards,
       chestOpened: false
@@ -2278,7 +2796,7 @@
 
     $("result-headline").textContent = isLegendary ? "✨ Tap Legendary Chest!" : "🎁 Tap Chest to Open!";
     $("result-subline").textContent = won
-      ? "Tap the glowing chest to reveal your battle loot!"
+      ? (stageAdvanced ? `Stage ${stageNum} Cleared! Tap the chest to claim your loot!` : "Tap the glowing chest to reveal your battle loot!")
       : "Aldric's Tip: Watch 🔥 Heavy Charge (2 HP) and save Mana Shield or Aegis Slam!";
     $("result-rewards").style.display = "none";
     $("res-xp").textContent = `+${session.xpEarned} XP`;
@@ -2287,6 +2805,17 @@
     $("res-acc").textContent = `${accuracy}%`;
     $("res-time").textContent = formatDuration(durationSec);
     $("res-combo").textContent = `${session.bestCombo}x`;
+
+    const replayBtn = $("btn-replay");
+    if (modeFinished === "forge") {
+      replayBtn.textContent = "🔥 Forge Again";
+    } else if (won && stageNum < 10) {
+      replayBtn.textContent = `⚔️ Next: Stage ${nextStageNum} →`;
+    } else if (won && stageNum >= 10) {
+      replayBtn.textContent = "🗺️ Open World Map (10/10!)";
+    } else {
+      replayBtn.textContent = `⚔️ Retry Stage ${stageNum}`;
+    }
 
     const missedList = $("res-missed-list");
     missedList.innerHTML = "";
@@ -2327,9 +2856,12 @@
     chestVid.load();
     chestVid.play().catch(() => {});
 
-    if (pendingResult.hatchedWyvern) {
+    if (pendingResult.titanDefeated) {
+      $("result-headline").textContent = "👑 CHRONOS TITAN DEFEATED!";
+      $("result-subline").textContent = "Season 1 conquered! Mythic Rank & Storm Sovereign Frame unlocked!";
+    } else if (pendingResult.hatchedWyvern) {
       $("result-headline").textContent = "🐉 HATCHED: Spark Wyvern!";
-      $("result-subline").textContent = "Boss defeated! Dragon companion equipped + Shadow Sentinel unlocked!";
+      $("result-subline").textContent = "Stage 8 Boss defeated! Dragon companion, Golden Frame & Shadow Sentinel unlocked!";
     } else if (pendingResult.leveledUp) {
       $("result-headline").textContent = `🎉 LEVEL UP! Lv.${save.profile.level} (+1 Skill Pt!)`;
       $("result-subline").textContent = "Open Hero & Skills to unlock a new Magic Skill!";
@@ -2340,8 +2872,9 @@
     $("result-rewards").style.display = "flex";
   }
 
-  /* ---------------- Hidden Parent Dashboard ---------------- */
+  /* ---------------- Hidden Parent Dashboard (Outside Judge #1 Telemetry) ---------------- */
   function openParentDashboard() {
+    const p = save.profile;
     const logs = save.session_logs;
     const totalSessions = logs.length;
     const avgAcc = totalSessions
@@ -2351,14 +2884,36 @@
       ? Math.round(logs.reduce((acc, l) => acc + (l.duration_sec || 0), 0) / totalSessions)
       : 0;
 
+    // 14-day unique active HKT days
+    const todayDate = new Date(`${nowHKTParts().date}T00:00:00+08:00`);
+    const activeDates14d = new Set();
+    logs.forEach((l) => {
+      if (!l.date) return;
+      const d = new Date(`${l.date}T00:00:00+08:00`);
+      const diff = Math.round((todayDate - d) / 86400000);
+      if (diff >= 0 && diff < 14) activeDates14d.add(l.date);
+    });
+
+    const cleared = getTrackStageCleared(p);
+    const masteredCnt = (p.mastered_keys || []).length;
+    const trShort = p.track === "track_b" ? "Track B" : "Track A";
+
     $("parent-summary").innerHTML = `
-      <div class="stat-tile"><div class="stat-val">${totalSessions}</div><div class="stat-lbl">Sessions</div></div>
+      <div class="stat-tile"><div class="stat-val">${activeDates14d.size}/14</div><div class="stat-lbl">14d Active</div></div>
       <div class="stat-tile"><div class="stat-val">${avgAcc}%</div><div class="stat-lbl">Avg Acc</div></div>
       <div class="stat-tile"><div class="stat-val">${formatDuration(avgSec)}</div><div class="stat-lbl">Avg Time</div></div>
+      <div class="stat-tile"><div class="stat-val">${trShort}</div><div class="stat-lbl">Start ${escapeHtml(p.cefr_start || "A2")}</div></div>
+      <div class="stat-tile"><div class="stat-val">${cleared}/10</div><div class="stat-lbl">Stages</div></div>
+      <div class="stat-tile"><div class="stat-val">${masteredCnt}</div><div class="stat-lbl">Mastered (${p.graduated_count || 0}🎓)</div></div>
     `;
 
+    const ds = p.diagnostic_scores;
+    $("parent-diag-summary").textContent = ds
+      ? `Diagnostic: ${ds.total}/20 (A1: ${ds.A1}/5 · A2: ${ds.A2}/5 · B1: ${ds.B1}/5 · B2: ${ds.B2}/5) → Active: ${(TRACK_META[p.track] || TRACK_META.track_a).name}`
+      : `Diagnostic not taken yet · Current Track: ${(TRACK_META[p.track] || TRACK_META.track_a).name}`;
+
     $("parent-sw-info").textContent =
-      `Network: ${navigator.onLine ? "Online" : "OFFLINE (Airplane Mode)"} · SW: ${swStateLabel} · Cached files: ${cachedCount}`;
+      `Network: ${navigator.onLine ? "Online" : "OFFLINE (Airplane Mode)"} · SW: ${swStateLabel} · Cached: ${cachedCount} / ${essentialCount}`;
 
     const poolDiv = $("parent-leitner-list");
     poolDiv.innerHTML = "";
@@ -2456,12 +3011,13 @@
     navigator.serviceWorker.addEventListener("message", (event) => {
       const msg = event.data || {};
       if (msg.type === "CACHE_PROGRESS") {
-        swStateLabel = msg.stage === "shell" ? "Updating..." : `Warming ${msg.done}/${msg.total}`;
+        const tag = msg.stage === "audio" ? "Audio" : msg.stage === "visuals" ? "Art" : "Shell";
+        swStateLabel = msg.stage === "shell" ? "Updating..." : `${tag} ${msg.done}/${msg.total}`;
         refreshNetworkBadge();
       } else if (msg.type === "SW_READY" || msg.type === "CACHE_STATUS" || msg.type === "CACHE_COMPLETE") {
         cachedCount = msg.cachedCount || cachedCount;
         essentialCount = msg.essentialCount || essentialCount;
-        swStateLabel = msg.type === "CACHE_COMPLETE" ? "All v1_core Cached" : "Active";
+        swStateLabel = msg.type === "CACHE_COMPLETE" ? "All Cached" : "Active";
         refreshNetworkBadge();
       }
     });
@@ -2590,7 +3146,28 @@
     $("btn-continue-story").addEventListener("click", () => { playSfx("tap"); closeStoryCard(); });
     $("btn-skip-story").addEventListener("click", () => { playSfx("tap"); closeStoryCard(); });
 
-    $("btn-start-trial").addEventListener("click", () => startBattle("trial"));
+    $("btn-open-world-map").addEventListener("click", openWorldMap);
+    $("btn-close-world-map").addEventListener("click", () => { playSfx("tap"); $("modal-world-map").classList.remove("show"); });
+    $("btn-close-diag-intro").addEventListener("click", () => { playSfx("tap"); $("modal-diagnostic-intro").classList.remove("show"); });
+    $("btn-begin-diagnostic").addEventListener("click", () => {
+      $("modal-diagnostic-intro").classList.remove("show");
+      startBattle("diagnostic");
+    });
+    $("btn-close-sorting-result").addEventListener("click", () => { playSfx("tap"); $("modal-sorting-result").classList.remove("show"); });
+    $("btn-sorting-open-map").addEventListener("click", () => {
+      $("modal-sorting-result").classList.remove("show");
+      openWorldMap();
+    });
+
+    $("btn-start-trial").addEventListener("click", () => {
+      if (!save.profile.diagnostic_done) {
+        openDiagnosticIntro();
+      } else if (getTrackStageCleared(save.profile) >= 10) {
+        openWorldMap();
+      } else {
+        startBattle("stage", getCurrentStageNum(save.profile));
+      }
+    });
     $("btn-start-forge").addEventListener("click", () => startBattle("forge"));
 
     $("btn-quit-battle").addEventListener("click", () => {
@@ -2656,7 +3233,7 @@
       stopCurrentSpeech();
       clearTimeout(feedbackDelayTimer);
       playSfx("tap");
-      if (session.idx >= session.queue.length - 1 || session.hp <= 0) {
+      if (session.idx >= session.queue.length - 1 || (session.mode !== "diagnostic" && session.hp <= 0)) {
         finishSession();
       } else {
         session.idx += 1;
@@ -2674,13 +3251,48 @@
     });
 
     $("btn-tap-chest").addEventListener("click", openResultChest);
-    $("btn-replay").addEventListener("click", () => startBattle("trial"));
+    $("btn-replay").addEventListener("click", () => {
+      if (!pendingResult) { startBattle("stage"); return; }
+      if (pendingResult.modeFinished === "forge") { startBattle("forge"); return; }
+      if (pendingResult.won && pendingResult.nextStageNum >= 10 && getTrackStageCleared(save.profile) >= 10) {
+        renderHome();
+        switchScreen("home");
+        openWorldMap();
+        return;
+      }
+      startBattle("stage", pendingResult.nextStageNum);
+    });
     $("btn-go-home").addEventListener("click", () => { renderHome(); switchScreen("home"); });
     $("btn-close-forge-empty").addEventListener("click", () => { $("modal-forge-empty").classList.remove("show"); });
     $("btn-close-parent").addEventListener("click", () => { $("modal-parent").classList.remove("show"); });
 
+    $("btn-switch-track-a").addEventListener("click", () => {
+      save.profile.track = "track_a";
+      save.profile.diagnostic_done = true;
+      persistSave(save);
+      playSfx("tap");
+      renderHome();
+      openParentDashboard();
+      showToast("Switched to Track A · Academy Core (A1–B1)");
+    });
+
+    $("btn-switch-track-b").addEventListener("click", () => {
+      save.profile.track = "track_b";
+      save.profile.diagnostic_done = true;
+      persistSave(save);
+      playSfx("tap");
+      renderHome();
+      openParentDashboard();
+      showToast("Switched to Track B · Academy Vanguard (B1–C1)");
+    });
+
+    $("btn-rerun-diagnostic").addEventListener("click", () => {
+      $("modal-parent").classList.remove("show");
+      openDiagnosticIntro();
+    });
+
     $("btn-test-offline-audio").addEventListener("click", async () => {
-      const ok = await playEnGbAudio("assets/audio/s1-001-cautious.mp3", 1.0);
+      const ok = await playEnGbAudio("assets/audio/diag/d-001-brave.mp3", 1.0);
       showToast(ok ? "en-GB MP3 playback OK!" : "Audio blocked — check device mute switch.");
     });
 
@@ -2738,7 +3350,7 @@
   renderHome();
   bindEvents();
   initServiceWorker();
-  loadSamplePack().catch(() => {});
+  loadAllPacks().catch(() => {});
 
   if (!save.profile.tutorial_seen) {
     setTimeout(() => { $("modal-guide").classList.add("show"); }, 350);

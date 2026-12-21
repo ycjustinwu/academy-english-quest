@@ -49,9 +49,9 @@
 
       <!-- Long-press title for 3s to open Hidden Parent Dashboard -->
       <section id="title-hold-zone" class="title-block" aria-label="Academy English Quest">
-        <div class="title-kicker">v2.1 · Sunlit Academy Edition</div>
+        <div class="title-kicker">v3.0 · Full Campaign Edition</div>
         <h1 class="game-title">Academy English Quest</h1>
-        <div class="title-sub">Choose your Class · Learn Magic · Reforge the 4 Seals!</div>
+        <div class="title-sub">20-Q Sorting Gate · 10-Stage World Map · 260 en-GB Quests!</div>
         <div id="parent-hold-bar" class="parent-hold-bar">
           <div id="parent-hold-fill" class="parent-hold-fill"></div>
         </div>
@@ -60,13 +60,16 @@
       <!-- Hero Setup Card -->
       <section class="hero-card">
         <div class="step-label">
-          <span>1. Your Hero &amp; Level</span>
-          <span id="home-sp-pill" class="sp-pill">0 SP</span>
+          <span>1. Your Hero &amp; Rank</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <img id="home-rank-img" class="rank-emblem-mini" src="assets/img/rank-1-bronze.webp" alt="Rank">
+            <span id="home-sp-pill" class="sp-pill">0 SP</span>
+          </div>
         </div>
         <div class="hero-top">
           <div class="avatar-stage">
             <img id="home-avatar-img" class="avatar-img" src="assets/img/hero-full-ranger.webp" alt="Your Hero">
-            <img class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
+            <img id="home-frame-overlay" class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
             <img id="home-pet-badge" class="home-pet-badge spotlight-art" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
           </div>
           <div class="hero-info">
@@ -131,6 +134,18 @@
 
       <!-- Action CTAs -->
       <section class="cta-stack">
+        <!-- World Map & Active Track Strip -->
+        <div class="campaign-strip">
+          <div class="campaign-strip-left">
+            <img class="spotlight-art" src="assets/img/nav-map.webp" alt="World Map">
+            <div class="campaign-strip-copy">
+              <strong id="home-track-title">Sorting Gate Ready (20 Qs)</strong>
+              <small id="home-stage-sub">Discover your Track (A1–C1) · 0 / 10 Stages</small>
+            </div>
+          </div>
+          <button id="btn-open-world-map" class="btn-map-pill" type="button">🗺️ World Map</button>
+        </div>
+
         <!-- Normal vs Heroic Challenge Toggle -->
         <div class="mode-toggle-row">
           <span style="font-weight:800;color:#eaf3ff;">⚔️ Challenge:</span>
@@ -141,8 +156,8 @@
         </div>
 
         <button id="btn-start-trial" class="btn-primary" type="button">
-          <span>⚔️</span>
-          <span>Enter Campaign Battle</span>
+          <span id="btn-start-icon">🚪</span>
+          <span id="btn-start-label">Take 20-Q Sorting Trial</span>
         </button>
 
         <div class="hub-sub-row">
@@ -150,7 +165,7 @@
             <img class="spotlight-art" src="assets/img/nav-armory.webp" alt="">
             <div class="btn-sec-copy">
               <strong>Hero &amp; Skills</strong>
-              <small id="armory-sub-badge">Gear · Magic · Lore</small>
+              <small id="armory-sub-badge">Gear · Magic · Trophies</small>
             </div>
           </button>
 
@@ -198,8 +213,8 @@
         <div class="arena-fighters">
           <div class="hero-fighter-col">
             <div id="hero-battle-wrap" class="hero-battle-wrap">
-              <img id="hero-battle-avatar" class="hero-battle-avatar" src="assets/img/avatar-ranger.webp" alt="Your Hero">
-              <img class="hero-battle-frame" src="assets/img/frame-bronze.webp" alt="">
+              <img id="hero-battle-avatar" class="hero-battle-avatar" src="assets/img/hero-full-ranger.webp" alt="Your Hero">
+              <img id="hero-battle-frame" class="hero-battle-frame" src="assets/img/frame-bronze.webp" alt="">
               <img id="hero-vfx-overlay" class="hero-vfx-overlay" src="assets/img/vfx-heal-aura.webp" alt="">
               <div id="hero-hurt-slash" class="hero-hurt-slash"></div>
               <img id="battle-pet-slot" class="battle-pet-slot spotlight-art" src="assets/img/pet-kestrel.webp" alt="Companion">
@@ -426,13 +441,20 @@
           <div id="skill-tree-grid" class="skill-tree-grid"></div>
         </div>
 
-        <!-- TAB 3: CHRONICLE STORYLINE & BESTIARY -->
+        <!-- TAB 3: CHRONICLE STORYLINE, TROPHIES, FRAMES & 12-MONSTER BESTIARY -->
         <div id="pane-lore" class="sheet-pane">
           <div style="font-size:12px;color:#eaf3ff;margin-bottom:8px;">
-            <strong>The Shattered Lexicon:</strong> Defeat corrupted Word-Beasts to restore all 4 Seal Fragments of Aetherium Academy!
+            <strong>The Shattered Lexicon:</strong> Conquer all 10 Stages across 4 Acts to defeat <strong>Chronos Titan</strong>!
           </div>
           <div id="chronicle-seals"></div>
-          <div style="font-size:12px;font-weight:900;color:var(--cyan);margin:10px 0 6px;text-transform:uppercase;">Monster Bestiary</div>
+
+          <div style="font-size:12px;font-weight:900;color:var(--gold);margin:10px 0 6px;text-transform:uppercase;">🏆 Academy Trophies (7)</div>
+          <div id="trophy-grid" class="trophy-grid"></div>
+
+          <div style="font-size:12px;font-weight:900;color:var(--cyan);margin:10px 0 6px;text-transform:uppercase;">✨ Hero Avatar Frames</div>
+          <div id="frame-picker-row" class="frame-picker-row"></div>
+
+          <div style="font-size:12px;font-weight:900;color:var(--cyan);margin:10px 0 6px;text-transform:uppercase;">🐉 Monster Bestiary (12)</div>
           <div id="bestiary-grid" class="bestiary-grid"></div>
         </div>
       </div>
@@ -492,11 +514,82 @@
     <div id="modal-boss" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="modal-card boss-splash">
         <video id="boss-warn-video" src="assets/anim/anim-boss-warning.mp4" autoplay loop muted playsinline poster="assets/img/banner-boss-warning.webp"></video>
-        <h2 style="margin:4px 0;color:#ff809a;text-transform:uppercase;">Boss: The Void Archivist</h2>
-        <p style="font-size:13px;color:#eaf3ff;margin:0 0 12px;">
+        <h2 id="boss-warn-title" style="margin:4px 0;color:#ff809a;text-transform:uppercase;">Boss: The Void Archivist</h2>
+        <p id="boss-warn-desc" style="font-size:13px;color:#eaf3ff;margin:0 0 12px;">
           Watch his <strong>Arcane Ward</strong> &amp; <strong>Heavy Charge (2 HP)</strong>! Defeat him to claim the Seal of Truth &amp; hatch <strong>Spark Wyvern</strong>!
         </p>
         <button id="btn-enter-boss" class="btn-primary" type="button">⚔️ Face the Boss!</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: 20-Q DIAGNOSTIC SORTING GATE INTRO ==================== -->
+    <div id="modal-diagnostic-intro" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img class="spotlight-art" src="assets/img/npc-mentor.webp" alt="">
+            <span>Academy Sorting Gate</span>
+          </div>
+          <button id="btn-close-diag-intro" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+        </div>
+        <video id="diag-gate-video" class="diag-banner-video" src="assets/anim/anim-diagnostic-gate.mp4" autoplay loop muted playsinline poster="assets/img/banner-diagnostic.webp"></video>
+        <div class="mentor-row">
+          <img class="spotlight-art" src="assets/img/npc-mentor.webp" alt="Commander Aldric">
+          <div>
+            <strong style="color:var(--gold);display:block;margin-bottom:2px;">Commander Aldric</strong>
+            <div style="font-size:13px;line-height:1.4;color:#fff;">
+              Welcome to the <strong>20-Question Sorting Trial</strong> (A1 → B2)! No Game Over here — finish all 20 questions to unlock your exact Academy Track + <strong>+120 XP &amp; +50 ✦</strong>!
+            </div>
+          </div>
+        </div>
+        <button id="btn-begin-diagnostic" class="btn-primary" type="button">🚪 Begin 20-Q Sorting Trial</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CEFR SORTING CEREMONY RESULT ==================== -->
+    <div id="modal-sorting-result" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img class="spotlight-art" src="assets/img/npc-oracle.webp" alt="">
+            <span>Sorting Ceremony Complete!</span>
+          </div>
+          <button id="btn-close-sorting-result" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="sorting-rank-hero">
+          <img id="sort-rank-img" class="spotlight-art" src="assets/img/rank-2-silver.webp" alt="CEFR Rank">
+          <div>
+            <h3 id="sort-track-headline">Track A · Academy Core (A1–B1)</h3>
+            <p id="sort-track-desc">Starting Rank: A2 · +120 XP &amp; +50 Star Shards awarded!</p>
+          </div>
+        </div>
+        <div id="sort-cefr-bars" class="cefr-bar-grid"></div>
+        <div id="sort-missed-note" style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.38;"></div>
+        <button id="btn-sorting-open-map" class="btn-primary" type="button">🗺️ Open 10-Stage World Map</button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: 10-STAGE WORLD MAP ==================== -->
+    <div id="modal-world-map" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img class="spotlight-art" src="assets/img/nav-map.webp" alt="">
+            <span>Aetherium World Map</span>
+          </div>
+          <button id="btn-close-world-map" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="world-map-banner">
+          <img src="assets/img/map-world.webp" alt="Aetherium Academy World Map">
+          <div class="world-map-overlay">
+            <div>
+              <strong id="map-track-label">Track A · Academy Core (A1–B1)</strong>
+              <small id="map-progress-label">0 / 10 Stages Cleared · 120 Quests</small>
+            </div>
+            <img id="map-rank-img" class="rank-emblem-mini" src="assets/img/rank-1-bronze.webp" alt="Rank">
+          </div>
+        </div>
+        <div id="world-map-stages"></div>
       </div>
     </div>
 
@@ -523,10 +616,20 @@
           <button id="btn-close-parent" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
         </div>
 
-        <div id="parent-summary" class="stat-grid"></div>
+        <div id="parent-summary" class="parent-summary-6"></div>
 
         <div class="parent-section">
-          <h4>Offline PWA Diagnostic (v2.0)</h4>
+          <h4>Track &amp; CEFR Placement (Parent Control)</h4>
+          <div id="parent-diag-summary" style="font-size:12px;color:#eaf3ff;margin-bottom:8px;">Diagnostic not taken yet.</div>
+          <div class="btn-row">
+            <button id="btn-switch-track-a" class="btn-small" type="button">Track A (A1–B1)</button>
+            <button id="btn-switch-track-b" class="btn-small gold" type="button">Track B (B1–C1)</button>
+            <button id="btn-rerun-diagnostic" class="btn-small" type="button">Re-run 20-Q Gate</button>
+          </div>
+        </div>
+
+        <div class="parent-section">
+          <h4>Offline PWA Diagnostic (v3.0 · 270 en-GB MP3s)</h4>
           <div id="parent-sw-info" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Checking cache...</div>
           <div class="btn-row">
             <button id="btn-test-offline-audio" class="btn-small" type="button">Test en-GB Audio</button>

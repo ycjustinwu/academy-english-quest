@@ -2115,3 +2115,346 @@ button {
 .boss-splash video, .boss-splash img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); border: 1.5px solid var(--crimson); margin-bottom: 10px; filter: brightness(1.18); }
 .empty-forge { text-align: center; padding: 12px 6px; }
 .empty-forge img { width: 104px; height: 104px; object-fit: contain; margin-bottom: 8px; }
+
+/* ==================== PHASE 3 (v3.0): CAMPAIGN STRIP, WORLD MAP, DIAGNOSTIC & TROPHIES ==================== */
+.rank-emblem-mini {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.campaign-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(30, 56, 120, 0.90), rgba(20, 40, 88, 0.94));
+  border: 1.5px solid var(--border-cyan);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.campaign-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.campaign-strip-left img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.campaign-strip-copy { min-width: 0; }
+.campaign-strip-copy strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.campaign-strip-copy small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-top: 1px;
+}
+
+.btn-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 212, 92, 0.30), rgba(94, 242, 255, 0.24));
+  border: 1.5px solid var(--border-gold);
+  color: #fff6d6;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-map-pill:active { transform: scale(0.97); }
+
+/* 10-Stage World Map Modal */
+.world-map-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold);
+  margin-bottom: 10px;
+}
+.world-map-banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.12) saturate(1.08);
+}
+.world-map-overlay img.rank-emblem-mini {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: brightness(1.16);
+  flex-shrink: 0;
+}
+.world-map-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, transparent, rgba(10, 22, 54, 0.94) 55%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.world-map-overlay strong { display: block; font-size: 13px; color: var(--gold); font-weight: 900; }
+.world-map-overlay small { display: block; font-size: 11px; color: #eaf3ff; font-weight: 700; }
+
+.map-act-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(94, 242, 255, 0.25);
+}
+
+.map-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stage-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1.5px solid rgba(198, 220, 255, 0.34);
+  text-align: left;
+  transition: transform 0.1s, border-color 0.15s;
+}
+.stage-node:active:not(:disabled) { transform: scale(0.985); }
+.stage-node.cleared {
+  border-color: var(--emerald);
+  background: rgba(68, 252, 169, 0.13);
+}
+.stage-node.current {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(94, 242, 255, 0.22), rgba(255, 212, 92, 0.20));
+  box-shadow: 0 0 16px rgba(255, 212, 92, 0.34);
+}
+.stage-node.boss-stage {
+  border-color: rgba(255, 84, 120, 0.72);
+  background: linear-gradient(135deg, rgba(96, 28, 66, 0.60), rgba(26, 38, 86, 0.88));
+}
+.stage-node.locked {
+  opacity: 0.50;
+  border-style: dashed;
+}
+
+.stage-node-icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.stage-node-icon img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.40);
+}
+.stage-num-pill {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #081533;
+  font-size: 10px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.stage-node-copy { flex: 1; min-width: 0; }
+.stage-node-copy strong { display: block; font-size: 13px; color: #fff; font-weight: 900; }
+.stage-node-copy small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 700; }
+
+.stage-node-cta {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(94, 242, 255, 0.24);
+  border: 1px solid var(--cyan);
+  color: #fff;
+}
+.stage-node.current .stage-node-cta {
+  background: linear-gradient(135deg, var(--cyan), var(--gold));
+  color: #071430;
+  border-color: transparent;
+}
+.stage-node.cleared .stage-node-cta {
+  background: rgba(68, 252, 169, 0.22);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+.stage-node.locked .stage-node-cta {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(198, 220, 255, 0.28);
+  color: var(--text-muted);
+}
+
+/* Diagnostic Gate & Sorting Ceremony Modals */
+.diag-banner-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-cyan);
+  margin-bottom: 10px;
+  filter: brightness(1.14);
+}
+
+.sorting-rank-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(94, 242, 255, 0.20), rgba(255, 212, 92, 0.20));
+  border: 1.5px solid var(--border-gold);
+  margin-bottom: 10px;
+}
+.sorting-rank-hero img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.sorting-rank-hero h3 { margin: 0 0 3px; font-size: 16px; color: var(--gold); }
+.sorting-rank-hero p { margin: 0; font-size: 12px; color: #eef6ff; line-height: 1.35; }
+
+.cefr-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cefr-bar-tile {
+  padding: 7px 5px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(198, 220, 255, 0.30);
+  text-align: center;
+}
+.cefr-bar-tile strong { display: block; font-size: 14px; color: var(--cyan); font-weight: 900; }
+.cefr-bar-tile small { display: block; font-size: 10px; color: var(--gold); font-weight: 800; }
+
+/* Trophies & Unlockable Frames in Chronicle Tab */
+.trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.trophy-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(198, 220, 255, 0.26);
+  opacity: 0.62;
+}
+.trophy-tile.earned {
+  opacity: 1;
+  border-color: var(--gold);
+  background: rgba(255, 212, 92, 0.14);
+}
+.trophy-tile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.trophy-tile strong { display: block; font-size: 11px; color: #fff; line-height: 1.15; }
+.trophy-tile small { display: block; font-size: 9.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
+.trophy-tile.earned small { color: var(--emerald); font-weight: 800; }
+
+.frame-picker-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.frame-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 5px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(198, 220, 255, 0.30);
+  font-size: 10px;
+  font-weight: 800;
+  color: #eaf3ff;
+  text-align: center;
+}
+.frame-chip img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+.frame-chip.selected {
+  border-color: var(--gold);
+  background: rgba(255, 212, 92, 0.18);
+  color: var(--gold);
+}
+.frame-chip.locked {
+  opacity: 0.52;
+  border-style: dashed;
+}
+
+.parent-summary-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.parent-summary-6 .stat-val { font-size: 17px; }

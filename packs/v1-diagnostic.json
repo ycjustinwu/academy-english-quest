@@ -1,0 +1,472 @@
+{
+  "pack_id": "v1-diagnostic",
+  "pack_version": "1.0.0",
+  "track": "diagnostic",
+  "title": "Academy Sorting Gate — CEFR Diagnostic (20 Questions)",
+  "cefr_range": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "accent": "en-GB",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Justin Wu",
+    "approved_at": "2026-12-21T23:45:00+08:00",
+    "review_method": "wordlist_scan_plus_20pct_sample"
+  },
+  "questions": [
+    {
+      "id": "DG-V-001",
+      "leitner_key": "vocab:brave",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-001-brave.mp3",
+      "prompt": "Listen and choose the best word: The ___ puppy barked to warn the villagers.",
+      "answer": "brave",
+      "explanation_brief": "'Brave' means showing courage and not being afraid of danger.",
+      "boss_eligible": false,
+      "target_word": "brave",
+      "choices": [
+        "brave",
+        "sleepy",
+        "empty",
+        "noisy"
+      ],
+      "hint_eliminates": [
+        "empty",
+        "noisy"
+      ]
+    },
+    {
+      "id": "DG-V-002",
+      "leitner_key": "vocab:lantern",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-002-lantern.mp3",
+      "prompt": "Tap tiles to spell the missing word (a light you can carry): Hold up your ___ on the dark stairs.",
+      "answer": "lantern",
+      "explanation_brief": "'Lantern' (lan-tern) is a lamp with a handle that you can carry.",
+      "boss_eligible": false,
+      "target_word": "lantern",
+      "tiles": [
+        "lan",
+        "tern",
+        "len",
+        "tarn"
+      ]
+    },
+    {
+      "id": "DG-G-003",
+      "leitner_key": "grammar:be_verb_plural",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-003-be-verb-plural.mp3",
+      "prompt": "Fix the verb and build the sentence about two people:",
+      "answer": "Tom and Maya are ready for the morning quest.",
+      "explanation_brief": "Use 'are' (not 'is') when the subject has two or more people.",
+      "boss_eligible": false,
+      "tiles": [
+        "Tom and Maya",
+        "are",
+        "ready",
+        "for the",
+        "morning",
+        "quest.",
+        "is"
+      ]
+    },
+    {
+      "id": "DG-V-004",
+      "leitner_key": "vocab:ancient",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-004-ancient.mp3",
+      "prompt": "Listen and choose the word meaning 'very old': We found an ___ stone key beneath the floor.",
+      "answer": "ancient",
+      "explanation_brief": "'Ancient' means belonging to a very distant past.",
+      "boss_eligible": false,
+      "target_word": "ancient",
+      "choices": [
+        "ancient",
+        "narrow",
+        "polite",
+        "sudden"
+      ],
+      "hint_eliminates": [
+        "polite",
+        "sudden"
+      ]
+    },
+    {
+      "id": "DG-G-005",
+      "leitner_key": "grammar:past_simple_irregular",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-005-past-simple-irregular.mp3",
+      "prompt": "Build the past-tense sentence (leave out the wrong verb):",
+      "answer": "Yesterday we caught a glowing firefly.",
+      "explanation_brief": "The irregular past simple of 'catch' is 'caught', never 'catched'.",
+      "boss_eligible": false,
+      "tiles": [
+        "Yesterday",
+        "we",
+        "caught",
+        "a glowing",
+        "firefly.",
+        "catched"
+      ]
+    },
+    {
+      "id": "DG-V-006",
+      "leitner_key": "vocab:curious",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-006-curious.mp3",
+      "prompt": "Listen and complete: The ___ owl tilted its head at the ticking compass.",
+      "answer": "curious",
+      "explanation_brief": "'Curious' means eager to know or learn something.",
+      "boss_eligible": false,
+      "target_word": "curious",
+      "choices": [
+        "curious",
+        "crowded",
+        "shallow",
+        "frozen"
+      ],
+      "hint_eliminates": [
+        "crowded",
+        "frozen"
+      ]
+    },
+    {
+      "id": "DG-V-007",
+      "leitner_key": "vocab:rescue",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-007-rescue.mp3",
+      "prompt": "Tap tiles to spell the missing word (save from danger): The scouts raced down the cliff to ___ the hiker.",
+      "answer": "rescue",
+      "explanation_brief": "'Rescue' (res-cue) means to save someone from a dangerous situation.",
+      "boss_eligible": false,
+      "target_word": "rescue",
+      "tiles": [
+        "res",
+        "cue",
+        "rez",
+        "kew"
+      ]
+    },
+    {
+      "id": "DG-G-008",
+      "leitner_key": "grammar:comparative_more",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-008-comparative-more.mp3",
+      "prompt": "Build the correct comparison sentence:",
+      "answer": "This mountain trail is more dangerous than the forest path.",
+      "explanation_brief": "Long adjectives like 'dangerous' use 'more + adjective + than'.",
+      "boss_eligible": false,
+      "tiles": [
+        "This",
+        "mountain",
+        "trail is",
+        "more",
+        "dangerous",
+        "than",
+        "the forest path.",
+        "dangerouser"
+      ]
+    },
+    {
+      "id": "DG-V-009",
+      "leitner_key": "vocab:whisper",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-009-whisper.mp3",
+      "prompt": "Tap tiles to spell the missing word (speak very softly): She spoke in a quiet ___ inside the library.",
+      "answer": "whisper",
+      "explanation_brief": "'Whisper' starts with 'wh-' and means to speak very softly.",
+      "boss_eligible": false,
+      "target_word": "whisper",
+      "tiles": [
+        "whis",
+        "per",
+        "wis",
+        "par"
+      ]
+    },
+    {
+      "id": "DG-V-010",
+      "leitner_key": "vocab:eager",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-010-eager.mp3",
+      "prompt": "Listen and choose the best fit: Every cadet was ___ to open the sealed map.",
+      "answer": "eager",
+      "explanation_brief": "'Eager' means very excited and keen to do something.",
+      "boss_eligible": true,
+      "target_word": "eager",
+      "choices": [
+        "eager",
+        "clumsy",
+        "bitter",
+        "hollow"
+      ],
+      "hint_eliminates": [
+        "bitter",
+        "hollow"
+      ]
+    },
+    {
+      "id": "DG-V-011",
+      "leitner_key": "vocab:hesitate",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-011-hesitate.mp3",
+      "prompt": "Listen and complete: Do not ___ to ask your mentor if a clue seems unclear.",
+      "answer": "hesitate",
+      "explanation_brief": "'Hesitate' means to pause uncertainly before acting or speaking.",
+      "boss_eligible": false,
+      "target_word": "hesitate",
+      "choices": [
+        "hesitate",
+        "celebrate",
+        "decorate",
+        "estimate"
+      ],
+      "hint_eliminates": [
+        "decorate",
+        "estimate"
+      ]
+    },
+    {
+      "id": "DG-V-012",
+      "leitner_key": "vocab:obstacle",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-012-obstacle.mp3",
+      "prompt": "Tap tiles to spell the missing word (something blocking the way): A fallen oak tree was the last ___ on the road.",
+      "answer": "obstacle",
+      "explanation_brief": "'Obstacle' (ob-sta-cle) is something that blocks progress or movement.",
+      "boss_eligible": false,
+      "target_word": "obstacle",
+      "tiles": [
+        "ob",
+        "sta",
+        "cle",
+        "ste",
+        "kel"
+      ]
+    },
+    {
+      "id": "DG-G-013",
+      "leitner_key": "grammar:passive_past_simple",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-013-passive-past-simple.mp3",
+      "prompt": "Build the passive sentence (focus on the bridge, not who built it):",
+      "answer": "The marble bridge was built two centuries ago.",
+      "explanation_brief": "Past simple passive uses 'was/were + past participle' ('built').",
+      "boss_eligible": false,
+      "tiles": [
+        "The",
+        "marble",
+        "bridge",
+        "was",
+        "built",
+        "two centuries",
+        "ago.",
+        "builded"
+      ]
+    },
+    {
+      "id": "DG-V-014",
+      "leitner_key": "vocab:genuine",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-014-genuine.mp3",
+      "prompt": "Listen and choose the word meaning 'real, not fake': Only a ___ emerald glows under starlight.",
+      "answer": "genuine",
+      "explanation_brief": "'Genuine' means truly what it is said to be; authentic.",
+      "boss_eligible": true,
+      "target_word": "genuine",
+      "choices": [
+        "genuine",
+        "ordinary",
+        "frequent",
+        "distant"
+      ],
+      "hint_eliminates": [
+        "frequent",
+        "distant"
+      ]
+    },
+    {
+      "id": "DG-G-015",
+      "leitner_key": "grammar:second_conditional",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-015-second-conditional.mp3",
+      "prompt": "Build the imaginary conditional sentence (leave out the wrong verb):",
+      "answer": "If I had wings, I would fly above the clouds.",
+      "explanation_brief": "Second conditional uses 'If + past simple' with 'would + base verb'.",
+      "boss_eligible": true,
+      "tiles": [
+        "If I",
+        "had",
+        "wings,",
+        "I would",
+        "fly",
+        "above",
+        "the clouds.",
+        "have"
+      ]
+    },
+    {
+      "id": "DG-V-016",
+      "leitner_key": "vocab:meticulous",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-016-meticulous.mp3",
+      "prompt": "Listen and complete: Her ___ notes recorded every single symbol on the gate.",
+      "answer": "meticulous",
+      "explanation_brief": "'Meticulous' means showing extreme care and precision about details.",
+      "boss_eligible": true,
+      "target_word": "meticulous",
+      "choices": [
+        "meticulous",
+        "reckless",
+        "spontaneous",
+        "ambiguous"
+      ],
+      "hint_eliminates": [
+        "spontaneous",
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "DG-V-017",
+      "leitner_key": "vocab:consequence",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-017-consequence.mp3",
+      "prompt": "Tap tiles to spell the missing word (result of an action): Breaking the seal had an unexpected ___.",
+      "answer": "consequence",
+      "explanation_brief": "'Consequence' (con-se-quence) means a result or effect of an action.",
+      "boss_eligible": true,
+      "target_word": "consequence",
+      "tiles": [
+        "con",
+        "se",
+        "quence",
+        "quance",
+        "si"
+      ]
+    },
+    {
+      "id": "DG-G-018",
+      "leitner_key": "grammar:relative_whose",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/diag/d-018-relative-whose.mp3",
+      "prompt": "Build the relative clause showing possession:",
+      "answer": "We met the architect whose tower survived the storm.",
+      "explanation_brief": "Use 'whose' (not 'who's' = who is) to show possession in a relative clause.",
+      "boss_eligible": true,
+      "tiles": [
+        "We met",
+        "the",
+        "architect",
+        "whose",
+        "tower",
+        "survived",
+        "the storm.",
+        "who's"
+      ]
+    },
+    {
+      "id": "DG-V-019",
+      "leitner_key": "vocab:resilient",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "audio_en_gb": "assets/audio/diag/d-019-resilient.mp3",
+      "prompt": "Listen and choose the word meaning 'recovering quickly from setbacks': A ___ team learns from every defeat.",
+      "answer": "resilient",
+      "explanation_brief": "'Resilient' means able to bounce back quickly after difficulties.",
+      "boss_eligible": true,
+      "target_word": "resilient",
+      "choices": [
+        "resilient",
+        "indifferent",
+        "redundant",
+        "superficial"
+      ],
+      "hint_eliminates": [
+        "redundant",
+        "superficial"
+      ]
+    },
+    {
+      "id": "DG-V-020",
+      "leitner_key": "vocab:phenomenon",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 10,
+      "mechanic": "tile_cloze_spell",
+      "audio_en_gb": "assets/audio/diag/d-020-phenomenon.mp3",
+      "prompt": "Tap tiles to spell the missing word (a remarkable natural event): The glowing aurora is a rare sky ___.",
+      "answer": "phenomenon",
+      "explanation_brief": "'Phenomenon' (phe-no-me-non) is a remarkable fact or event observed in nature.",
+      "boss_eligible": true,
+      "target_word": "phenomenon",
+      "tiles": [
+        "phe",
+        "no",
+        "me",
+        "non",
+        "fe",
+        "num"
+      ]
+    }
+  ]
+}

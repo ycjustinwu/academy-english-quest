@@ -1,0 +1,2658 @@
+{
+  "pack_id": "v1-track-a",
+  "pack_version": "1.0.0",
+  "track": "track_a",
+  "title": "Academy Core — Track A Foundational (120 Questions)",
+  "cefr_range": [
+    "A1",
+    "A2",
+    "B1"
+  ],
+  "accent": "en-GB",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Justin Wu",
+    "approved_at": "2026-12-21T23:45:00+08:00",
+    "review_method": "wordlist_scan_plus_20pct_sample"
+  },
+  "questions": [
+    {
+      "id": "TA-G-081",
+      "leitner_key": "grammar:a_vs_an_vowel",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-081-a-vs-an-vowel.mp3",
+      "prompt": "Fix the article and build the sentence:",
+      "tiles": [
+        "I saw",
+        "an",
+        "owl",
+        "on the",
+        "tower.",
+        "a"
+      ],
+      "answer": "I saw an owl on the tower.",
+      "explanation_brief": "Use 'an' before words starting with a vowel sound like 'owl'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-082",
+      "leitner_key": "grammar:present_simple_3rd",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-082-present-simple-3rd.mp3",
+      "prompt": "Fix the verb for 'she' and build the sentence:",
+      "tiles": [
+        "She",
+        "reads",
+        "her",
+        "spellbook",
+        "every night.",
+        "read"
+      ],
+      "answer": "She reads her spellbook every night.",
+      "explanation_brief": "Add '-s' to present simple verbs with 'he', 'she', or 'it'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-083",
+      "leitner_key": "grammar:do_does_negative",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-083-do-does-negative.mp3",
+      "prompt": "Fix the negative verb and build the sentence:",
+      "tiles": [
+        "The dragon",
+        "doesn't",
+        "eat",
+        "sour",
+        "lemons.",
+        "don't"
+      ],
+      "answer": "The dragon doesn't eat sour lemons.",
+      "explanation_brief": "Use 'doesn't + base verb' with singular third-person subjects.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-001",
+      "leitner_key": "vocab:bright",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "bright",
+      "audio_en_gb": "assets/audio/track-a/ta-001-bright.mp3",
+      "prompt": "Listen and complete: The morning sun was ___ over the floating islands.",
+      "choices": [
+        "bright",
+        "heavy",
+        "silent",
+        "bitter"
+      ],
+      "answer": "bright",
+      "hint_eliminates": [
+        "heavy",
+        "bitter"
+      ],
+      "explanation_brief": "'Bright' means full of strong light or shining clearly.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-002",
+      "leitner_key": "vocab:bridge",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "bridge",
+      "audio_en_gb": "assets/audio/track-a/ta-002-bridge.mp3",
+      "prompt": "Listen and choose the right noun: We walked across the stone ___ to reach the tower.",
+      "choices": [
+        "bridge",
+        "blanket",
+        "pocket",
+        "bucket"
+      ],
+      "answer": "bridge",
+      "hint_eliminates": [
+        "blanket",
+        "bucket"
+      ],
+      "explanation_brief": "A 'bridge' is a structure built to cross over water or a valley.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-003",
+      "leitner_key": "vocab:clever",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "clever",
+      "audio_en_gb": "assets/audio/track-a/ta-003-clever.mp3",
+      "prompt": "Listen and complete: The ___ fox found a secret tunnel under the wall.",
+      "choices": [
+        "clever",
+        "narrow",
+        "sleepy",
+        "sticky"
+      ],
+      "answer": "clever",
+      "hint_eliminates": [
+        "narrow",
+        "sticky"
+      ],
+      "explanation_brief": "'Clever' means quick to understand and good at solving problems.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-004",
+      "leitner_key": "vocab:danger",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "danger",
+      "audio_en_gb": "assets/audio/track-a/ta-004-danger.mp3",
+      "prompt": "Listen and choose the best word: The red flare warned the cadets of ___ ahead.",
+      "choices": [
+        "danger",
+        "supper",
+        "winter",
+        "silver"
+      ],
+      "answer": "danger",
+      "hint_eliminates": [
+        "supper",
+        "silver"
+      ],
+      "explanation_brief": "'Danger' means the possibility of harm or injury.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-005",
+      "leitner_key": "vocab:forest",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "forest",
+      "audio_en_gb": "assets/audio/track-a/ta-005-forest.mp3",
+      "prompt": "Listen and complete: Tall pine trees filled the misty ___ behind the academy.",
+      "choices": [
+        "forest",
+        "harbour",
+        "kitchen",
+        "library"
+      ],
+      "answer": "forest",
+      "hint_eliminates": [
+        "kitchen",
+        "harbour"
+      ],
+      "explanation_brief": "A 'forest' is a large area covered closely with trees.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-049",
+      "leitner_key": "vocab:castle",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "castle",
+      "audio_en_gb": "assets/audio/track-a/ta-049-castle.mp3",
+      "prompt": "Tap tiles to spell the missing word (a strong stone palace): The floating ___ shines above the clouds.",
+      "tiles": [
+        "cas",
+        "tle",
+        "kas",
+        "tel"
+      ],
+      "answer": "castle",
+      "explanation_brief": "'Castle' has a silent 't' (cas-tle).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-050",
+      "leitner_key": "vocab:friend",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "friend",
+      "audio_en_gb": "assets/audio/track-a/ta-050-friend.mp3",
+      "prompt": "Tap tiles to spell the missing word (a close companion): A true ___ stands beside you in battle.",
+      "tiles": [
+        "fri",
+        "end",
+        "fre",
+        "ind"
+      ],
+      "answer": "friend",
+      "explanation_brief": "'Friend' is spelled 'f-r-i-e-n-d' ('i' before 'e').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-051",
+      "leitner_key": "vocab:garden",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "garden",
+      "audio_en_gb": "assets/audio/track-a/ta-051-garden.mp3",
+      "prompt": "Tap tiles to spell the missing word (a place where flowers grow): Herbs grow in the sunlit academy ___.",
+      "tiles": [
+        "gar",
+        "den",
+        "ger",
+        "dan"
+      ],
+      "answer": "garden",
+      "explanation_brief": "'Garden' (gar-den) is a plot of ground for plants and flowers.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-084",
+      "leitner_key": "grammar:plural_irregular_child",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-084-plural-irregular-child.mp3",
+      "prompt": "Fix the plural noun and build the sentence:",
+      "tiles": [
+        "Three",
+        "children",
+        "opened",
+        "the wooden",
+        "gate.",
+        "childs"
+      ],
+      "answer": "Three children opened the wooden gate.",
+      "explanation_brief": "The irregular plural of 'child' is 'children', never 'childs'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-085",
+      "leitner_key": "grammar:preposition_on_day",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-085-preposition-on-day.mp3",
+      "prompt": "Choose the right time preposition and build the sentence:",
+      "tiles": [
+        "Our",
+        "archery",
+        "class starts",
+        "on",
+        "Monday.",
+        "in"
+      ],
+      "answer": "Our archery class starts on Monday.",
+      "explanation_brief": "Use 'on' before specific days of the week ('on Monday').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-086",
+      "leitner_key": "grammar:preposition_at_time",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-086-preposition-at-time.mp3",
+      "prompt": "Choose the right time preposition and build the sentence:",
+      "tiles": [
+        "The bell",
+        "rings",
+        "at",
+        "eight",
+        "o'clock.",
+        "on"
+      ],
+      "answer": "The bell rings at eight o'clock.",
+      "explanation_brief": "Use 'at' for exact clock times ('at eight o'clock').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-087",
+      "leitner_key": "grammar:there_are_plural",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-087-there-are-plural.mp3",
+      "prompt": "Fix the verb and build the sentence:",
+      "tiles": [
+        "There",
+        "are",
+        "five",
+        "glowing",
+        "keys here.",
+        "is"
+      ],
+      "answer": "There are five glowing keys here.",
+      "explanation_brief": "Use 'There are' with plural nouns ('five glowing keys').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-006",
+      "leitner_key": "vocab:gentle",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "gentle",
+      "audio_en_gb": "assets/audio/track-a/ta-006-gentle.mp3",
+      "prompt": "Listen and complete: A ___ breeze moved the banners across the courtyard.",
+      "choices": [
+        "gentle",
+        "broken",
+        "noisy",
+        "empty"
+      ],
+      "answer": "gentle",
+      "hint_eliminates": [
+        "broken",
+        "empty"
+      ],
+      "explanation_brief": "'Gentle' means soft, mild, and calm rather than rough.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-007",
+      "leitner_key": "vocab:hidden",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "hidden",
+      "audio_en_gb": "assets/audio/track-a/ta-007-hidden.mp3",
+      "prompt": "Listen and complete: They discovered a ___ doorway behind the bookshelf.",
+      "choices": [
+        "hidden",
+        "famous",
+        "hungry",
+        "polite"
+      ],
+      "answer": "hidden",
+      "hint_eliminates": [
+        "hungry",
+        "polite"
+      ],
+      "explanation_brief": "'Hidden' means kept out of sight so it cannot easily be found.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-008",
+      "leitner_key": "vocab:island",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "island",
+      "audio_en_gb": "assets/audio/track-a/ta-008-island.mp3",
+      "prompt": "Listen and choose the noun: Our ship anchored near a rocky ___ in the clouds.",
+      "choices": [
+        "island",
+        "jacket",
+        "letter",
+        "market"
+      ],
+      "answer": "island",
+      "hint_eliminates": [
+        "jacket",
+        "letter"
+      ],
+      "explanation_brief": "An 'island' is a piece of land completely surrounded by water or sky.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-009",
+      "leitner_key": "vocab:journey",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "journey",
+      "audio_en_gb": "assets/audio/track-a/ta-009-journey.mp3",
+      "prompt": "Listen and complete: The long ___ to the northern peak took three days.",
+      "choices": [
+        "journey",
+        "biscuit",
+        "cushion",
+        "whistle"
+      ],
+      "answer": "journey",
+      "hint_eliminates": [
+        "biscuit",
+        "cushion"
+      ],
+      "explanation_brief": "A 'journey' is an act of travelling from one place to another.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-010",
+      "leitner_key": "vocab:listen",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "listen",
+      "audio_en_gb": "assets/audio/track-a/ta-010-listen.mp3",
+      "prompt": "Play the audio and complete: Always ___ carefully when the oracle reads the clue.",
+      "choices": [
+        "listen",
+        "borrow",
+        "polish",
+        "gather"
+      ],
+      "answer": "listen",
+      "hint_eliminates": [
+        "borrow",
+        "polish"
+      ],
+      "explanation_brief": "'Listen' means to pay close attention to sound or speech.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-052",
+      "leitner_key": "vocab:silver",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "silver",
+      "audio_en_gb": "assets/audio/track-a/ta-052-silver.mp3",
+      "prompt": "Tap tiles to spell the missing word (a shiny grey-white metal): The key was made of pure ___.",
+      "tiles": [
+        "sil",
+        "ver",
+        "sel",
+        "var"
+      ],
+      "answer": "silver",
+      "explanation_brief": "'Silver' (sil-ver) is a bright, precious metallic element.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-053",
+      "leitner_key": "vocab:window",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "window",
+      "audio_en_gb": "assets/audio/track-a/ta-053-window.mp3",
+      "prompt": "Tap tiles to spell the missing word (glass opening in a wall): Golden light poured through the tall ___.",
+      "tiles": [
+        "win",
+        "dow",
+        "wen",
+        "dau"
+      ],
+      "answer": "window",
+      "explanation_brief": "'Window' (win-dow) lets daylight and fresh air into a room.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-054",
+      "leitner_key": "vocab:shadow",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "shadow",
+      "audio_en_gb": "assets/audio/track-a/ta-054-shadow.mp3",
+      "prompt": "Tap tiles to spell the missing word (dark shape made by blocking light): A wolf's ___ moved across the wall.",
+      "tiles": [
+        "sha",
+        "dow",
+        "she",
+        "dau"
+      ],
+      "answer": "shadow",
+      "explanation_brief": "'Shadow' (sha-dow) is the dark area cast when something blocks light.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-088",
+      "leitner_key": "grammar:can_base_verb",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-088-can-base-verb.mp3",
+      "prompt": "Fix the verb after 'can' and build the sentence:",
+      "tiles": [
+        "My falcon",
+        "can",
+        "fly",
+        "above",
+        "the mist.",
+        "flies"
+      ],
+      "answer": "My falcon can fly above the mist.",
+      "explanation_brief": "After modal verbs like 'can', always use the base verb ('fly').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-089",
+      "leitner_key": "grammar:possessive_its",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-089-possessive-its.mp3",
+      "prompt": "Pick the right possessive word and build the sentence:",
+      "tiles": [
+        "The fox",
+        "wagged",
+        "its",
+        "bright",
+        "tail.",
+        "it's"
+      ],
+      "answer": "The fox wagged its bright tail.",
+      "explanation_brief": "Use 'its' (no apostrophe) for possession; 'it's' means 'it is'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-090",
+      "leitner_key": "grammar:present_continuous_now",
+      "domain": "grammar",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-090-present-continuous-now.mp3",
+      "prompt": "Build the sentence for an action happening right now:",
+      "tiles": [
+        "Look!",
+        "The crystal",
+        "is",
+        "glowing",
+        "brightly.",
+        "glows"
+      ],
+      "answer": "Look! The crystal is glowing brightly.",
+      "explanation_brief": "Use 'is/are + verb-ing' for actions happening right now.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-011",
+      "leitner_key": "vocab:mirror",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "mirror",
+      "audio_en_gb": "assets/audio/track-a/ta-011-mirror.mp3",
+      "prompt": "Listen and choose the object: The silver ___ reflected the glowing runes on the ceiling.",
+      "choices": [
+        "mirror",
+        "ladder",
+        "pillow",
+        "kettle"
+      ],
+      "answer": "mirror",
+      "hint_eliminates": [
+        "pillow",
+        "kettle"
+      ],
+      "explanation_brief": "A 'mirror' is a smooth glass surface that shows a reflection.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-012",
+      "leitner_key": "vocab:moment",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "moment",
+      "audio_en_gb": "assets/audio/track-a/ta-012-moment.mp3",
+      "prompt": "Listen and complete: Wait a ___ before you pull the bronze lever.",
+      "choices": [
+        "moment",
+        "tunnel",
+        "basket",
+        "feather"
+      ],
+      "answer": "moment",
+      "hint_eliminates": [
+        "basket",
+        "feather"
+      ],
+      "explanation_brief": "A 'moment' is a very short period of time.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-013",
+      "leitner_key": "vocab:narrow",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "narrow",
+      "audio_en_gb": "assets/audio/track-a/ta-013-narrow.mp3",
+      "prompt": "Listen and complete: Only one scout could walk along the ___ mountain ledge.",
+      "choices": [
+        "narrow",
+        "modern",
+        "gentle",
+        "hungry"
+      ],
+      "answer": "narrow",
+      "hint_eliminates": [
+        "modern",
+        "hungry"
+      ],
+      "explanation_brief": "'Narrow' means having only a small width from side to side.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-014",
+      "leitner_key": "vocab:planet",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "planet",
+      "audio_en_gb": "assets/audio/track-a/ta-014-planet.mp3",
+      "prompt": "Listen and choose the word: Through the telescope, we saw a ringed ___ shining.",
+      "choices": [
+        "planet",
+        "castle",
+        "button",
+        "garden"
+      ],
+      "answer": "planet",
+      "hint_eliminates": [
+        "button",
+        "garden"
+      ],
+      "explanation_brief": "A 'planet' is a large round body in space that orbits a star.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-015",
+      "leitner_key": "vocab:secret",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "secret",
+      "audio_en_gb": "assets/audio/track-a/ta-015-secret.mp3",
+      "prompt": "Listen and complete: The mentor shared a ___ code to unlock the archive.",
+      "choices": [
+        "secret",
+        "wooden",
+        "casual",
+        "cloudy"
+      ],
+      "answer": "secret",
+      "hint_eliminates": [
+        "wooden",
+        "cloudy"
+      ],
+      "explanation_brief": "'Secret' means kept hidden from most other people.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-016",
+      "leitner_key": "vocab:shield",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "shield",
+      "audio_en_gb": "assets/audio/track-a/ta-016-shield.mp3",
+      "prompt": "Listen and choose the noun: The knight raised his ___ to block the icy blast.",
+      "choices": [
+        "shield",
+        "carpet",
+        "pencil",
+        "drawer"
+      ],
+      "answer": "shield",
+      "hint_eliminates": [
+        "carpet",
+        "pencil"
+      ],
+      "explanation_brief": "A 'shield' is a broad piece of armour carried for protection.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-055",
+      "leitner_key": "vocab:summer",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "summer",
+      "audio_en_gb": "assets/audio/track-a/ta-055-summer.mp3",
+      "prompt": "Tap tiles to spell the missing word (the warmest season): The sky-ships race every ___.",
+      "tiles": [
+        "sum",
+        "mer",
+        "sam",
+        "mar"
+      ],
+      "answer": "summer",
+      "explanation_brief": "'Summer' has a double 'm' (sum-mer).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-056",
+      "leitner_key": "vocab:pocket",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "pocket",
+      "audio_en_gb": "assets/audio/track-a/ta-056-pocket.mp3",
+      "prompt": "Tap tiles to spell the missing word (small cloth bag in clothes): He kept the bronze coin in his coat ___.",
+      "tiles": [
+        "po",
+        "cket",
+        "pa",
+        "kit"
+      ],
+      "answer": "pocket",
+      "explanation_brief": "'Pocket' uses '-cket' at the end (po-cket).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-057",
+      "leitner_key": "vocab:travel",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "travel",
+      "audio_en_gb": "assets/audio/track-a/ta-057-travel.mp3",
+      "prompt": "Tap tiles to spell the missing word (go on a trip): The rangers ___ across the cloud sea by ship.",
+      "tiles": [
+        "tra",
+        "vel",
+        "tre",
+        "val"
+      ],
+      "answer": "travel",
+      "explanation_brief": "'Travel' (tra-vel) means to go from one place to another.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-058",
+      "leitner_key": "vocab:wonder",
+      "domain": "vocab",
+      "cefr": "A1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "wonder",
+      "audio_en_gb": "assets/audio/track-a/ta-058-wonder.mp3",
+      "prompt": "Tap tiles to spell the missing word (feeling of amazement): We stared in ___ at the floating waterfall.",
+      "tiles": [
+        "won",
+        "der",
+        "wan",
+        "dar"
+      ],
+      "answer": "wonder",
+      "explanation_brief": "'Wonder' (won-der) means a feeling of surprise and admiration.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-091",
+      "leitner_key": "grammar:past_simple_go",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-091-past-simple-go.mp3",
+      "prompt": "Fix the past-tense verb and build the sentence:",
+      "tiles": [
+        "Last week",
+        "we",
+        "went",
+        "to the",
+        "sky harbour.",
+        "goed"
+      ],
+      "answer": "Last week we went to the sky harbour.",
+      "explanation_brief": "The irregular past simple of 'go' is 'went'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-092",
+      "leitner_key": "grammar:past_negative_didnt",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-092-past-negative-didnt.mp3",
+      "prompt": "Fix the past negative and build the sentence:",
+      "tiles": [
+        "He",
+        "didn't",
+        "drop",
+        "his",
+        "lantern.",
+        "dropped"
+      ],
+      "answer": "He didn't drop his lantern.",
+      "explanation_brief": "After 'didn't', always return the main verb to its base form ('drop').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-093",
+      "leitner_key": "grammar:past_question_did",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-093-past-question-did.mp3",
+      "prompt": "Build the past-tense question cleanly:",
+      "tiles": [
+        "Did",
+        "you",
+        "hear",
+        "the thunder",
+        "last night?",
+        "heard"
+      ],
+      "answer": "Did you hear the thunder last night?",
+      "explanation_brief": "Use 'Did + subject + base verb' ('Did you hear...?').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-094",
+      "leitner_key": "grammar:past_continuous_when",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-094-past-continuous-when.mp3",
+      "prompt": "Build the interrupted past action sentence:",
+      "tiles": [
+        "I",
+        "was reading",
+        "when",
+        "the bell",
+        "rang.",
+        "readed"
+      ],
+      "answer": "I was reading when the bell rang.",
+      "explanation_brief": "Use past continuous ('was reading') for a longer action interrupted by past simple ('rang').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-095",
+      "leitner_key": "grammar:much_vs_many_count",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-095-much-vs-many-count.mp3",
+      "prompt": "Pick 'many' or 'much' for countable nouns:",
+      "tiles": [
+        "How",
+        "many",
+        "shards",
+        "did you",
+        "collect?",
+        "much"
+      ],
+      "answer": "How many shards did you collect?",
+      "explanation_brief": "Use 'many' with countable plural nouns like 'shards'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-017",
+      "leitner_key": "vocab:arrive",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "arrive",
+      "audio_en_gb": "assets/audio/track-a/ta-017-arrive.mp3",
+      "prompt": "Listen and complete: The supply airship will ___ at the sky-dock before noon.",
+      "choices": [
+        "arrive",
+        "divide",
+        "remind",
+        "invent"
+      ],
+      "answer": "arrive",
+      "hint_eliminates": [
+        "divide",
+        "invent"
+      ],
+      "explanation_brief": "'Arrive' means to reach a place at the end of a trip.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-018",
+      "leitner_key": "vocab:autumn",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "autumn",
+      "audio_en_gb": "assets/audio/track-a/ta-018-autumn.mp3",
+      "prompt": "Listen and choose the British English season: Golden leaves fall across the courtyard every ___.",
+      "choices": [
+        "autumn",
+        "summit",
+        "harbour",
+        "shelter"
+      ],
+      "answer": "autumn",
+      "hint_eliminates": [
+        "harbour",
+        "shelter"
+      ],
+      "explanation_brief": "'Autumn' is the British English word for the season between summer and winter.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-019",
+      "leitner_key": "vocab:borrow",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "borrow",
+      "audio_en_gb": "assets/audio/track-a/ta-019-borrow.mp3",
+      "prompt": "Listen and complete: May I ___ your compass until we finish mapping the cave?",
+      "choices": [
+        "borrow",
+        "repeat",
+        "prefer",
+        "belong"
+      ],
+      "answer": "borrow",
+      "hint_eliminates": [
+        "repeat",
+        "belong"
+      ],
+      "explanation_brief": "'Borrow' means to take and use something that belongs to someone else temporarily.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-020",
+      "leitner_key": "vocab:choose",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "choose",
+      "audio_en_gb": "assets/audio/track-a/ta-020-choose.mp3",
+      "prompt": "Listen and complete: Each hero must ___ one relic before entering the trial.",
+      "choices": [
+        "choose",
+        "freeze",
+        "bounce",
+        "sneeze"
+      ],
+      "answer": "choose",
+      "hint_eliminates": [
+        "bounce",
+        "sneeze"
+      ],
+      "explanation_brief": "'Choose' means to pick one option from two or more possibilities.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-021",
+      "leitner_key": "vocab:colour",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "colour",
+      "audio_en_gb": "assets/audio/track-a/ta-021-colour.mp3",
+      "prompt": "Listen and complete: The crystal changed ___ from deep blue to bright gold.",
+      "choices": [
+        "colour",
+        "height",
+        "weight",
+        "length"
+      ],
+      "answer": "colour",
+      "hint_eliminates": [
+        "height",
+        "weight"
+      ],
+      "explanation_brief": "'Colour' (British spelling with 'ou') is the shade or hue of something.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-059",
+      "leitner_key": "vocab:compass",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "compass",
+      "audio_en_gb": "assets/audio/track-a/ta-059-compass.mp3",
+      "prompt": "Tap tiles to spell the missing word (tool that points north): Check your ___ before entering the mist.",
+      "tiles": [
+        "com",
+        "pass",
+        "cum",
+        "pas"
+      ],
+      "answer": "compass",
+      "explanation_brief": "'Compass' ends with double 's' (com-pass).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-060",
+      "leitner_key": "vocab:courage",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "courage",
+      "audio_en_gb": "assets/audio/track-a/ta-060-courage.mp3",
+      "prompt": "Tap tiles to spell the missing word (bravery in danger): Facing a giant dragon takes real ___.",
+      "tiles": [
+        "cou",
+        "rage",
+        "co",
+        "raje"
+      ],
+      "answer": "courage",
+      "explanation_brief": "'Courage' (cou-rage) means strength in the face of fear.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-061",
+      "leitner_key": "vocab:crystal",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "crystal",
+      "audio_en_gb": "assets/audio/track-a/ta-061-crystal.mp3",
+      "prompt": "Tap tiles to spell the missing word (clear sparkling mineral): A glowing cyan ___ powers the spire.",
+      "tiles": [
+        "crys",
+        "tal",
+        "cris",
+        "tel"
+      ],
+      "answer": "crystal",
+      "explanation_brief": "'Crystal' is spelled with a 'y' (crys-tal).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-062",
+      "leitner_key": "vocab:explore",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "explore",
+      "audio_en_gb": "assets/audio/track-a/ta-062-explore.mp3",
+      "prompt": "Tap tiles to spell the missing word (search an unknown area): Tomorrow we will ___ the sunken ruins.",
+      "tiles": [
+        "ex",
+        "plore",
+        "eks",
+        "plor"
+      ],
+      "answer": "explore",
+      "explanation_brief": "'Explore' (ex-plore) means to travel through an unfamiliar place to learn about it.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-096",
+      "leitner_key": "grammar:much_vs_many_uncount",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-096-much-vs-many-uncount.mp3",
+      "prompt": "Pick 'much' or 'many' for uncountable nouns:",
+      "tiles": [
+        "We do not",
+        "have",
+        "much",
+        "water",
+        "left.",
+        "many"
+      ],
+      "answer": "We do not have much water left.",
+      "explanation_brief": "Use 'much' with uncountable nouns like 'water' or 'time'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-097",
+      "leitner_key": "grammar:superlative_est",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-097-superlative-est.mp3",
+      "prompt": "Build the superlative sentence correctly:",
+      "tiles": [
+        "That spire",
+        "is the",
+        "tallest",
+        "tower in",
+        "the realm.",
+        "most tall"
+      ],
+      "answer": "That spire is the tallest tower in the realm.",
+      "explanation_brief": "Short adjectives form the superlative with 'the + -est' ('the tallest').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-098",
+      "leitner_key": "grammar:superlative_good",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-098-superlative-good.mp3",
+      "prompt": "Fix the irregular superlative and build the sentence:",
+      "tiles": [
+        "She is",
+        "the",
+        "best",
+        "archer in",
+        "our house.",
+        "goodest"
+      ],
+      "answer": "She is the best archer in our house.",
+      "explanation_brief": "The irregular superlative of 'good' is 'best'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-099",
+      "leitner_key": "grammar:going_to_plan",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-099-going-to-plan.mp3",
+      "prompt": "Build the future plan sentence:",
+      "tiles": [
+        "We",
+        "are going",
+        "to climb",
+        "the ridge",
+        "tomorrow.",
+        "climbing"
+      ],
+      "answer": "We are going to climb the ridge tomorrow.",
+      "explanation_brief": "Use 'be going to + base verb' for planned future actions.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-100",
+      "leitner_key": "grammar:adverb_manner_ly",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-100-adverb-manner-ly.mp3",
+      "prompt": "Fix the adverb and build the sentence:",
+      "tiles": [
+        "The scout",
+        "moved",
+        "quietly",
+        "through",
+        "the hall.",
+        "quiet"
+      ],
+      "answer": "The scout moved quietly through the hall.",
+      "explanation_brief": "Use an adverb ('quietly'), not an adjective, to describe how an action happens.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-022",
+      "leitner_key": "vocab:create",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "create",
+      "audio_en_gb": "assets/audio/track-a/ta-022-create.mp3",
+      "prompt": "Listen and complete: The blacksmith used star-iron to ___ a stronger blade.",
+      "choices": [
+        "create",
+        "escape",
+        "ignore",
+        "advise"
+      ],
+      "answer": "create",
+      "hint_eliminates": [
+        "escape",
+        "ignore"
+      ],
+      "explanation_brief": "'Create' means to make or bring something new into existence.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-023",
+      "leitner_key": "vocab:damage",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "damage",
+      "audio_en_gb": "assets/audio/track-a/ta-023-damage.mp3",
+      "prompt": "Listen and complete: Heavy hail can ___ the glass roof of the observatory.",
+      "choices": [
+        "damage",
+        "manage",
+        "wander",
+        "notice"
+      ],
+      "answer": "damage",
+      "hint_eliminates": [
+        "wander",
+        "notice"
+      ],
+      "explanation_brief": "'Damage' means to harm or spoil something so it works less well.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-024",
+      "leitner_key": "vocab:decide",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "decide",
+      "audio_en_gb": "assets/audio/track-a/ta-024-decide.mp3",
+      "prompt": "Listen and complete: We need to ___ which bridge is safer before sunset.",
+      "choices": [
+        "decide",
+        "afford",
+        "behave",
+        "admire"
+      ],
+      "answer": "decide",
+      "hint_eliminates": [
+        "afford",
+        "admire"
+      ],
+      "explanation_brief": "'Decide' means to make a clear choice after thinking.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-025",
+      "leitner_key": "vocab:defend",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "defend",
+      "audio_en_gb": "assets/audio/track-a/ta-025-defend.mp3",
+      "prompt": "Listen and complete: Four guardians stood together to ___ the academy gate.",
+      "choices": [
+        "defend",
+        "attend",
+        "depend",
+        "pretend"
+      ],
+      "answer": "defend",
+      "hint_eliminates": [
+        "attend",
+        "pretend"
+      ],
+      "explanation_brief": "'Defend' means to protect someone or something from attack.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-026",
+      "leitner_key": "vocab:escape",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "escape",
+      "audio_en_gb": "assets/audio/track-a/ta-026-escape.mp3",
+      "prompt": "Listen and complete: The tiny dragon managed to ___ through the open window.",
+      "choices": [
+        "escape",
+        "accept",
+        "expect",
+        "invite"
+      ],
+      "answer": "escape",
+      "hint_eliminates": [
+        "accept",
+        "invite"
+      ],
+      "explanation_brief": "'Escape' means to get free from confinement or danger.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-063",
+      "leitner_key": "vocab:feather",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "feather",
+      "audio_en_gb": "assets/audio/track-a/ta-063-feather.mp3",
+      "prompt": "Tap tiles to spell the missing word (soft plume of a bird): The phoenix left one golden ___ on the floor.",
+      "tiles": [
+        "fea",
+        "ther",
+        "fe",
+        "thar"
+      ],
+      "answer": "feather",
+      "explanation_brief": "'Feather' is spelled 'f-e-a-t-h-e-r'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-064",
+      "leitner_key": "vocab:glacier",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "glacier",
+      "audio_en_gb": "assets/audio/track-a/ta-064-glacier.mp3",
+      "prompt": "Tap tiles to spell the missing word (huge slow-moving river of ice): Snow leopards roam across the northern ___.",
+      "tiles": [
+        "gla",
+        "cier",
+        "gle",
+        "sier"
+      ],
+      "answer": "glacier",
+      "explanation_brief": "'Glacier' (gla-cier) is a massive body of moving ice.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-065",
+      "leitner_key": "vocab:harbour",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "harbour",
+      "audio_en_gb": "assets/audio/track-a/ta-065-harbour.mp3",
+      "prompt": "Tap tiles to spell the missing word (British spelling for sheltered port): Three airships rested in the sky ___.",
+      "tiles": [
+        "har",
+        "bour",
+        "bor",
+        "ber"
+      ],
+      "answer": "harbour",
+      "explanation_brief": "British English spells 'harbour' with '-our' (har-bour).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-066",
+      "leitner_key": "vocab:holiday",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "holiday",
+      "audio_en_gb": "assets/audio/track-a/ta-066-holiday.mp3",
+      "prompt": "Tap tiles to spell the missing word (British word for vacation): The students celebrated their winter ___.",
+      "tiles": [
+        "ho",
+        "li",
+        "day",
+        "le",
+        "dey"
+      ],
+      "answer": "holiday",
+      "explanation_brief": "'Holiday' (ho-li-day) is the British English word for time off school or work.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-101",
+      "leitner_key": "grammar:have_to_obligation",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-101-have-to-obligation.mp3",
+      "prompt": "Build the obligation sentence for 'he':",
+      "tiles": [
+        "He",
+        "has to",
+        "finish",
+        "his map",
+        "before dusk.",
+        "have to"
+      ],
+      "answer": "He has to finish his map before dusk.",
+      "explanation_brief": "Use 'has to + base verb' with 'he', 'she', or 'it'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-102",
+      "leitner_key": "grammar:mustnt_prohibition",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-102-mustnt-prohibition.mp3",
+      "prompt": "Build the strict warning sentence:",
+      "tiles": [
+        "You",
+        "mustn't",
+        "touch",
+        "the cracked",
+        "seal.",
+        "mustn't to"
+      ],
+      "answer": "You mustn't touch the cracked seal.",
+      "explanation_brief": "Modal 'mustn't' is followed directly by the base verb without 'to'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-103",
+      "leitner_key": "grammar:should_advice",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-103-should-advice.mp3",
+      "prompt": "Build the advice sentence cleanly:",
+      "tiles": [
+        "You",
+        "should",
+        "pack",
+        "a warm",
+        "cloak.",
+        "should to"
+      ],
+      "answer": "You should pack a warm cloak.",
+      "explanation_brief": "Use 'should + base verb' (no 'to') to give advice.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-104",
+      "leitner_key": "grammar:present_perfect_ever",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-104-present-perfect-ever.mp3",
+      "prompt": "Build the life-experience question:",
+      "tiles": [
+        "Have",
+        "you",
+        "ever",
+        "seen",
+        "a phoenix?",
+        "saw"
+      ],
+      "answer": "Have you ever seen a phoenix?",
+      "explanation_brief": "Present perfect questions use 'Have + subject + past participle' ('seen').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-105",
+      "leitner_key": "grammar:present_perfect_for",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-105-present-perfect-for.mp3",
+      "prompt": "Choose 'for' (duration) and build the sentence:",
+      "tiles": [
+        "They have",
+        "trained",
+        "together",
+        "for",
+        "three years.",
+        "since"
+      ],
+      "answer": "They have trained together for three years.",
+      "explanation_brief": "Use 'for' with a length of time ('for three years') and 'since' with a start point.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-027",
+      "leitner_key": "vocab:famous",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "famous",
+      "audio_en_gb": "assets/audio/track-a/ta-027-famous.mp3",
+      "prompt": "Listen and complete: Master Torin is ___ across the realm for forging runic shields.",
+      "choices": [
+        "famous",
+        "nervous",
+        "curious",
+        "jealous"
+      ],
+      "answer": "famous",
+      "hint_eliminates": [
+        "nervous",
+        "jealous"
+      ],
+      "explanation_brief": "'Famous' means known about by very many people.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-028",
+      "leitner_key": "vocab:fierce",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "fierce",
+      "audio_en_gb": "assets/audio/track-a/ta-028-fierce.mp3",
+      "prompt": "Listen and complete: A ___ wind rattled the shutters of the watchtower.",
+      "choices": [
+        "fierce",
+        "polite",
+        "smooth",
+        "steady"
+      ],
+      "answer": "fierce",
+      "hint_eliminates": [
+        "polite",
+        "smooth"
+      ],
+      "explanation_brief": "'Fierce' means strong, violent, or intense.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-029",
+      "leitner_key": "vocab:gather",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "gather",
+      "audio_en_gb": "assets/audio/track-a/ta-029-gather.mp3",
+      "prompt": "Listen and complete: All cadets must ___ in the hall for the morning briefing.",
+      "choices": [
+        "gather",
+        "bother",
+        "wander",
+        "prefer"
+      ],
+      "answer": "gather",
+      "hint_eliminates": [
+        "bother",
+        "prefer"
+      ],
+      "explanation_brief": "'Gather' means to come together in one group or place.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-030",
+      "leitner_key": "vocab:honest",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "honest",
+      "audio_en_gb": "assets/audio/track-a/ta-030-honest.mp3",
+      "prompt": "Listen and complete: An ___ leader admits mistakes and fixes them quickly.",
+      "choices": [
+        "honest",
+        "urgent",
+        "modest",
+        "silent"
+      ],
+      "answer": "honest",
+      "hint_eliminates": [
+        "urgent",
+        "silent"
+      ],
+      "explanation_brief": "'Honest' means truthful and trustworthy.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-031",
+      "leitner_key": "vocab:invent",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "invent",
+      "audio_en_gb": "assets/audio/track-a/ta-031-invent.mp3",
+      "prompt": "Listen and complete: She hopes to ___ a lantern that never runs out of light.",
+      "choices": [
+        "invent",
+        "prevent",
+        "protect",
+        "collect"
+      ],
+      "answer": "invent",
+      "hint_eliminates": [
+        "prevent",
+        "collect"
+      ],
+      "explanation_brief": "'Invent' means to design or create something that has never existed before.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-067",
+      "leitner_key": "vocab:library",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "library",
+      "audio_en_gb": "assets/audio/track-a/ta-067-library.mp3",
+      "prompt": "Tap tiles to spell the missing word (room full of books): Quiet scrolls floated across the grand ___.",
+      "tiles": [
+        "li",
+        "bra",
+        "ry",
+        "bre",
+        "ri"
+      ],
+      "answer": "library",
+      "explanation_brief": "'Library' has two 'r's: li-bra-ry.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-068",
+      "leitner_key": "vocab:message",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "message",
+      "audio_en_gb": "assets/audio/track-a/ta-068-message.mp3",
+      "prompt": "Tap tiles to spell the missing word (piece of written or spoken news): The falcon carried an urgent ___.",
+      "tiles": [
+        "mes",
+        "sage",
+        "mis",
+        "saje"
+      ],
+      "answer": "message",
+      "explanation_brief": "'Message' has double 's' (mes-sage).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-069",
+      "leitner_key": "vocab:mystery",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "mystery",
+      "audio_en_gb": "assets/audio/track-a/ta-069-mystery.mp3",
+      "prompt": "Tap tiles to spell the missing word (something puzzling and unexplained): Solving the locked vault was a true ___.",
+      "tiles": [
+        "mys",
+        "te",
+        "ry",
+        "mis",
+        "ri"
+      ],
+      "answer": "mystery",
+      "explanation_brief": "'Mystery' starts with 'mys-' (mys-te-ry).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-070",
+      "leitner_key": "vocab:promise",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "promise",
+      "audio_en_gb": "assets/audio/track-a/ta-070-promise.mp3",
+      "prompt": "Tap tiles to spell the missing word (a firm pledge to do something): A guardian never breaks a ___.",
+      "tiles": [
+        "pro",
+        "mise",
+        "pra",
+        "mize"
+      ],
+      "answer": "promise",
+      "explanation_brief": "'Promise' ends in '-ise' (pro-mise).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-106",
+      "leitner_key": "grammar:too_vs_enough",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-106-too-vs-enough.mp3",
+      "prompt": "Put 'enough' in the right position after an adjective:",
+      "tiles": [
+        "This rope",
+        "is not",
+        "strong",
+        "enough",
+        "for climbing.",
+        "enough strong"
+      ],
+      "answer": "This rope is not strong enough for climbing.",
+      "explanation_brief": "'Enough' comes AFTER an adjective ('strong enough'), never before it.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-107",
+      "leitner_key": "grammar:conjunction_because",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-107-conjunction-because.mp3",
+      "prompt": "Build the reason sentence (do not use 'because' and 'so' together):",
+      "tiles": [
+        "We stayed",
+        "inside",
+        "because",
+        "the storm",
+        "was fierce.",
+        "so"
+      ],
+      "answer": "We stayed inside because the storm was fierce.",
+      "explanation_brief": "Use either 'because' OR 'so' in one sentence, never both together.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-108",
+      "leitner_key": "grammar:first_conditional",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-108-first-conditional.mp3",
+      "prompt": "Fix the verb in the 'if' clause (First Conditional):",
+      "tiles": [
+        "If it",
+        "rains",
+        "tonight,",
+        "we will",
+        "camp indoors.",
+        "will rain"
+      ],
+      "answer": "If it rains tonight, we will camp indoors.",
+      "explanation_brief": "In First Conditional, use present simple ('rains')—not 'will'—inside the 'if' clause.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-109",
+      "leitner_key": "grammar:gerund_enjoy",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-109-gerund-enjoy.mp3",
+      "prompt": "Pick the right verb form after 'enjoy':",
+      "tiles": [
+        "Johannes",
+        "enjoys",
+        "solving",
+        "word",
+        "puzzles.",
+        "to solve"
+      ],
+      "answer": "Johannes enjoys solving word puzzles.",
+      "explanation_brief": "Always use the '-ing' form (gerund) after 'enjoy'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-110",
+      "leitner_key": "grammar:infinitive_want",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-110-infinitive-want.mp3",
+      "prompt": "Pick the right verb form after 'want':",
+      "tiles": [
+        "They",
+        "want",
+        "to reach",
+        "the summit",
+        "before noon.",
+        "reaching"
+      ],
+      "answer": "They want to reach the summit before noon.",
+      "explanation_brief": "Use 'to + base verb' (infinitive) after 'want'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-111",
+      "leitner_key": "grammar:pronoun_myself",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-111-pronoun-myself.mp3",
+      "prompt": "Choose the reflexive pronoun and build the sentence:",
+      "tiles": [
+        "I forged",
+        "this",
+        "bronze ring",
+        "by",
+        "myself.",
+        "me"
+      ],
+      "answer": "I forged this bronze ring by myself.",
+      "explanation_brief": "Use 'by myself' to mean alone or without help.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-112",
+      "leitner_key": "grammar:preposition_good_at",
+      "domain": "grammar",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-112-preposition-good-at.mp3",
+      "prompt": "Choose the correct preposition after 'good':",
+      "tiles": [
+        "Maya is",
+        "very good",
+        "at",
+        "reading",
+        "star charts.",
+        "in"
+      ],
+      "answer": "Maya is very good at reading star charts.",
+      "explanation_brief": "Say 'good at' (not 'good in') a skill or activity.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-032",
+      "leitner_key": "vocab:notice",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "notice",
+      "audio_en_gb": "assets/audio/track-a/ta-032-notice.mp3",
+      "prompt": "Listen and complete: Did you ___ the hidden symbol carved on the bronze ring?",
+      "choices": [
+        "notice",
+        "reduce",
+        "refuse",
+        "rescue"
+      ],
+      "answer": "notice",
+      "hint_eliminates": [
+        "reduce",
+        "refuse"
+      ],
+      "explanation_brief": "'Notice' means to become aware of something by seeing or hearing it.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-033",
+      "leitner_key": "vocab:patient",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "patient",
+      "audio_en_gb": "assets/audio/track-a/ta-033-patient.mp3",
+      "prompt": "Listen and complete: Stay ___ while waiting for the tides to uncover the path.",
+      "choices": [
+        "patient",
+        "ancient",
+        "distant",
+        "instant"
+      ],
+      "answer": "patient",
+      "hint_eliminates": [
+        "distant",
+        "instant"
+      ],
+      "explanation_brief": "'Patient' means able to wait calmly without getting annoyed.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-034",
+      "leitner_key": "vocab:protect",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "protect",
+      "audio_en_gb": "assets/audio/track-a/ta-034-protect.mp3",
+      "prompt": "Listen and complete: Thick gloves ___ the blacksmith's hands from flying sparks.",
+      "choices": [
+        "protect",
+        "connect",
+        "reflect",
+        "suspect"
+      ],
+      "answer": "protect",
+      "hint_eliminates": [
+        "connect",
+        "suspect"
+      ],
+      "explanation_brief": "'Protect' means to keep someone or something safe from harm.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-035",
+      "leitner_key": "vocab:repair",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "repair",
+      "audio_en_gb": "assets/audio/track-a/ta-035-repair.mp3",
+      "prompt": "Listen and complete: It took two hours to ___ the cracked wooden wheel.",
+      "choices": [
+        "repair",
+        "appear",
+        "remain",
+        "retire"
+      ],
+      "answer": "repair",
+      "hint_eliminates": [
+        "appear",
+        "retire"
+      ],
+      "explanation_brief": "'Repair' means to fix something that is broken or damaged.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-036",
+      "leitner_key": "vocab:search",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "search",
+      "audio_en_gb": "assets/audio/track-a/ta-036-search.mp3",
+      "prompt": "Listen and complete: The scouts will ___ the ruins for the missing scroll.",
+      "choices": [
+        "search",
+        "switch",
+        "sketch",
+        "stretch"
+      ],
+      "answer": "search",
+      "hint_eliminates": [
+        "switch",
+        "sketch"
+      ],
+      "explanation_brief": "'Search' means to look carefully for something that is lost or hidden.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-037",
+      "leitner_key": "vocab:smooth",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "smooth",
+      "audio_en_gb": "assets/audio/track-a/ta-037-smooth.mp3",
+      "prompt": "Listen and complete: Centuries of wind made the marble steps completely ___.",
+      "choices": [
+        "smooth",
+        "hollow",
+        "bitter",
+        "clumsy"
+      ],
+      "answer": "smooth",
+      "hint_eliminates": [
+        "hollow",
+        "bitter"
+      ],
+      "explanation_brief": "'Smooth' means having an even surface with no rough bumps.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-038",
+      "leitner_key": "vocab:sudden",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "sudden",
+      "audio_en_gb": "assets/audio/track-a/ta-038-sudden.mp3",
+      "prompt": "Listen and complete: A ___ flash of lightning lit up the dark courtyard.",
+      "choices": [
+        "sudden",
+        "common",
+        "wooden",
+        "frozen"
+      ],
+      "answer": "sudden",
+      "hint_eliminates": [
+        "wooden",
+        "frozen"
+      ],
+      "explanation_brief": "'Sudden' means happening quickly and unexpectedly.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-071",
+      "leitner_key": "vocab:quarter",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "quarter",
+      "audio_en_gb": "assets/audio/track-a/ta-071-quarter.mp3",
+      "prompt": "Tap tiles to spell the missing word (one of four equal parts): Only a ___ of the map was still readable.",
+      "tiles": [
+        "quar",
+        "ter",
+        "kwar",
+        "tar"
+      ],
+      "answer": "quarter",
+      "explanation_brief": "'Quarter' (quar-ter) means one-fourth (1/4).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-072",
+      "leitner_key": "vocab:shelter",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "shelter",
+      "audio_en_gb": "assets/audio/track-a/ta-072-shelter.mp3",
+      "prompt": "Tap tiles to spell the missing word (safe cover from bad weather): They found dry ___ under the stone arch.",
+      "tiles": [
+        "shel",
+        "ter",
+        "shal",
+        "tar"
+      ],
+      "answer": "shelter",
+      "explanation_brief": "'Shelter' is a place that protects you from rain, wind, or danger.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-073",
+      "leitner_key": "vocab:treasure",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "treasure",
+      "audio_en_gb": "assets/audio/track-a/ta-073-treasure.mp3",
+      "prompt": "Tap tiles to spell the missing word (rich store of gold or gems): The chest held ancient ___ from the spire.",
+      "tiles": [
+        "trea",
+        "sure",
+        "tre",
+        "zure"
+      ],
+      "answer": "treasure",
+      "explanation_brief": "'Treasure' is spelled 't-r-e-a-s-u-r-e'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-074",
+      "leitner_key": "vocab:weather",
+      "domain": "vocab",
+      "cefr": "A2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "weather",
+      "audio_en_gb": "assets/audio/track-a/ta-074-weather.mp3",
+      "prompt": "Tap tiles to spell the missing word (sun, rain, wind, or storm): Check the mountain ___ before climbing.",
+      "tiles": [
+        "wea",
+        "ther",
+        "we",
+        "thar"
+      ],
+      "answer": "weather",
+      "explanation_brief": "'Weather' (rain/sun) is spelled with 'ea', unlike 'whether'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-G-113",
+      "leitner_key": "grammar:used_to_past",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-113-used-to-past.mp3",
+      "prompt": "Build the past-habit sentence using 'used to':",
+      "tiles": [
+        "This tower",
+        "used to",
+        "be",
+        "an old",
+        "lighthouse.",
+        "use to"
+      ],
+      "answer": "This tower used to be an old lighthouse.",
+      "explanation_brief": "Use 'used to + base verb' for past habits or states that are no longer true.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-114",
+      "leitner_key": "grammar:past_perfect_before",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-114-past-perfect-before.mp3",
+      "prompt": "Show which past event happened first (Past Perfect):",
+      "tiles": [
+        "The ship",
+        "had left",
+        "before",
+        "we reached",
+        "the dock.",
+        "left"
+      ],
+      "answer": "The ship had left before we reached the dock.",
+      "explanation_brief": "Use 'had + past participle' for the earlier of two past events.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-115",
+      "leitner_key": "grammar:reported_speech_said",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-115-reported-speech-said.mp3",
+      "prompt": "Build the reported speech sentence cleanly:",
+      "tiles": [
+        "The mentor",
+        "said",
+        "that the",
+        "gate was",
+        "open.",
+        "told that"
+      ],
+      "answer": "The mentor said that the gate was open.",
+      "explanation_brief": "Use 'said (that)...' without an object; 'told' requires a person ('told us').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-116",
+      "leitner_key": "grammar:relative_which_thing",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-116-relative-which-thing.mp3",
+      "prompt": "Build the defining relative clause for a thing:",
+      "tiles": [
+        "This is",
+        "the key",
+        "which",
+        "opens",
+        "the vault.",
+        "who"
+      ],
+      "answer": "This is the key which opens the vault.",
+      "explanation_brief": "Use 'which' or 'that' (not 'who') to refer to objects or things.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-039",
+      "leitner_key": "vocab:achieve",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "achieve",
+      "audio_en_gb": "assets/audio/track-a/ta-039-achieve.mp3",
+      "prompt": "Listen and complete: With steady practice, you can ___ every goal on the map.",
+      "choices": [
+        "achieve",
+        "believe",
+        "receive",
+        "relieve"
+      ],
+      "answer": "achieve",
+      "hint_eliminates": [
+        "believe",
+        "relieve"
+      ],
+      "explanation_brief": "'Achieve' means to succeed in reaching a desired result through effort.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-040",
+      "leitner_key": "vocab:attempt",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "attempt",
+      "audio_en_gb": "assets/audio/track-a/ta-040-attempt.mp3",
+      "prompt": "Listen and complete: Her second ___ to decode the cipher succeeded immediately.",
+      "choices": [
+        "attempt",
+        "account",
+        "address",
+        "arrival"
+      ],
+      "answer": "attempt",
+      "hint_eliminates": [
+        "account",
+        "address"
+      ],
+      "explanation_brief": "An 'attempt' is an effort made to do something difficult.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-041",
+      "leitner_key": "vocab:benefit",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "benefit",
+      "audio_en_gb": "assets/audio/track-a/ta-041-benefit.mp3",
+      "prompt": "Listen and complete: Daily reading has a huge ___ for your vocabulary.",
+      "choices": [
+        "benefit",
+        "penalty",
+        "mystery",
+        "gravity"
+      ],
+      "answer": "benefit",
+      "hint_eliminates": [
+        "penalty",
+        "gravity"
+      ],
+      "explanation_brief": "A 'benefit' is a helpful or good effect gained from something.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-042",
+      "leitner_key": "vocab:confirm",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "confirm",
+      "audio_en_gb": "assets/audio/track-a/ta-042-confirm.mp3",
+      "prompt": "Listen and complete: Please ___ the route on the map before we set off.",
+      "choices": [
+        "confirm",
+        "consume",
+        "contain",
+        "confuse"
+      ],
+      "answer": "confirm",
+      "hint_eliminates": [
+        "consume",
+        "confuse"
+      ],
+      "explanation_brief": "'Confirm' means to check and make sure something is definitely true.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-075",
+      "leitner_key": "vocab:balance",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "balance",
+      "audio_en_gb": "assets/audio/track-a/ta-075-balance.mp3",
+      "prompt": "Tap tiles to spell the missing word (steady even weight): Keep your ___ on the narrow rope bridge.",
+      "tiles": [
+        "ba",
+        "lance",
+        "be",
+        "lence"
+      ],
+      "answer": "balance",
+      "explanation_brief": "'Balance' ends in '-ance' (ba-lance).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-076",
+      "leitner_key": "vocab:caption",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "caption",
+      "audio_en_gb": "assets/audio/track-a/ta-076-caption.mp3",
+      "prompt": "Tap tiles to spell the missing word (short title under a picture): Read the ___ beneath the star chart.",
+      "tiles": [
+        "cap",
+        "tion",
+        "kep",
+        "shun"
+      ],
+      "answer": "caption",
+      "explanation_brief": "'Caption' uses '-tion' (cap-tion).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TA-V-077",
+      "leitner_key": "vocab:favourite",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "favourite",
+      "audio_en_gb": "assets/audio/track-a/ta-077-favourite.mp3",
+      "prompt": "Tap tiles to spell the missing word (British spelling for liked most): Spelling duels are his ___ quest.",
+      "tiles": [
+        "fa",
+        "vou",
+        "rite",
+        "vo",
+        "rit"
+      ],
+      "answer": "favourite",
+      "explanation_brief": "British English spells 'favourite' with '-our-' (fa-vou-rite).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-117",
+      "leitner_key": "grammar:passive_present",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-117-passive-present.mp3",
+      "prompt": "Build the present simple passive sentence:",
+      "tiles": [
+        "Rare herbs",
+        "are",
+        "grown",
+        "in the",
+        "sky garden.",
+        "grew"
+      ],
+      "answer": "Rare herbs are grown in the sky garden.",
+      "explanation_brief": "Present simple passive uses 'am/is/are + past participle' ('are grown').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-118",
+      "leitner_key": "grammar:despite_noun_phrase",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-118-despite-noun-phrase.mp3",
+      "prompt": "Build the contrast sentence using 'despite':",
+      "tiles": [
+        "Despite",
+        "the heavy",
+        "fog,",
+        "they found",
+        "the bridge.",
+        "Despite of"
+      ],
+      "answer": "Despite the heavy fog, they found the bridge.",
+      "explanation_brief": "Never write 'despite of'; use 'despite + noun phrase' directly.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-119",
+      "leitner_key": "grammar:neither_nor_verb",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-119-neither-nor-verb.mp3",
+      "prompt": "Build the 'neither...nor' sentence cleanly:",
+      "tiles": [
+        "Neither",
+        "wind",
+        "nor",
+        "rain",
+        "stopped the",
+        "scouts.",
+        "or"
+      ],
+      "answer": "Neither wind nor rain stopped the scouts.",
+      "explanation_brief": "Always pair 'neither' with 'nor' (never 'or').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-043",
+      "leitner_key": "vocab:discover",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "discover",
+      "audio_en_gb": "assets/audio/track-a/ta-043-discover.mp3",
+      "prompt": "Listen and complete: Explorers hope to ___ a passage through the northern glacier.",
+      "choices": [
+        "discover",
+        "deliver",
+        "develop",
+        "deserve"
+      ],
+      "answer": "discover",
+      "hint_eliminates": [
+        "deliver",
+        "deserve"
+      ],
+      "explanation_brief": "'Discover' means to find something for the first time.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-044",
+      "leitner_key": "vocab:encourage",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "encourage",
+      "audio_en_gb": "assets/audio/track-a/ta-044-encourage.mp3",
+      "prompt": "Listen and complete: Good teammates always ___ each other during tough boss fights.",
+      "choices": [
+        "encourage",
+        "interrupt",
+        "introduce",
+        "investigate"
+      ],
+      "answer": "encourage",
+      "hint_eliminates": [
+        "interrupt",
+        "introduce"
+      ],
+      "explanation_brief": "'Encourage' means to give someone confidence and support.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-045",
+      "leitner_key": "vocab:exhausted",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "exhausted",
+      "audio_en_gb": "assets/audio/track-a/ta-045-exhausted.mp3",
+      "prompt": "Listen and complete: After climbing five hundred stairs, the runner felt completely ___.",
+      "choices": [
+        "exhausted",
+        "delighted",
+        "convinced",
+        "impressed"
+      ],
+      "answer": "exhausted",
+      "hint_eliminates": [
+        "delighted",
+        "impressed"
+      ],
+      "explanation_brief": "'Exhausted' means extremely tired with almost no energy left.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-046",
+      "leitner_key": "vocab:familiar",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "familiar",
+      "audio_en_gb": "assets/audio/track-a/ta-046-familiar.mp3",
+      "prompt": "Listen and complete: That melody sounded ___ because we heard it at the gate.",
+      "choices": [
+        "familiar",
+        "peculiar",
+        "circular",
+        "singular"
+      ],
+      "answer": "familiar",
+      "hint_eliminates": [
+        "circular",
+        "singular"
+      ],
+      "explanation_brief": "'Familiar' means well known from previous experience.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-078",
+      "leitner_key": "vocab:journeyed",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "journeyed",
+      "audio_en_gb": "assets/audio/track-a/ta-078-journeyed.mp3",
+      "prompt": "Tap tiles to spell the missing word (past tense of journey): The team ___ across three valleys.",
+      "tiles": [
+        "jour",
+        "ney",
+        "ed",
+        "ni",
+        "id"
+      ],
+      "answer": "journeyed",
+      "explanation_brief": "Keep the 'y' before '-ed' when a vowel comes before 'y' (journey + ed).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-079",
+      "leitner_key": "vocab:knowledge",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "knowledge",
+      "audio_en_gb": "assets/audio/track-a/ta-079-knowledge.mp3",
+      "prompt": "Tap tiles to spell the missing word (what you know and understand): True power comes from ___ and practice.",
+      "tiles": [
+        "know",
+        "ledge",
+        "no",
+        "lej"
+      ],
+      "answer": "knowledge",
+      "explanation_brief": "'Knowledge' starts with silent 'k' and ends in '-ledge'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-G-120",
+      "leitner_key": "grammar:modal_must_deduction",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-a/ta-120-modal-must-deduction.mp3",
+      "prompt": "Express strong logical certainty using 'must be':",
+      "tiles": [
+        "The footprints",
+        "are fresh;",
+        "the dragon",
+        "must be",
+        "nearby.",
+        "must to be"
+      ],
+      "answer": "The footprints are fresh; the dragon must be nearby.",
+      "explanation_brief": "Use 'must + base verb' ('must be') when evidence makes something almost certain.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-047",
+      "leitner_key": "vocab:ordinary",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "mcq_audio_context",
+      "target_word": "ordinary",
+      "audio_en_gb": "assets/audio/track-a/ta-047-ordinary.mp3",
+      "prompt": "Listen and complete: What looked like an ___ pebble turned out to be a star-gem.",
+      "choices": [
+        "ordinary",
+        "optional",
+        "official",
+        "original"
+      ],
+      "answer": "ordinary",
+      "hint_eliminates": [
+        "optional",
+        "official"
+      ],
+      "explanation_brief": "'Ordinary' means normal and usual, with nothing special at first sight.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-048",
+      "leitner_key": "vocab:reliable",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "mcq_audio_context",
+      "target_word": "reliable",
+      "audio_en_gb": "assets/audio/track-a/ta-048-reliable.mp3",
+      "prompt": "Listen and complete: A ___ compass always points north, even in thick fog.",
+      "choices": [
+        "reliable",
+        "reusable",
+        "readable",
+        "flexible"
+      ],
+      "answer": "reliable",
+      "hint_eliminates": [
+        "reusable",
+        "readable"
+      ],
+      "explanation_brief": "'Reliable' means consistently trustworthy and dependable.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TA-V-080",
+      "leitner_key": "vocab:strength",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "strength",
+      "audio_en_gb": "assets/audio/track-a/ta-080-strength.mp3",
+      "prompt": "Tap tiles to spell the missing word (physical or mental power): The team showed great ___ in the final wave.",
+      "tiles": [
+        "stren",
+        "gth",
+        "stran",
+        "ght"
+      ],
+      "answer": "strength",
+      "explanation_brief": "'Strength' ends with '-gth' (not '-ght').",
+      "boss_eligible": true
+    }
+  ]
+}

@@ -1,0 +1,2683 @@
+{
+  "pack_id": "v1-track-b",
+  "pack_version": "1.0.0",
+  "track": "track_b",
+  "title": "Academy Vanguard — Track B Advanced (120 Questions)",
+  "cefr_range": [
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "accent": "en-GB",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Justin Wu",
+    "approved_at": "2026-12-21T23:45:00+08:00",
+    "review_method": "wordlist_scan_plus_20pct_sample"
+  },
+  "questions": [
+    {
+      "id": "TB-G-081",
+      "leitner_key": "grammar:present_perfect_continuous",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-081-present-perfect-continuo.mp3",
+      "prompt": "Build the sentence for an action started in the past and still continuing:",
+      "tiles": [
+        "Joshua",
+        "has been",
+        "practising",
+        "archery",
+        "all morning.",
+        "practised"
+      ],
+      "answer": "Joshua has been practising archery all morning.",
+      "explanation_brief": "Use 'has/have been + verb-ing' for ongoing actions with duration ('all morning').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-082",
+      "leitner_key": "grammar:gerund_avoid",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-082-gerund-avoid.mp3",
+      "prompt": "Pick the right verb form after 'avoid':",
+      "tiles": [
+        "Smart",
+        "scouts",
+        "avoid",
+        "rushing",
+        "into traps.",
+        "to rush"
+      ],
+      "answer": "Smart scouts avoid rushing into traps.",
+      "explanation_brief": "Always use a gerund ('-ing') after 'avoid'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-083",
+      "leitner_key": "grammar:infinitive_manage",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-083-infinitive-manage.mp3",
+      "prompt": "Pick the right verb form after 'manage':",
+      "tiles": [
+        "We",
+        "managed",
+        "to unlock",
+        "the bronze",
+        "gate.",
+        "unlocking"
+      ],
+      "answer": "We managed to unlock the bronze gate.",
+      "explanation_brief": "Use 'to + base verb' after 'manage'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-084",
+      "leitner_key": "grammar:modal_might_possibility",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-084-modal-might-possibility.mp3",
+      "prompt": "Express future possibility cleanly:",
+      "tiles": [
+        "A rare",
+        "wyvern",
+        "might",
+        "appear",
+        "tonight.",
+        "might to"
+      ],
+      "answer": "A rare wyvern might appear tonight.",
+      "explanation_brief": "Modal 'might' is followed directly by the base verb without 'to'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-001",
+      "leitner_key": "vocab:accurate",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "accurate",
+      "audio_en_gb": "assets/audio/track-b/tb-001-accurate.mp3",
+      "prompt": "Listen and complete: An ___ measurement is vital when aligning the telescope.",
+      "choices": [
+        "accurate",
+        "adequate",
+        "delicate",
+        "moderate"
+      ],
+      "answer": "accurate",
+      "hint_eliminates": [
+        "delicate",
+        "moderate"
+      ],
+      "explanation_brief": "'Accurate' means exact and free from mistakes.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-002",
+      "leitner_key": "vocab:ambition",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "ambition",
+      "audio_en_gb": "assets/audio/track-b/tb-002-ambition.mp3",
+      "prompt": "Listen and complete: His greatest ___ is to chart the outer sky realms.",
+      "choices": [
+        "ambition",
+        "caution",
+        "fiction",
+        "mission"
+      ],
+      "answer": "ambition",
+      "hint_eliminates": [
+        "fiction",
+        "caution"
+      ],
+      "explanation_brief": "'Ambition' is a strong determination to achieve something challenging.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-003",
+      "leitner_key": "vocab:approach",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "approach",
+      "audio_en_gb": "assets/audio/track-b/tb-003-approach.mp3",
+      "prompt": "Listen and complete: Stay alert as we ___ the crumbling obsidian gate.",
+      "choices": [
+        "approach",
+        "reproach",
+        "dispatch",
+        "outreach"
+      ],
+      "answer": "approach",
+      "hint_eliminates": [
+        "reproach",
+        "outreach"
+      ],
+      "explanation_brief": "'Approach' means to move nearer to someone or something.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-004",
+      "leitner_key": "vocab:collapse",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "collapse",
+      "audio_en_gb": "assets/audio/track-b/tb-004-collapse.mp3",
+      "prompt": "Listen and complete: The ancient archway began to ___ during the tremor.",
+      "choices": [
+        "collapse",
+        "conclude",
+        "continue",
+        "convince"
+      ],
+      "answer": "collapse",
+      "hint_eliminates": [
+        "conclude",
+        "convince"
+      ],
+      "explanation_brief": "'Collapse' means to fall down or give way suddenly.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-005",
+      "leitner_key": "vocab:convince",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "mcq_audio_context",
+      "target_word": "convince",
+      "audio_en_gb": "assets/audio/track-b/tb-005-convince.mp3",
+      "prompt": "Listen and complete: She managed to ___ the council to unlock the archive.",
+      "choices": [
+        "convince",
+        "conceive",
+        "conserve",
+        "confront"
+      ],
+      "answer": "convince",
+      "hint_eliminates": [
+        "conceive",
+        "conserve"
+      ],
+      "explanation_brief": "'Convince' means to persuade someone to believe or do something.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-049",
+      "leitner_key": "vocab:analyse",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "analyse",
+      "audio_en_gb": "assets/audio/track-b/tb-049-analyse.mp3",
+      "prompt": "Tap tiles to spell the missing word (British spelling — examine closely): Scouts ___ enemy patterns before attacking.",
+      "tiles": [
+        "a",
+        "na",
+        "lyse",
+        "lize",
+        "ne"
+      ],
+      "answer": "analyse",
+      "explanation_brief": "British English spells 'analyse' with '-yse' (a-na-lyse).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-050",
+      "leitner_key": "vocab:caution",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "caution",
+      "audio_en_gb": "assets/audio/track-b/tb-050-caution.mp3",
+      "prompt": "Tap tiles to spell the missing word (care to avoid danger): Proceed with ___ across the icy ridge.",
+      "tiles": [
+        "cau",
+        "tion",
+        "co",
+        "shun"
+      ],
+      "answer": "caution",
+      "explanation_brief": "'Caution' (cau-tion) means careful thought to avoid danger.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-051",
+      "leitner_key": "vocab:century",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 1,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "century",
+      "audio_en_gb": "assets/audio/track-b/tb-051-century.mp3",
+      "prompt": "Tap tiles to spell the missing word (100 years): The marble arch has stood for more than a ___.",
+      "tiles": [
+        "cen",
+        "tu",
+        "ry",
+        "sen",
+        "ri"
+      ],
+      "answer": "century",
+      "explanation_brief": "'Century' (cen-tu-ry) is a period of one hundred years.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-085",
+      "leitner_key": "grammar:passive_future_will",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-085-passive-future-will.mp3",
+      "prompt": "Build the future passive sentence:",
+      "tiles": [
+        "The",
+        "shattered",
+        "seal",
+        "will be",
+        "restored",
+        "soon.",
+        "will restored"
+      ],
+      "answer": "The shattered seal will be restored soon.",
+      "explanation_brief": "Future passive uses 'will be + past participle' ('will be restored').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-086",
+      "leitner_key": "grammar:reported_question_order",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-086-reported-question-order.mp3",
+      "prompt": "Fix the word order in this indirect question:",
+      "tiles": [
+        "She asked",
+        "where",
+        "the vault",
+        "was",
+        "hidden.",
+        "was the vault"
+      ],
+      "answer": "She asked where the vault was hidden.",
+      "explanation_brief": "Indirect questions use statement word order ('where the vault was'), not question order.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-087",
+      "leitner_key": "grammar:so_such_distinction",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-087-so-such-distinction.mp3",
+      "prompt": "Choose 'such' before a noun phrase and build the sentence:",
+      "tiles": [
+        "It was",
+        "such",
+        "a steep",
+        "climb",
+        "to the peak.",
+        "so"
+      ],
+      "answer": "It was such a steep climb to the peak.",
+      "explanation_brief": "Use 'such + a/an + adjective + noun'; use 'so + adjective' alone.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-088",
+      "leitner_key": "grammar:unless_positive_verb",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-088-unless-positive-verb.mp3",
+      "prompt": "Build the sentence using 'unless' (= if not):",
+      "tiles": [
+        "You will",
+        "miss the",
+        "ferry",
+        "unless",
+        "you hurry.",
+        "unless you don't"
+      ],
+      "answer": "You will miss the ferry unless you hurry.",
+      "explanation_brief": "'Unless' already means 'if not', so follow it with a positive verb ('you hurry').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-006",
+      "leitner_key": "vocab:delicate",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "delicate",
+      "audio_en_gb": "assets/audio/track-b/tb-006-delicate.mp3",
+      "prompt": "Listen and complete: Handle the ___ crystal lens with padded gloves.",
+      "choices": [
+        "delicate",
+        "dominant",
+        "dramatic",
+        "domestic"
+      ],
+      "answer": "delicate",
+      "hint_eliminates": [
+        "dominant",
+        "domestic"
+      ],
+      "explanation_brief": "'Delicate' means easily broken or requiring careful handling.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-007",
+      "leitner_key": "vocab:distinct",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "distinct",
+      "audio_en_gb": "assets/audio/track-b/tb-007-distinct.mp3",
+      "prompt": "Listen and complete: Each academy house carries a ___ emblem and motto.",
+      "choices": [
+        "distinct",
+        "abstract",
+        "extinct",
+        "instinct"
+      ],
+      "answer": "distinct",
+      "hint_eliminates": [
+        "abstract",
+        "extinct"
+      ],
+      "explanation_brief": "'Distinct' means clearly different and easy to tell apart.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-008",
+      "leitner_key": "vocab:enormous",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "enormous",
+      "audio_en_gb": "assets/audio/track-b/tb-008-enormous.mp3",
+      "prompt": "Listen and complete: An ___ shadow stretched across the sunlit courtyard.",
+      "choices": [
+        "enormous",
+        "humorous",
+        "generous",
+        "numerous"
+      ],
+      "answer": "enormous",
+      "hint_eliminates": [
+        "humorous",
+        "generous"
+      ],
+      "explanation_brief": "'Enormous' means extremely large in size or scale.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-009",
+      "leitner_key": "vocab:evidence",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "evidence",
+      "audio_en_gb": "assets/audio/track-b/tb-009-evidence.mp3",
+      "prompt": "Listen and complete: Fresh scorch marks were clear ___ of a passing wyvern.",
+      "choices": [
+        "evidence",
+        "audience",
+        "patience",
+        "distance"
+      ],
+      "answer": "evidence",
+      "hint_eliminates": [
+        "audience",
+        "distance"
+      ],
+      "explanation_brief": "'Evidence' is information or signs that prove something is true.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-010",
+      "leitner_key": "vocab:flexible",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "mcq_audio_context",
+      "target_word": "flexible",
+      "audio_en_gb": "assets/audio/track-b/tb-010-flexible.mp3",
+      "prompt": "Listen and complete: A ___ strategy lets a team adapt when a boss changes phase.",
+      "choices": [
+        "flexible",
+        "horrible",
+        "terrible",
+        "sensible"
+      ],
+      "answer": "flexible",
+      "hint_eliminates": [
+        "horrible",
+        "terrible"
+      ],
+      "explanation_brief": "'Flexible' means able to bend or change easily to suit new conditions.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-052",
+      "leitner_key": "vocab:venture",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "venture",
+      "audio_en_gb": "assets/audio/track-b/tb-052-venture.mp3",
+      "prompt": "Tap tiles to spell the missing word (daring journey or risk): Only brave cadets ___ into the fog canyon.",
+      "tiles": [
+        "ven",
+        "ture",
+        "van",
+        "cher"
+      ],
+      "answer": "venture",
+      "explanation_brief": "'Venture' (ven-ture) means a daring journey or undertaking.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-053",
+      "leitner_key": "vocab:defence",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "defence",
+      "audio_en_gb": "assets/audio/track-b/tb-053-defence.mp3",
+      "prompt": "Tap tiles to spell the missing word (British spelling — protection): Strong walls formed the academy's outer ___.",
+      "tiles": [
+        "de",
+        "fence",
+        "fense",
+        "di"
+      ],
+      "answer": "defence",
+      "explanation_brief": "British English spells 'defence' with a 'c' (de-fence).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-054",
+      "leitner_key": "vocab:triumph",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "triumph",
+      "audio_en_gb": "assets/audio/track-b/tb-054-triumph.mp3",
+      "prompt": "Tap tiles to spell the missing word (a great victory): Lifting the restored seal felt like a true ___.",
+      "tiles": [
+        "tri",
+        "umph",
+        "try",
+        "umf"
+      ],
+      "answer": "triumph",
+      "explanation_brief": "'Triumph' ends in '-ph' making an 'f' sound (tri-umph).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-055",
+      "leitner_key": "vocab:horizon",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 2,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "horizon",
+      "audio_en_gb": "assets/audio/track-b/tb-055-horizon.mp3",
+      "prompt": "Tap tiles to spell the missing word (line where sky meets land): Airships appeared on the sunlit ___.",
+      "tiles": [
+        "ho",
+        "ri",
+        "zon",
+        "ry",
+        "son"
+      ],
+      "answer": "horizon",
+      "explanation_brief": "'Horizon' (ho-ri-zon) is the distant line where earth and sky seem to meet.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-089",
+      "leitner_key": "grammar:make_vs_let_bare",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-089-make-vs-let-bare.mp3",
+      "prompt": "Use bare infinitive (no 'to') after 'let':",
+      "tiles": [
+        "The mentor",
+        "let",
+        "us",
+        "inspect",
+        "the map.",
+        "to inspect"
+      ],
+      "answer": "The mentor let us inspect the map.",
+      "explanation_brief": "Use 'let + object + base verb' without 'to'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-090",
+      "leitner_key": "grammar:prefer_to_gerund",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-090-prefer-to-gerund.mp3",
+      "prompt": "Build the preference sentence using 'prefer ... to ...':",
+      "tiles": [
+        "I prefer",
+        "reading",
+        "chronicles",
+        "to",
+        "watching storms.",
+        "than"
+      ],
+      "answer": "I prefer reading chronicles to watching storms.",
+      "explanation_brief": "Say 'prefer A to B' (never 'prefer A than B').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-091",
+      "leitner_key": "grammar:look_forward_to_ing",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-091-look-forward-to-ing.mp3",
+      "prompt": "Choose the gerund after 'look forward to':",
+      "tiles": [
+        "We look",
+        "forward",
+        "to",
+        "exploring",
+        "Act Four.",
+        "explore"
+      ],
+      "answer": "We look forward to exploring Act Four.",
+      "explanation_brief": "In 'look forward to', 'to' is a preposition, so follow it with '-ing' ('exploring').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-092",
+      "leitner_key": "grammar:relative_nondefining_which",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-092-relative-nondefining-whi.mp3",
+      "prompt": "Use 'which' (never 'that') after a comma in a non-defining clause:",
+      "tiles": [
+        "The tower,",
+        "which",
+        "glows blue,",
+        "stands tall.",
+        "that"
+      ],
+      "answer": "The tower, which glows blue, stands tall.",
+      "explanation_brief": "Non-defining relative clauses (between commas) must use 'which' or 'who', never 'that'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-093",
+      "leitner_key": "grammar:be_used_to_ing",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-093-be-used-to-ing.mp3",
+      "prompt": "Express being accustomed to something ('be used to + -ing'):",
+      "tiles": [
+        "Rangers",
+        "are used",
+        "to",
+        "climbing",
+        "steep cliffs.",
+        "climb"
+      ],
+      "answer": "Rangers are used to climbing steep cliffs.",
+      "explanation_brief": "'Be used to' (= accustomed to) takes a noun or '-ing' verb ('climbing').",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-094",
+      "leitner_key": "grammar:had_better_advice",
+      "domain": "grammar",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-094-had-better-advice.mp3",
+      "prompt": "Give strong urgent advice using 'had better':",
+      "tiles": [
+        "You",
+        "had better",
+        "raise",
+        "your shield",
+        "now.",
+        "to raise"
+      ],
+      "answer": "You had better raise your shield now.",
+      "explanation_brief": "Follow 'had better' directly with the base verb without 'to'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-011",
+      "leitner_key": "vocab:generate",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "generate",
+      "audio_en_gb": "assets/audio/track-b/tb-011-generate.mp3",
+      "prompt": "Listen and complete: The spinning turbines ___ clean energy for the citadel.",
+      "choices": [
+        "generate",
+        "decorate",
+        "hesitate",
+        "tolerate"
+      ],
+      "answer": "generate",
+      "hint_eliminates": [
+        "decorate",
+        "tolerate"
+      ],
+      "explanation_brief": "'Generate' means to produce or create power, heat, or ideas.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-012",
+      "leitner_key": "vocab:identify",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "identify",
+      "audio_en_gb": "assets/audio/track-b/tb-012-identify.mp3",
+      "prompt": "Listen and complete: Can you ___ the constellation gleaming above the spire?",
+      "choices": [
+        "identify",
+        "simplify",
+        "terrify",
+        "justify"
+      ],
+      "answer": "identify",
+      "hint_eliminates": [
+        "simplify",
+        "terrify"
+      ],
+      "explanation_brief": "'Identify' means to recognise and name someone or something accurately.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-013",
+      "leitner_key": "vocab:maintain",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "maintain",
+      "audio_en_gb": "assets/audio/track-b/tb-013-maintain.mp3",
+      "prompt": "Listen and complete: Blacksmiths regularly ___ the bronze hinges on the drawbridge.",
+      "choices": [
+        "maintain",
+        "complain",
+        "entertain",
+        "restrain"
+      ],
+      "answer": "maintain",
+      "hint_eliminates": [
+        "complain",
+        "entertain"
+      ],
+      "explanation_brief": "'Maintain' means to keep something in good working condition.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-014",
+      "leitner_key": "vocab:opponent",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "opponent",
+      "audio_en_gb": "assets/audio/track-b/tb-014-opponent.mp3",
+      "prompt": "Listen and complete: Study your ___ carefully before spending your last mana.",
+      "choices": [
+        "opponent",
+        "resident",
+        "merchant",
+        "sergeant"
+      ],
+      "answer": "opponent",
+      "hint_eliminates": [
+        "resident",
+        "merchant"
+      ],
+      "explanation_brief": "An 'opponent' is the person or creature you compete or fight against.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-015",
+      "leitner_key": "vocab:preserve",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "preserve",
+      "audio_en_gb": "assets/audio/track-b/tb-015-preserve.mp3",
+      "prompt": "Listen and complete: Cool stone vaults ___ rare manuscripts for centuries.",
+      "choices": [
+        "preserve",
+        "deserve",
+        "observe",
+        "reverse"
+      ],
+      "answer": "preserve",
+      "hint_eliminates": [
+        "deserve",
+        "reverse"
+      ],
+      "explanation_brief": "'Preserve' means to protect something so it stays intact over time.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-016",
+      "leitner_key": "vocab:strategy",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "mcq_audio_context",
+      "target_word": "strategy",
+      "audio_en_gb": "assets/audio/track-b/tb-016-strategy.mp3",
+      "prompt": "Listen and complete: Winning on Heroic Mode demands patience and clever ___.",
+      "choices": [
+        "strategy",
+        "sympathy",
+        "scenery",
+        "summary"
+      ],
+      "answer": "strategy",
+      "hint_eliminates": [
+        "sympathy",
+        "scenery"
+      ],
+      "explanation_brief": "A 'strategy' is a careful plan designed to achieve a major goal.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-056",
+      "leitner_key": "vocab:journal",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "journal",
+      "audio_en_gb": "assets/audio/track-b/tb-056-journal.mp3",
+      "prompt": "Tap tiles to spell the missing word (daily record or diary): Commander Aldric wrote every battle log in his ___.",
+      "tiles": [
+        "jour",
+        "nal",
+        "jer",
+        "nel"
+      ],
+      "answer": "journal",
+      "explanation_brief": "'Journal' starts with 'jour-' (jour-nal).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-057",
+      "leitner_key": "vocab:leisure",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "leisure",
+      "audio_en_gb": "assets/audio/track-b/tb-057-leisure.mp3",
+      "prompt": "Tap tiles to spell the missing word (free time for rest): Even heroes need quiet ___ between quests.",
+      "tiles": [
+        "lei",
+        "sure",
+        "lie",
+        "zure"
+      ],
+      "answer": "leisure",
+      "explanation_brief": "'Leisure' is an exception to 'i before e' (l-e-i-s-u-r-e).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-058",
+      "leitner_key": "vocab:purpose",
+      "domain": "vocab",
+      "cefr": "B1",
+      "level_tier": 3,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "purpose",
+      "audio_en_gb": "assets/audio/track-b/tb-058-purpose.mp3",
+      "prompt": "Tap tiles to spell the missing word (reason or aim): Every seal fragment serves a vital ___.",
+      "tiles": [
+        "pur",
+        "pose",
+        "per",
+        "poze"
+      ],
+      "answer": "purpose",
+      "explanation_brief": "'Purpose' (pur-pose) means the reason for which something exists.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-095",
+      "leitner_key": "grammar:wish_past_regret",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-095-wish-past-regret.mp3",
+      "prompt": "Express a regret about the past using 'wish + past perfect':",
+      "tiles": [
+        "I wish",
+        "I",
+        "had packed",
+        "a spare",
+        "elixir.",
+        "packed"
+      ],
+      "answer": "I wish I had packed a spare elixir.",
+      "explanation_brief": "Use 'wish + had + past participle' to express regret about a past mistake.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-096",
+      "leitner_key": "grammar:mixed_conditional",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-096-mixed-conditional.mp3",
+      "prompt": "Connect an unreal past action to a present result (Mixed Conditional):",
+      "tiles": [
+        "If we",
+        "had trained",
+        "harder,",
+        "we would",
+        "be ready",
+        "now.",
+        "would have been"
+      ],
+      "answer": "If we had trained harder, we would be ready now.",
+      "explanation_brief": "Mixed conditionals pair past perfect ('had trained') with present 'would + base verb' ('now').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-097",
+      "leitner_key": "grammar:should_have_past",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-097-should-have-past.mp3",
+      "prompt": "Express past criticism/advice using 'should have':",
+      "tiles": [
+        "They",
+        "should have",
+        "checked",
+        "the bridge",
+        "first.",
+        "should check"
+      ],
+      "answer": "They should have checked the bridge first.",
+      "explanation_brief": "Use 'should have + past participle' for something wise that was not done in the past.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-098",
+      "leitner_key": "grammar:cant_have_deduction",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-098-cant-have-deduction.mp3",
+      "prompt": "Express past impossibility using 'can't have':",
+      "tiles": [
+        "He",
+        "can't have",
+        "forged",
+        "that sword",
+        "alone.",
+        "mustn't have"
+      ],
+      "answer": "He can't have forged that sword alone.",
+      "explanation_brief": "Use 'can't have + past participle' (not 'mustn't have') to say something was impossible.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-017",
+      "leitner_key": "vocab:abundant",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "abundant",
+      "audio_en_gb": "assets/audio/track-b/tb-017-abundant.mp3",
+      "prompt": "Listen and complete: Star-iron is ___ in the volcanic cliffs of Act IV.",
+      "choices": [
+        "abundant",
+        "arrogant",
+        "ignorant",
+        "reluctant"
+      ],
+      "answer": "abundant",
+      "hint_eliminates": [
+        "arrogant",
+        "ignorant"
+      ],
+      "explanation_brief": "'Abundant' means existing in large, plentiful quantities.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-018",
+      "leitner_key": "vocab:advocate",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "advocate",
+      "audio_en_gb": "assets/audio/track-b/tb-018-advocate.mp3",
+      "prompt": "Listen and complete: Commander Aldric will ___ for stronger defences around the gate.",
+      "choices": [
+        "advocate",
+        "allocate",
+        "aggravate",
+        "abdicate"
+      ],
+      "answer": "advocate",
+      "hint_eliminates": [
+        "allocate",
+        "abdicate"
+      ],
+      "explanation_brief": "To 'advocate' means to publicly support or recommend a course of action.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-019",
+      "leitner_key": "vocab:ambiguous",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "ambiguous",
+      "audio_en_gb": "assets/audio/track-b/tb-019-ambiguous.mp3",
+      "prompt": "Listen and complete: The riddle's wording was ___, so two meanings seemed possible.",
+      "choices": [
+        "ambiguous",
+        "ambitious",
+        "anonymous",
+        "unanimous"
+      ],
+      "answer": "ambiguous",
+      "hint_eliminates": [
+        "anonymous",
+        "unanimous"
+      ],
+      "explanation_brief": "'Ambiguous' means unclear or open to more than one interpretation.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-020",
+      "leitner_key": "vocab:authentic",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "authentic",
+      "audio_en_gb": "assets/audio/track-b/tb-020-authentic.mp3",
+      "prompt": "Listen and complete: Only an ___ seal fragment resonates with the Great Lexicon.",
+      "choices": [
+        "authentic",
+        "automatic",
+        "athletic",
+        "magnetic"
+      ],
+      "answer": "authentic",
+      "hint_eliminates": [
+        "athletic",
+        "magnetic"
+      ],
+      "explanation_brief": "'Authentic' means real, original, and not copied or fake.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-021",
+      "leitner_key": "vocab:coherent",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "mcq_audio_context",
+      "target_word": "coherent",
+      "audio_en_gb": "assets/audio/track-b/tb-021-coherent.mp3",
+      "prompt": "Listen and complete: She presented a clear, ___ argument to the head archivist.",
+      "choices": [
+        "coherent",
+        "obedient",
+        "lenient",
+        "eminent"
+      ],
+      "answer": "coherent",
+      "hint_eliminates": [
+        "obedient",
+        "lenient"
+      ],
+      "explanation_brief": "'Coherent' means logical, clear, and well-connected.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-059",
+      "leitner_key": "vocab:acquire",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "acquire",
+      "audio_en_gb": "assets/audio/track-b/tb-059-acquire.mp3",
+      "prompt": "Tap tiles to spell the missing word (gain or obtain): Cadets ___ new magic skills by earning XP.",
+      "tiles": [
+        "ac",
+        "quire",
+        "ak",
+        "kwire"
+      ],
+      "answer": "acquire",
+      "explanation_brief": "'Acquire' has 'cq' in the middle (ac-quire).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-060",
+      "leitner_key": "vocab:amateur",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "amateur",
+      "audio_en_gb": "assets/audio/track-b/tb-060-amateur.mp3",
+      "prompt": "Tap tiles to spell the missing word (non-professional beginner): Though an ___ archer, he hit the target twice.",
+      "tiles": [
+        "a",
+        "ma",
+        "teur",
+        "tur",
+        "me"
+      ],
+      "answer": "amateur",
+      "explanation_brief": "'Amateur' ends in French-derived '-teur' (a-ma-teur).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-061",
+      "leitner_key": "vocab:bizarre",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "bizarre",
+      "audio_en_gb": "assets/audio/track-b/tb-061-bizarre.mp3",
+      "prompt": "Tap tiles to spell the missing word (very strange or unusual): Floating upside-down stairs looked truly ___.",
+      "tiles": [
+        "bi",
+        "zarre",
+        "za",
+        "zare"
+      ],
+      "answer": "bizarre",
+      "explanation_brief": "'Bizarre' has one 'z' and double 'r' (bi-zarre).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-062",
+      "leitner_key": "vocab:colleague",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 4,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "colleague",
+      "audio_en_gb": "assets/audio/track-b/tb-062-colleague.mp3",
+      "prompt": "Tap tiles to spell the missing word (fellow worker): Torin thanked his ___ for testing the new shield.",
+      "tiles": [
+        "col",
+        "league",
+        "leeg",
+        "kal"
+      ],
+      "answer": "colleague",
+      "explanation_brief": "'Colleague' has double 'l' and ends in '-league'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-099",
+      "leitner_key": "grammar:passive_present_perfect",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-099-passive-present-perfect.mp3",
+      "prompt": "Build the present perfect passive sentence:",
+      "tiles": [
+        "Three",
+        "seals",
+        "have been",
+        "recovered",
+        "already.",
+        "have recovered"
+      ],
+      "answer": "Three seals have been recovered already.",
+      "explanation_brief": "Present perfect passive uses 'has/have been + past participle'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-100",
+      "leitner_key": "grammar:causative_have_done",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-100-causative-have-done.mp3",
+      "prompt": "Use the causative structure ('have something done'):",
+      "tiles": [
+        "She",
+        "had",
+        "her blade",
+        "sharpened",
+        "by Torin.",
+        "sharpen"
+      ],
+      "answer": "She had her blade sharpened by Torin.",
+      "explanation_brief": "Use 'have + object + past participle' when someone else performs a service for you.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-101",
+      "leitner_key": "grammar:participle_clause_active",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-101-participle-clause-active.mp3",
+      "prompt": "Start with a present participle clause (same subject):",
+      "tiles": [
+        "Hearing",
+        "the roar,",
+        "the cadets",
+        "drew their",
+        "weapons.",
+        "Heard"
+      ],
+      "answer": "Hearing the roar, the cadets drew their weapons.",
+      "explanation_brief": "Use an active '-ing' participle ('Hearing') when the main subject performs that action.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-102",
+      "leitner_key": "grammar:participle_clause_passive",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-102-participle-clause-passiv.mp3",
+      "prompt": "Start with a past participle clause (passive meaning):",
+      "tiles": [
+        "Built",
+        "of starstone,",
+        "the vault",
+        "resists",
+        "every quake.",
+        "Building"
+      ],
+      "answer": "Built of starstone, the vault resists every quake.",
+      "explanation_brief": "Use a past participle ('Built') when the subject receives the action.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-022",
+      "leitner_key": "vocab:compelling",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "compelling",
+      "audio_en_gb": "assets/audio/track-b/tb-022-compelling.mp3",
+      "prompt": "Listen and complete: The chronicle offered ___ proof that the tower once floated.",
+      "choices": [
+        "compelling",
+        "appealing",
+        "appalling",
+        "unwilling"
+      ],
+      "answer": "compelling",
+      "hint_eliminates": [
+        "appalling",
+        "unwilling"
+      ],
+      "explanation_brief": "'Compelling' means so strong and convincing that it holds your attention.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-023",
+      "leitner_key": "vocab:crucial",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "crucial",
+      "audio_en_gb": "assets/audio/track-b/tb-023-crucial.mp3",
+      "prompt": "Listen and complete: Blocking the boss's heavy charge is ___ to surviving.",
+      "choices": [
+        "crucial",
+        "trivial",
+        "partial",
+        "initial"
+      ],
+      "answer": "crucial",
+      "hint_eliminates": [
+        "trivial",
+        "partial"
+      ],
+      "explanation_brief": "'Crucial' means extremely important and decisive.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-024",
+      "leitner_key": "vocab:diligent",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "diligent",
+      "audio_en_gb": "assets/audio/track-b/tb-024-diligent.mp3",
+      "prompt": "Listen and complete: Her ___ study of grammar turned weakness turns into critical hits.",
+      "choices": [
+        "diligent",
+        "negligent",
+        "arrogant",
+        "indignant"
+      ],
+      "answer": "diligent",
+      "hint_eliminates": [
+        "arrogant",
+        "indignant"
+      ],
+      "explanation_brief": "'Diligent' means showing careful, steady hard work.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-025",
+      "leitner_key": "vocab:eloquent",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "eloquent",
+      "audio_en_gb": "assets/audio/track-b/tb-025-eloquent.mp3",
+      "prompt": "Listen and complete: Archivist Lyra gave an ___ speech before the trials began.",
+      "choices": [
+        "eloquent",
+        "frequent",
+        "adjacent",
+        "apparent"
+      ],
+      "answer": "eloquent",
+      "hint_eliminates": [
+        "adjacent",
+        "apparent"
+      ],
+      "explanation_brief": "'Eloquent' means fluent, persuasive, and expressive in speech or writing.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-026",
+      "leitner_key": "vocab:fluctuate",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "mcq_audio_context",
+      "target_word": "fluctuate",
+      "audio_en_gb": "assets/audio/track-b/tb-026-fluctuate.mp3",
+      "prompt": "Listen and complete: Wind speeds ___ wildly around the upper observatory.",
+      "choices": [
+        "fluctuate",
+        "cultivate",
+        "calculate",
+        "circulate"
+      ],
+      "answer": "fluctuate",
+      "hint_eliminates": [
+        "cultivate",
+        "calculate"
+      ],
+      "explanation_brief": "'Fluctuate' means to rise and fall irregularly over time.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-063",
+      "leitner_key": "vocab:committee",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "committee",
+      "audio_en_gb": "assets/audio/track-b/tb-063-committee.mp3",
+      "prompt": "Tap tiles to spell the missing word (official decision group): The academy ___ approved the expedition.",
+      "tiles": [
+        "com",
+        "mit",
+        "tee",
+        "mi",
+        "te"
+      ],
+      "answer": "committee",
+      "explanation_brief": "'Committee' has double 'm', double 't', and double 'e'!",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-064",
+      "leitner_key": "vocab:conscious",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "conscious",
+      "audio_en_gb": "assets/audio/track-b/tb-064-conscious.mp3",
+      "prompt": "Tap tiles to spell the missing word (awake and aware): Stay ___ of the boss's heavy charge icon.",
+      "tiles": [
+        "con",
+        "scious",
+        "shus",
+        "scous"
+      ],
+      "answer": "conscious",
+      "explanation_brief": "'Conscious' uses '-scious' (con-scious).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-065",
+      "leitner_key": "vocab:definite",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "definite",
+      "audio_en_gb": "assets/audio/track-b/tb-065-definite.mp3",
+      "prompt": "Tap tiles to spell the missing word (clear and certain): We need a ___ answer before opening the vault.",
+      "tiles": [
+        "de",
+        "fi",
+        "nite",
+        "nate",
+        "fe"
+      ],
+      "answer": "definite",
+      "explanation_brief": "'Definite' has 'i' not 'a' in the last syllable (de-fi-nite).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-066",
+      "leitner_key": "vocab:dilemma",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 5,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "dilemma",
+      "audio_en_gb": "assets/audio/track-b/tb-066-dilemma.mp3",
+      "prompt": "Tap tiles to spell the missing word (difficult choice between two options): Heal now or attack — what a tough ___!",
+      "tiles": [
+        "di",
+        "lem",
+        "ma",
+        "la",
+        "na"
+      ],
+      "answer": "dilemma",
+      "explanation_brief": "'Dilemma' has double 'm' (di-lem-ma).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-103",
+      "leitner_key": "grammar:it_is_time_past",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-103-it-is-time-past.mp3",
+      "prompt": "Use the unreal past after 'It is high time':",
+      "tiles": [
+        "It is",
+        "high time",
+        "we",
+        "crossed",
+        "the canyon.",
+        "cross"
+      ],
+      "answer": "It is high time we crossed the canyon.",
+      "explanation_brief": "After 'It is (high) time + subject', use the past simple verb ('crossed').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-104",
+      "leitner_key": "grammar:would_rather_subject",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-104-would-rather-subject.mp3",
+      "prompt": "Use past simple after 'would rather + different subject':",
+      "tiles": [
+        "I would",
+        "rather",
+        "you",
+        "kept",
+        "the map safe.",
+        "keep"
+      ],
+      "answer": "I would rather you kept the map safe.",
+      "explanation_brief": "When 'would rather' is followed by another person, use past simple ('kept').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-105",
+      "leitner_key": "grammar:provided_that_condition",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-105-provided-that-condition.mp3",
+      "prompt": "Build a conditional sentence with 'provided that':",
+      "tiles": [
+        "We will",
+        "win,",
+        "provided that",
+        "we stay",
+        "focused.",
+        "will stay"
+      ],
+      "answer": "We will win, provided that we stay focused.",
+      "explanation_brief": "Like 'if', 'provided that' takes present simple ('stay') for future conditions.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-106",
+      "leitner_key": "grammar:in_case_precaution",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-106-in-case-precaution.mp3",
+      "prompt": "Express a precaution using 'in case':",
+      "tiles": [
+        "Carry",
+        "a lantern",
+        "in case",
+        "the mist",
+        "thickens.",
+        "will thicken"
+      ],
+      "answer": "Carry a lantern in case the mist thickens.",
+      "explanation_brief": "Use 'in case + present simple' to explain a precaution taken beforehand.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-107",
+      "leitner_key": "grammar:subject_verb_as_well_as",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-107-subject-verb-as-well-as.mp3",
+      "prompt": "Match the verb to the first subject before 'as well as':",
+      "tiles": [
+        "The captain,",
+        "as well as",
+        "two scouts,",
+        "is",
+        "on watch.",
+        "are"
+      ],
+      "answer": "The captain, as well as two scouts, is on watch.",
+      "explanation_brief": "With 'A, as well as B', the verb agrees with A ('The captain ... is').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-027",
+      "leitner_key": "vocab:formidable",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "formidable",
+      "audio_en_gb": "assets/audio/track-b/tb-027-formidable.mp3",
+      "prompt": "Listen and complete: The Chronos Titan proved to be a ___ final adversary.",
+      "choices": [
+        "formidable",
+        "predictable",
+        "disposable",
+        "affordable"
+      ],
+      "answer": "formidable",
+      "hint_eliminates": [
+        "disposable",
+        "affordable"
+      ],
+      "explanation_brief": "'Formidable' means inspiring fear or respect through impressive power.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-028",
+      "leitner_key": "vocab:imminent",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "imminent",
+      "audio_en_gb": "assets/audio/track-b/tb-028-imminent.mp3",
+      "prompt": "Listen and complete: Dark crimson sparks warned that a lightning strike was ___.",
+      "choices": [
+        "imminent",
+        "eminent",
+        "permanent",
+        "prominent"
+      ],
+      "answer": "imminent",
+      "hint_eliminates": [
+        "permanent",
+        "prominent"
+      ],
+      "explanation_brief": "'Imminent' means about to happen very soon.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-029",
+      "leitner_key": "vocab:intricate",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "intricate",
+      "audio_en_gb": "assets/audio/track-b/tb-029-intricate.mp3",
+      "prompt": "Listen and complete: Every clockwork wing held an ___ network of brass gears.",
+      "choices": [
+        "intricate",
+        "obsolete",
+        "adequate",
+        "moderate"
+      ],
+      "answer": "intricate",
+      "hint_eliminates": [
+        "obsolete",
+        "moderate"
+      ],
+      "explanation_brief": "'Intricate' means very detailed and complex.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-030",
+      "leitner_key": "vocab:lucrative",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "lucrative",
+      "audio_en_gb": "assets/audio/track-b/tb-030-lucrative.mp3",
+      "prompt": "Listen and complete: Heroic contracts are tough, yet far more ___ in Star Shards.",
+      "choices": [
+        "lucrative",
+        "tentative",
+        "narrative",
+        "primitive"
+      ],
+      "answer": "lucrative",
+      "hint_eliminates": [
+        "narrative",
+        "primitive"
+      ],
+      "explanation_brief": "'Lucrative' means producing a large profit or generous reward.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-031",
+      "leitner_key": "vocab:mitigate",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "mcq_audio_context",
+      "target_word": "mitigate",
+      "audio_en_gb": "assets/audio/track-b/tb-031-mitigate.mp3",
+      "prompt": "Listen and complete: Equipping an Aether Shield helps ___ the risk of heavy hits.",
+      "choices": [
+        "mitigate",
+        "instigate",
+        "navigate",
+        "litigate"
+      ],
+      "answer": "mitigate",
+      "hint_eliminates": [
+        "instigate",
+        "litigate"
+      ],
+      "explanation_brief": "'Mitigate' means to make something harmful less severe or painful.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-067",
+      "leitner_key": "vocab:discipline",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "discipline",
+      "audio_en_gb": "assets/audio/track-b/tb-067-discipline.mp3",
+      "prompt": "Tap tiles to spell the missing word (self-control and training): Daily practice builds quiet ___.",
+      "tiles": [
+        "dis",
+        "ci",
+        "pline",
+        "si",
+        "plin"
+      ],
+      "answer": "discipline",
+      "explanation_brief": "'Discipline' has 'sc' after 'di-' (dis-ci-pline).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-068",
+      "leitner_key": "vocab:embarrass",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "embarrass",
+      "audio_en_gb": "assets/audio/track-b/tb-068-embarrass.mp3",
+      "prompt": "Tap tiles to spell the missing word (make someone feel awkward): Do not let a missed word ___ you — learn it!",
+      "tiles": [
+        "em",
+        "bar",
+        "rass",
+        "ras",
+        "ber"
+      ],
+      "answer": "embarrass",
+      "explanation_brief": "'Embarrass' has double 'r' and double 's' (em-bar-rass).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-069",
+      "leitner_key": "vocab:exaggerate",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "exaggerate",
+      "audio_en_gb": "assets/audio/track-b/tb-069-exaggerate.mp3",
+      "prompt": "Tap tiles to spell the missing word (make something sound bigger than it is): Scouts must never ___ enemy numbers.",
+      "tiles": [
+        "ex",
+        "ag",
+        "ge",
+        "rate",
+        "a",
+        "je"
+      ],
+      "answer": "exaggerate",
+      "explanation_brief": "'Exaggerate' has double 'g' (ex-ag-ge-rate).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-070",
+      "leitner_key": "vocab:guarantee",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 6,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "guarantee",
+      "audio_en_gb": "assets/audio/track-b/tb-070-guarantee.mp3",
+      "prompt": "Tap tiles to spell the missing word (firm promise of success): Preparation is the best ___ of victory.",
+      "tiles": [
+        "gua",
+        "ran",
+        "tee",
+        "ga",
+        "ren"
+      ],
+      "answer": "guarantee",
+      "explanation_brief": "'Guarantee' starts with 'gua-' (gua-ran-tee).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-108",
+      "leitner_key": "grammar:few_vs_a_few",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-108-few-vs-a-few.mp3",
+      "prompt": "Use 'a few' (positive meaning = some) and build the sentence:",
+      "tiles": [
+        "Luckily,",
+        "we still",
+        "have",
+        "a few",
+        "elixirs left.",
+        "few"
+      ],
+      "answer": "Luckily, we still have a few elixirs left.",
+      "explanation_brief": "'A few' is positive (enough/some), whereas bare 'few' implies almost none.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-109",
+      "leitner_key": "grammar:fewer_vs_less",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-109-fewer-vs-less.mp3",
+      "prompt": "Use 'fewer' with countable plural nouns:",
+      "tiles": [
+        "There were",
+        "fewer",
+        "mistakes",
+        "in your",
+        "second run.",
+        "less"
+      ],
+      "answer": "There were fewer mistakes in your second run.",
+      "explanation_brief": "Use 'fewer' with countable plural nouns ('mistakes') and 'less' with uncountable nouns.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-110",
+      "leitner_key": "grammar:whom_after_preposition",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-110-whom-after-preposition.mp3",
+      "prompt": "Use 'whom' formally right after a preposition:",
+      "tiles": [
+        "The mentor",
+        "to",
+        "whom",
+        "we spoke",
+        "smiled warmly.",
+        "who"
+      ],
+      "answer": "The mentor to whom we spoke smiled warmly.",
+      "explanation_brief": "Directly after a preposition ('to', 'with', 'for'), formal English uses 'whom'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-111",
+      "leitner_key": "grammar:reported_insist_on",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-111-reported-insist-on.mp3",
+      "prompt": "Build the reporting verb pattern 'insist on + -ing':",
+      "tiles": [
+        "She",
+        "insisted",
+        "on",
+        "checking",
+        "every lock.",
+        "to check"
+      ],
+      "answer": "She insisted on checking every lock.",
+      "explanation_brief": "'Insist on' is followed by a gerund ('checking'), never 'to + verb'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-G-112",
+      "leitner_key": "grammar:gerund_regret_past",
+      "domain": "grammar",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-112-gerund-regret-past.mp3",
+      "prompt": "Use 'regret + -ing' for a past mistake:",
+      "tiles": [
+        "He",
+        "regretted",
+        "ignoring",
+        "the warning",
+        "bell.",
+        "to ignore"
+      ],
+      "answer": "He regretted ignoring the warning bell.",
+      "explanation_brief": "Use 'regret + -ing' for something you did in the past and now feel sorry about.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-032",
+      "leitner_key": "vocab:plausible",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "plausible",
+      "audio_en_gb": "assets/audio/track-b/tb-032-plausible.mp3",
+      "prompt": "Listen and complete: His theory about the missing fifth seal sounded completely ___.",
+      "choices": [
+        "plausible",
+        "audible",
+        "edible",
+        "tangible"
+      ],
+      "answer": "plausible",
+      "hint_eliminates": [
+        "audible",
+        "edible"
+      ],
+      "explanation_brief": "'Plausible' means seeming reasonable or likely to be true.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-033",
+      "leitner_key": "vocab:pragmatic",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "pragmatic",
+      "audio_en_gb": "assets/audio/track-b/tb-033-pragmatic.mp3",
+      "prompt": "Listen and complete: Master Torin took a ___ view and reinforced the iron gates first.",
+      "choices": [
+        "pragmatic",
+        "dramatic",
+        "dogmatic",
+        "erratic"
+      ],
+      "answer": "pragmatic",
+      "hint_eliminates": [
+        "dramatic",
+        "erratic"
+      ],
+      "explanation_brief": "'Pragmatic' means dealing with problems practically and realistically.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-034",
+      "leitner_key": "vocab:profound",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "profound",
+      "audio_en_gb": "assets/audio/track-b/tb-034-profound.mp3",
+      "prompt": "Listen and complete: Discovering the hidden mural had a ___ impact on the academy.",
+      "choices": [
+        "profound",
+        "compound",
+        "renowned",
+        "unbound"
+      ],
+      "answer": "profound",
+      "hint_eliminates": [
+        "compound",
+        "unbound"
+      ],
+      "explanation_brief": "'Profound' means very deep, intense, or far-reaching.",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-035",
+      "leitner_key": "vocab:scrutinise",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "scrutinise",
+      "audio_en_gb": "assets/audio/track-b/tb-035-scrutinise.mp3",
+      "prompt": "Listen and complete: Detectives always ___ every word of a contract for traps.",
+      "choices": [
+        "scrutinise",
+        "subsidise",
+        "improvise",
+        "memorise"
+      ],
+      "answer": "scrutinise",
+      "hint_eliminates": [
+        "subsidise",
+        "improvise"
+      ],
+      "explanation_brief": "'Scrutinise' (British spelling '-ise') means to examine something closely and critically.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-036",
+      "leitner_key": "vocab:subtle",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "subtle",
+      "audio_en_gb": "assets/audio/track-b/tb-036-subtle.mp3",
+      "prompt": "Listen and complete: A ___ blue shimmer revealed the concealed trapdoor.",
+      "choices": [
+        "subtle",
+        "brittle",
+        "hostile",
+        "fertile"
+      ],
+      "answer": "subtle",
+      "hint_eliminates": [
+        "brittle",
+        "fertile"
+      ],
+      "explanation_brief": "'Subtle' (silent 'b') means delicate, understated, and not immediately obvious.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-037",
+      "leitner_key": "vocab:tenacious",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "tenacious",
+      "audio_en_gb": "assets/audio/track-b/tb-037-tenacious.mp3",
+      "prompt": "Listen and complete: Even after two defeats, the ___ cadet returned and won.",
+      "choices": [
+        "tenacious",
+        "malicious",
+        "delicious",
+        "suspicious"
+      ],
+      "answer": "tenacious",
+      "hint_eliminates": [
+        "delicious",
+        "suspicious"
+      ],
+      "explanation_brief": "'Tenacious' means determined and refusing to give up easily.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-038",
+      "leitner_key": "vocab:vulnerable",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "mcq_audio_context",
+      "target_word": "vulnerable",
+      "audio_en_gb": "assets/audio/track-b/tb-038-vulnerable.mp3",
+      "prompt": "Listen and complete: Once its ward shatters, the gargoyle becomes ___ to crits.",
+      "choices": [
+        "vulnerable",
+        "venerable",
+        "comparable",
+        "favourable"
+      ],
+      "answer": "vulnerable",
+      "hint_eliminates": [
+        "venerable",
+        "favourable"
+      ],
+      "explanation_brief": "'Vulnerable' means exposed to the possibility of attack or harm.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-071",
+      "leitner_key": "vocab:hierarchy",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "hierarchy",
+      "audio_en_gb": "assets/audio/track-b/tb-071-hierarchy.mp3",
+      "prompt": "Tap tiles to spell the missing word (ranked order of levels): The academy has a clear ___ from Bronze to Mythic.",
+      "tiles": [
+        "hi",
+        "er",
+        "ar",
+        "chy",
+        "ar",
+        "ky"
+      ],
+      "answer": "hierarchy",
+      "explanation_brief": "'Hierarchy' is spelled h-i-e-r-a-r-c-h-y.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-072",
+      "leitner_key": "vocab:manoeuvre",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "manoeuvre",
+      "audio_en_gb": "assets/audio/track-b/tb-072-manoeuvre.mp3",
+      "prompt": "Tap tiles to spell the missing word (British spelling — skilful tactical move): Her clever ___ dodged the lightning blast.",
+      "tiles": [
+        "ma",
+        "noeu",
+        "vre",
+        "nu",
+        "ver"
+      ],
+      "answer": "manoeuvre",
+      "explanation_brief": "British English spells 'manoeuvre' with '-oeu-vre'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-073",
+      "leitner_key": "vocab:privilege",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "privilege",
+      "audio_en_gb": "assets/audio/track-b/tb-073-privilege.mp3",
+      "prompt": "Tap tiles to spell the missing word (special honour or right): Guarding the Great Lexicon is a rare ___.",
+      "tiles": [
+        "pri",
+        "vi",
+        "lege",
+        "ve",
+        "ledge"
+      ],
+      "answer": "privilege",
+      "explanation_brief": "'Privilege' has no 'd' at the end (pri-vi-lege).",
+      "boss_eligible": false
+    },
+    {
+      "id": "TB-V-074",
+      "leitner_key": "vocab:rhythm",
+      "domain": "vocab",
+      "cefr": "B2",
+      "level_tier": 7,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "rhythm",
+      "audio_en_gb": "assets/audio/track-b/tb-074-rhythm.mp3",
+      "prompt": "Tap tiles to spell the missing word (steady repeated beat): Listen to the natural ___ of British English.",
+      "tiles": [
+        "rhy",
+        "thm",
+        "ri",
+        "thum"
+      ],
+      "answer": "rhythm",
+      "explanation_brief": "'Rhythm' has no standard vowels—just 'y' (r-h-y-t-h-m).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-113",
+      "leitner_key": "grammar:inversion_never_have",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-113-inversion-never-have.mp3",
+      "prompt": "Use negative inversion after 'Never' at the start of a sentence:",
+      "tiles": [
+        "Never",
+        "have I",
+        "seen",
+        "such bright",
+        "starlight.",
+        "I have"
+      ],
+      "answer": "Never have I seen such bright starlight.",
+      "explanation_brief": "Starting with a negative adverb ('Never') triggers auxiliary-subject inversion ('have I').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-114",
+      "leitner_key": "grammar:inversion_not_only",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-114-inversion-not-only.mp3",
+      "prompt": "Use inversion after 'Not only' at the start:",
+      "tiles": [
+        "Not only",
+        "did she",
+        "decode it,",
+        "but she",
+        "saved us.",
+        "she did"
+      ],
+      "answer": "Not only did she decode it, but she saved us.",
+      "explanation_brief": "Place auxiliary 'did' before the subject after sentence-initial 'Not only'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-115",
+      "leitner_key": "grammar:inversion_no_sooner",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-115-inversion-no-sooner.mp3",
+      "prompt": "Pair 'No sooner' with 'than' and inverted past perfect:",
+      "tiles": [
+        "No sooner",
+        "had we",
+        "landed",
+        "than",
+        "the gate opened.",
+        "when"
+      ],
+      "answer": "No sooner had we landed than the gate opened.",
+      "explanation_brief": "Always pair 'No sooner + had + subject' with 'than' (not 'when').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-039",
+      "leitner_key": "vocab:alleviate",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "alleviate",
+      "audio_en_gb": "assets/audio/track-b/tb-039-alleviate.mp3",
+      "prompt": "Listen and complete: A swift potion helped ___ the burn from the drake's breath.",
+      "choices": [
+        "alleviate",
+        "abbreviate",
+        "alienate",
+        "aggravate"
+      ],
+      "answer": "alleviate",
+      "hint_eliminates": [
+        "abbreviate",
+        "alienate"
+      ],
+      "explanation_brief": "'Alleviate' means to make pain, suffering, or a problem less severe.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-040",
+      "leitner_key": "vocab:catalyst",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "catalyst",
+      "audio_en_gb": "assets/audio/track-b/tb-040-catalyst.mp3",
+      "prompt": "Listen and complete: The shattered seal became the ___ for an academy-wide quest.",
+      "choices": [
+        "catalyst",
+        "analyst",
+        "labyrinth",
+        "monolith"
+      ],
+      "answer": "catalyst",
+      "hint_eliminates": [
+        "analyst",
+        "monolith"
+      ],
+      "explanation_brief": "A 'catalyst' is an event or substance that triggers rapid change.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-041",
+      "leitner_key": "vocab:corroborate",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "corroborate",
+      "audio_en_gb": "assets/audio/track-b/tb-041-corroborate.mp3",
+      "prompt": "Listen and complete: Two separate star maps ___ the oracle's ancient prophecy.",
+      "choices": [
+        "corroborate",
+        "collaborate",
+        "commemorate",
+        "deteriorate"
+      ],
+      "answer": "corroborate",
+      "hint_eliminates": [
+        "commemorate",
+        "deteriorate"
+      ],
+      "explanation_brief": "'Corroborate' means to confirm or give support to a claim or finding.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-042",
+      "leitner_key": "vocab:ephemeral",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "mcq_audio_context",
+      "target_word": "ephemeral",
+      "audio_en_gb": "assets/audio/track-b/tb-042-ephemeral.mp3",
+      "prompt": "Listen and complete: The rainbow mist over the canyon was ___, fading within minutes.",
+      "choices": [
+        "ephemeral",
+        "perpetual",
+        "essential",
+        "celestial"
+      ],
+      "answer": "ephemeral",
+      "hint_eliminates": [
+        "essential",
+        "celestial"
+      ],
+      "explanation_brief": "'Ephemeral' means lasting for only a very short time.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-075",
+      "leitner_key": "vocab:bureaucracy",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "bureaucracy",
+      "audio_en_gb": "assets/audio/track-b/tb-075-bureaucracy.mp3",
+      "prompt": "Tap tiles to spell the missing word (complex official paperwork): Endless ___ delayed the expedition permits.",
+      "tiles": [
+        "bu",
+        "reau",
+        "cra",
+        "cy",
+        "ro",
+        "sy"
+      ],
+      "answer": "bureaucracy",
+      "explanation_brief": "'Bureaucracy' keeps the French 'eau' (bu-reau-cra-cy).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-076",
+      "leitner_key": "vocab:conscientious",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 8,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "conscientious",
+      "audio_en_gb": "assets/audio/track-b/tb-076-conscientious.mp3",
+      "prompt": "Tap tiles to spell the missing word (thorough and careful): A ___ student checks every spelling twice.",
+      "tiles": [
+        "con",
+        "sci",
+        "en",
+        "tious",
+        "shus",
+        "si"
+      ],
+      "answer": "conscientious",
+      "explanation_brief": "'Conscientious' combines 'con-sci-en-tious'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-116",
+      "leitner_key": "grammar:inversion_hardly_when",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-116-inversion-hardly-when.mp3",
+      "prompt": "Pair 'Hardly' with 'when' and inverted past perfect:",
+      "tiles": [
+        "Hardly",
+        "had the",
+        "bell rung",
+        "when",
+        "the dragon rose.",
+        "than"
+      ],
+      "answer": "Hardly had the bell rung when the dragon rose.",
+      "explanation_brief": "Pair sentence-initial 'Hardly + had + subject' with 'when' (not 'than').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-117",
+      "leitner_key": "grammar:inversion_had_i_known",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-117-inversion-had-i-known.mp3",
+      "prompt": "Omit 'if' in a formal inverted Third Conditional:",
+      "tiles": [
+        "Had I",
+        "known",
+        "the trap,",
+        "I would",
+        "have waited.",
+        "If had I"
+      ],
+      "answer": "Had I known the trap, I would have waited.",
+      "explanation_brief": "Formal Third Conditional can drop 'if' and invert to 'Had + subject + past participle'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-118",
+      "leitner_key": "grammar:subjunctive_recommend",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-118-subjunctive-recommend.mp3",
+      "prompt": "Use the formal subjunctive (base verb) after 'recommend that':",
+      "tiles": [
+        "Aldric",
+        "recommended",
+        "that he",
+        "study",
+        "the archive.",
+        "studies"
+      ],
+      "answer": "Aldric recommended that he study the archive.",
+      "explanation_brief": "Formal subjunctive uses the bare base verb ('that he study') after verbs like 'recommend'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-043",
+      "leitner_key": "vocab:exacerbate",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "exacerbate",
+      "audio_en_gb": "assets/audio/track-b/tb-043-exacerbate.mp3",
+      "prompt": "Listen and complete: Panicking during a boss turn will only ___ a small mistake.",
+      "choices": [
+        "exacerbate",
+        "exaggerate",
+        "excavate",
+        "evaporate"
+      ],
+      "answer": "exacerbate",
+      "hint_eliminates": [
+        "excavate",
+        "evaporate"
+      ],
+      "explanation_brief": "'Exacerbate' means to make an existing problem or bad situation worse.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-044",
+      "leitner_key": "vocab:fastidious",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "fastidious",
+      "audio_en_gb": "assets/audio/track-b/tb-044-fastidious.mp3",
+      "prompt": "Listen and complete: The ___ librarian noticed a single missing comma in the scroll.",
+      "choices": [
+        "fastidious",
+        "oblivious",
+        "hilarious",
+        "precarious"
+      ],
+      "answer": "fastidious",
+      "hint_eliminates": [
+        "hilarious",
+        "precarious"
+      ],
+      "explanation_brief": "'Fastidious' means very attentive to accuracy and fine detail.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-045",
+      "leitner_key": "vocab:indispensable",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "indispensable",
+      "audio_en_gb": "assets/audio/track-b/tb-045-indispensable.mp3",
+      "prompt": "Listen and complete: Clear British pronunciation is ___ for every lexicon warden.",
+      "choices": [
+        "indispensable",
+        "incomprehensible",
+        "irreversible",
+        "indistinguishable"
+      ],
+      "answer": "indispensable",
+      "hint_eliminates": [
+        "irreversible",
+        "indistinguishable"
+      ],
+      "explanation_brief": "'Indispensable' means absolutely necessary; impossible to do without.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-046",
+      "leitner_key": "vocab:magnanimous",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "mcq_audio_context",
+      "target_word": "magnanimous",
+      "audio_en_gb": "assets/audio/track-b/tb-046-magnanimous.mp3",
+      "prompt": "Listen and complete: In a ___ gesture, the champion shared his spare elixir with his rival.",
+      "choices": [
+        "magnanimous",
+        "unanimous",
+        "anonymous",
+        "monotonous"
+      ],
+      "answer": "magnanimous",
+      "hint_eliminates": [
+        "anonymous",
+        "monotonous"
+      ],
+      "explanation_brief": "'Magnanimous' means generous and noble, especially towards a rival.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-077",
+      "leitner_key": "vocab:equilibrium",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "equilibrium",
+      "audio_en_gb": "assets/audio/track-b/tb-077-equilibrium.mp3",
+      "prompt": "Tap tiles to spell the missing word (state of balanced forces): Reforging the seals restored ___ to the sky.",
+      "tiles": [
+        "e",
+        "qui",
+        "lib",
+        "ri",
+        "um",
+        "kwi",
+        "lab"
+      ],
+      "answer": "equilibrium",
+      "explanation_brief": "'Equilibrium' (e-qui-lib-ri-um) means stable balance.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-078",
+      "leitner_key": "vocab:idiosyncrasy",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 9,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "idiosyncrasy",
+      "audio_en_gb": "assets/audio/track-b/tb-078-idiosyncrasy.mp3",
+      "prompt": "Tap tiles to spell the missing word (quirky personal habit): English spelling has many a charming ___.",
+      "tiles": [
+        "i",
+        "di",
+        "o",
+        "syn",
+        "cra",
+        "sy",
+        "sin",
+        "cy"
+      ],
+      "answer": "idiosyncrasy",
+      "explanation_brief": "'Idiosyncrasy' ends in '-sy' (not '-cy').",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-119",
+      "leitner_key": "grammar:cleft_what_matters",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-119-cleft-what-matters.mp3",
+      "prompt": "Build a What-cleft sentence for strong emphasis:",
+      "tiles": [
+        "What",
+        "matters",
+        "most",
+        "is",
+        "steady practice.",
+        "are"
+      ],
+      "answer": "What matters most is steady practice.",
+      "explanation_brief": "A 'What...' cleft clause acts as a singular subject and takes 'is'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-G-120",
+      "leitner_key": "grammar:little_did_they_know",
+      "domain": "grammar",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "grammar_fix_order",
+      "audio_en_gb": "assets/audio/track-b/tb-120-little-did-they-know.mp3",
+      "prompt": "Use literary inversion with 'Little' at the start:",
+      "tiles": [
+        "Little",
+        "did they",
+        "realise",
+        "how close",
+        "victory was.",
+        "they did"
+      ],
+      "answer": "Little did they realise how close victory was.",
+      "explanation_brief": "Sentence-initial 'Little' (= not at all) requires inversion: 'Little did they realise'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-047",
+      "leitner_key": "vocab:ubiquitous",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "mcq_audio_context",
+      "target_word": "ubiquitous",
+      "audio_en_gb": "assets/audio/track-b/tb-047-ubiquitous.mp3",
+      "prompt": "Listen and complete: Glowing rune lanterns are ___ across every floating bridge.",
+      "choices": [
+        "ubiquitous",
+        "ambiguous",
+        "superfluous",
+        "conspicuous"
+      ],
+      "answer": "ubiquitous",
+      "hint_eliminates": [
+        "ambiguous",
+        "superfluous"
+      ],
+      "explanation_brief": "'Ubiquitous' means present or found everywhere at once.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-048",
+      "leitner_key": "vocab:vindicate",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "mcq_audio_context",
+      "target_word": "vindicate",
+      "audio_en_gb": "assets/audio/track-b/tb-048-vindicate.mp3",
+      "prompt": "Listen and complete: Finding the lost vault will ___ the explorer's bold claim.",
+      "choices": [
+        "vindicate",
+        "abdicate",
+        "eradicate",
+        "syndicate"
+      ],
+      "answer": "vindicate",
+      "hint_eliminates": [
+        "abdicate",
+        "syndicate"
+      ],
+      "explanation_brief": "'Vindicate' means to prove that someone or their claim was right all along.",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-079",
+      "leitner_key": "vocab:perseverance",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "perseverance",
+      "audio_en_gb": "assets/audio/track-b/tb-079-perseverance.mp3",
+      "prompt": "Tap tiles to spell the missing word (steady effort despite hardship): Mastering C1 English rewards calm ___.",
+      "tiles": [
+        "per",
+        "se",
+        "ve",
+        "rance",
+        "rence",
+        "sa"
+      ],
+      "answer": "perseverance",
+      "explanation_brief": "'Perseverance' ends in '-ance' (per-se-ve-rance).",
+      "boss_eligible": true
+    },
+    {
+      "id": "TB-V-080",
+      "leitner_key": "vocab:surveillance",
+      "domain": "vocab",
+      "cefr": "C1",
+      "level_tier": 10,
+      "mechanic": "tile_cloze_spell",
+      "target_word": "surveillance",
+      "audio_en_gb": "assets/audio/track-b/tb-080-surveillance.mp3",
+      "prompt": "Tap tiles to spell the missing word (close continuous watch): Clockwork kestrels kept ___ over the valley.",
+      "tiles": [
+        "sur",
+        "veil",
+        "lance",
+        "viel",
+        "lence"
+      ],
+      "answer": "surveillance",
+      "explanation_brief": "'Surveillance' has 'ei' and double 'l' (sur-veil-lance).",
+      "boss_eligible": true
+    }
+  ]
+}
