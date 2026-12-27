@@ -49,9 +49,9 @@
 
       <!-- Long-press title for 3s to open Hidden Parent Dashboard -->
       <section id="title-hold-zone" class="title-block" aria-label="Academy English Quest">
-        <div class="title-kicker">v3.0 · Full Campaign Edition</div>
+        <div class="title-kicker">v3.6 · Primary 5 &amp; Multi-Hero Edition</div>
         <h1 class="game-title">Academy English Quest</h1>
-        <div class="title-sub">20-Q Sorting Gate · 10-Stage World Map · 260 en-GB Quests!</div>
+        <div class="title-sub">310 HK P.5 Quests · 16 Exam Types · Multi-Hero Adventures!</div>
         <div id="parent-hold-bar" class="parent-hold-bar">
           <div id="parent-hold-fill" class="parent-hold-fill"></div>
         </div>
@@ -60,7 +60,7 @@
       <!-- Hero Setup Card -->
       <section class="hero-card">
         <div class="step-label">
-          <span>1. Your Hero &amp; Rank</span>
+          <button id="btn-open-profiles" class="hero-switch-pill" type="button">👥 Heroes (1/4)</button>
           <div style="display:flex;align-items:center;gap:5px;">
             <img id="home-rank-img" class="rank-emblem-mini" src="assets/img/rank-1-bronze.webp" alt="Rank">
             <span id="home-sp-pill" class="sp-pill">0 SP</span>
@@ -633,6 +633,62 @@
       </div>
     </div>
 
+    <!-- ==================== MODAL: MULTI-HERO ADVENTURES (UP TO 4 SLOTS) ==================== -->
+    <div id="modal-profiles" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <img class="spotlight-art" src="assets/img/npc-mentor.webp" alt="">
+            <span>Hero Adventures</span>
+          </div>
+          <button id="btn-close-profiles" class="icon-btn-mini" type="button" aria-label="Close">✕</button>
+        </div>
+        <p style="font-size:12px;color:#dbe9ff;margin:0 0 10px;line-height:1.4;">
+          Play up to 4 separate adventures on this device — each character keeps their own XP, gear, pets, skills &amp; track!
+        </p>
+
+        <div id="profiles-list" class="profiles-list"></div>
+
+        <div id="new-hero-section" class="new-hero-box">
+          <h4>✨ Start New Adventure (New Character)</h4>
+          <input id="new-hero-name" class="new-hero-input" type="text" maxlength="16" placeholder="Character name (e.g. Joshua, Hero 2)" aria-label="New Character Name">
+          <div id="new-hero-class-grid" class="new-hero-class-grid">
+            <button class="new-hero-class-btn" type="button" data-newclass="ranger">
+              <img src="assets/img/hero-full-ranger.webp" alt="Astral Ranger">
+              <span>Astral Ranger</span>
+            </button>
+            <button class="new-hero-class-btn" type="button" data-newclass="knight">
+              <img src="assets/img/hero-full-knight.webp" alt="Rune Forger">
+              <span>Rune Forger</span>
+            </button>
+            <button class="new-hero-class-btn selected" type="button" data-newclass="weaver">
+              <img src="assets/img/hero-full-weaver.webp" alt="Astral Weaver">
+              <span>Astral Weaver</span>
+            </button>
+            <button class="new-hero-class-btn" type="button" data-newclass="sentinel">
+              <img src="assets/img/hero-full-sentinel.webp" alt="Shadow Sentinel">
+              <span>Shadow Sentinel</span>
+            </button>
+          </div>
+          <div id="new-hero-track-grid" class="new-hero-track-grid">
+            <button class="new-hero-track-btn active" type="button" data-newtrack="track_p5">📚 Primary 5</button>
+            <button class="new-hero-track-btn" type="button" data-newtrack="sorting">🚪 Sorting Gate</button>
+            <button class="new-hero-track-btn" type="button" data-newtrack="track_a">⚔️ Track A</button>
+            <button class="new-hero-track-btn" type="button" data-newtrack="track_b">🛡️ Track B</button>
+          </div>
+          <button id="btn-create-hero" class="btn-primary" type="button" style="padding:10px 14px;font-size:14px;">✨ Start New Adventure</button>
+        </div>
+
+        <div id="profiles-full-note" class="profiles-full-note" style="display:none;">
+          All 4 adventure slots are used — delete a hero above to create a new one.
+        </div>
+
+        <div style="font-size:11px;color:var(--text-muted);text-align:center;line-height:1.35;">
+          Parent tip: Hold the title 'Academy English Quest' for 3s (mouse click or touch) to open Parent Telemetry &amp; Backup.
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== MODAL: HIDDEN PARENT DASHBOARD ==================== -->
     <div id="modal-parent" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="modal-card">
@@ -663,7 +719,7 @@
         </div>
 
         <div class="parent-section">
-          <h4>Offline PWA Diagnostic (v3.5 · Track P.5 310 Qs + 270 en-GB MP3s)</h4>
+          <h4>Offline PWA Diagnostic (v3.6 · Track P.5 310 Qs + 270 en-GB MP3s)</h4>
           <div id="parent-sw-info" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Checking cache...</div>
           <div class="btn-row">
             <button id="btn-test-offline-audio" class="btn-small" type="button">Test en-GB Audio</button>

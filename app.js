@@ -10,6 +10,8 @@
   "use strict";
 
   const SAVE_KEY = "aeq_save_v1";
+  const PROFILES_KEY = "aeq_profiles_v1";
+  const MAX_HERO_SLOTS = 4;
   const SFX_KEY = "aeq_sfx_enabled";
   const PACK_URLS = {
     diagnostic: "packs/v1-diagnostic.json",
@@ -669,6 +671,7 @@
         house: "storm",
         avatar: "ranger",
         class_id: "ranger",
+        starter_class: null,
         frame: "bronze",
         companion: null,
         track: "track_a",
@@ -777,20 +780,58 @@
     };
   }
 
-  function loadSave() {
+  function loadProfilesStore() {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) return defaultSave();
-      return normalizeSave(JSON.parse(raw));
+      const raw = localStorage.getItem(PROFILES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.slots) && parsed.slots.length > 0) {
+          const slots = parsed.slots
+            .filter((sl) => sl && sl.id && sl.save)
+            .slice(0, MAX_HERO_SLOTS)
+            .map((sl) => ({ id: String(sl.id), save: normalizeSave(sl.save) }));
+          if (slots.length > 0) {
+            const activeId = slots.some((sl) => sl.id === parsed.activeId) ? parsed.activeId : slots[0].id;
+            return { activeId, slots };
+          }
+        }
+      }
+    } catch (_err) {}
+
+    let legacySave = defaultSave();
+    try {
+      const rawLegacy = localStorage.getItem(SAVE_KEY);
+      if (rawLegacy) legacySave = normalizeSave(JSON.parse(rawLegacy));
+    } catch (_err) {}
+    const store = { activeId: "hero_1", slots: [{ id: "hero_1", save: legacySave }] };
+    try { localStorage.setItem(PROFILES_KEY, JSON.stringify(store)); } catch (_err) {}
+    return store;
+  }
+
+  function persistProfilesStore(store) {
+    try {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
     } catch (_err) {
-      return defaultSave();
+      showToast("Storage full — export backup code in Parent Vault.");
     }
+  }
+
+  function loadSave() {
+    profilesStore = loadProfilesStore();
+    const active = profilesStore.slots.find((sl) => sl.id === profilesStore.activeId) || profilesStore.slots[0];
+    return normalizeSave(active.save);
   }
 
   function persistSave(s) {
     try {
       s.profile.companion = s.profile.equipped_pet;
       s.profile.avatar = s.profile.class_id;
+      if (profilesStore && Array.isArray(profilesStore.slots) && profilesStore.slots.length > 0) {
+        const slot = profilesStore.slots.find((sl) => sl.id === profilesStore.activeId) || profilesStore.slots[0];
+        slot.save = s;
+        profilesStore.activeId = slot.id;
+        localStorage.setItem(PROFILES_KEY, JSON.stringify(profilesStore));
+      }
       localStorage.setItem(SAVE_KEY, JSON.stringify(s));
     } catch (_err) {
       showToast("Storage full — export backup code in Parent Vault.");
@@ -942,6 +983,9 @@
   }
 
   /* ---------------- App State ---------------- */
+  let profilesStore = null;
+  let selectedNewClass = "weaver";
+  let selectedNewTrack = "track_p5";
   let save = loadSave();
   let packs = { diagnostic: null, track_a: null, track_b: null, track_p5: null };
   let questionByKey = {};
@@ -1293,7 +1337,7 @@
     const p = save.profile;
 
     Object.values(CLASSES).forEach((cls) => {
-      const unlocked = cls.isUnlocked(p);
+      const unlocked = cls.isUnlocked(p) || p.starter_class === cls.id || p.class_id === cls.id;
       const selected = p.class_id === cls.id;
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1334,6 +1378,10 @@
     const reqXp = xpForNextLevel(p.level);
     const pct = Math.min(100, Math.round((p.xp / reqXp) * 100));
 
+    const profBtn = $("btn-open-profiles");
+    if (profBtn && profilesStore && Array.isArray(profilesStore.slots)) {
+      profBtn.textContent = `👥 Heroes (${profilesStore.slots.length}/${MAX_HERO_SLOTS})`;
+    }
     $("hero-name-input").value = p.name;
     $("hero-level-badge").textContent = `LV. ${p.level}`;
     $("home-sp-pill").textContent = `${p.skill_points || 0} SP`;
@@ -3678,6 +3726,160 @@
     $("result-rewards").style.display = "flex";
   }
 
+  /* ---------------- v3.6 Multi-Hero Adventures (Switch / Create / Reset / Delete) ---------------- */
+  function openProfilesModal() {
+    playSfx("tap");
+    selectedNewClass = "weaver";
+    selectedNewTrack = "track_p5";
+    const nameInp = $("new-hero-name");
+    if (nameInp) nameInp.value = "";
+    renderProfilesModal();
+    $("modal-profiles").classList.add("show");
+  }
+
+  function switchHeroSlot(slotId) {
+    if (!profilesStore) return;
+    const target = profilesStore.slots.find((sl) => sl.id === slotId);
+    if (!target) return;
+    profilesStore.activeId = target.id;
+    save = normalizeSave(target.save);
+    persistSave(save);
+    playSfx("heal");
+    renderHome();
+    $("modal-profiles").classList.remove("show");
+    showToast(`Switched to ${save.profile.name}!`);
+  }
+
+  function createNewHeroAdventure() {
+    if (!profilesStore || profilesStore.slots.length >= MAX_HERO_SLOTS) {
+      showToast(`All ${MAX_HERO_SLOTS} adventure slots are used!`);
+      return;
+    }
+    const rawName = ($("new-hero-name").value || "").trim();
+    const heroName = rawName || `Hero ${profilesStore.slots.length + 1}`;
+    const ns = defaultSave();
+    ns.profile.name = heroName.slice(0, 16);
+    ns.profile.starter_class = CLASSES[selectedNewClass] ? selectedNewClass : "ranger";
+    ns.profile.class_id = ns.profile.starter_class;
+    ns.profile.avatar = ns.profile.starter_class;
+    ns.profile.tutorial_seen = true;
+    if (selectedNewTrack === "sorting") {
+      ns.profile.track = "track_a";
+      ns.profile.diagnostic_done = false;
+    } else {
+      ns.profile.track = normalizeTrackId(selectedNewTrack);
+      ns.profile.diagnostic_done = true;
+    }
+    const newId = `hero_${Date.now()}`;
+    profilesStore.slots.push({ id: newId, save: ns });
+    profilesStore.activeId = newId;
+    save = ns;
+    persistSave(save);
+    playSfx("chest");
+    renderHome();
+    $("modal-profiles").classList.remove("show");
+    showToast(`✨ New adventure started for ${ns.profile.name}!`);
+  }
+
+  function renderProfilesModal() {
+    if (!profilesStore) return;
+    const list = $("profiles-list");
+    list.innerHTML = "";
+
+    profilesStore.slots.forEach((slot) => {
+      const sp = slot.save.profile || {};
+      const isActive = slot.id === profilesStore.activeId;
+      const cls = CLASSES[sp.class_id] || CLASSES.ranger;
+      const trLbl = !sp.diagnostic_done
+        ? "Sorting Gate"
+        : sp.track === "track_p5"
+          ? "Primary 5"
+          : sp.track === "track_b"
+            ? "Track B"
+            : "Track A";
+      const cleared = getTrackStageCleared(sp);
+
+      const card = document.createElement("div");
+      card.className = "profile-slot-card" + (isActive ? " active-slot" : "");
+      card.innerHTML = `
+        <img class="profile-slot-avatar" src="${cls.img}" alt="${escapeHtml(cls.name)}">
+        <div class="profile-slot-meta">
+          <strong>${escapeHtml(sp.name || "Cadet")}</strong>
+          <small>LV. ${sp.level || 1} · ${escapeHtml(cls.name)}</small>
+          <small>${escapeHtml(trLbl)} · Stage ${cleared}/10 · ${sp.shards || 0} ✦</small>
+        </div>
+        <div class="profile-slot-actions">
+          ${isActive
+            ? `<span class="profile-active-badge">Active ✓</span>`
+            : `<button type="button" class="profile-act-btn js-play">Play</button>`}
+          <button type="button" class="profile-act-btn reset-btn js-reset" title="Reset this hero">↻</button>
+          ${profilesStore.slots.length > 1
+            ? `<button type="button" class="profile-act-btn del-btn js-del" title="Delete this hero">🗑️</button>`
+            : ""}
+        </div>
+      `;
+
+      const playBtn = card.querySelector(".js-play");
+      if (playBtn) playBtn.addEventListener("click", () => switchHeroSlot(slot.id));
+
+      card.querySelector(".js-reset").addEventListener("click", () => {
+        if (!confirm(`Reset ALL progress for "${sp.name || "Cadet"}" back to LV. 1?`)) return;
+        const fresh = defaultSave();
+        fresh.profile.name = sp.name || "Cadet";
+        fresh.profile.starter_class = sp.starter_class || sp.class_id || "ranger";
+        fresh.profile.class_id = CLASSES[fresh.profile.starter_class] ? fresh.profile.starter_class : "ranger";
+        fresh.profile.avatar = fresh.profile.class_id;
+        fresh.profile.track = normalizeTrackId(sp.track);
+        fresh.profile.diagnostic_done = (sp.track === "track_p5" || sp.track === "track_b");
+        fresh.profile.tutorial_seen = true;
+        slot.save = fresh;
+        if (isActive) {
+          save = fresh;
+          persistSave(save);
+        } else {
+          persistProfilesStore(profilesStore);
+        }
+        playSfx("tap");
+        renderHome();
+        renderProfilesModal();
+        showToast(`Reset ${fresh.profile.name} to LV. 1.`);
+      });
+
+      const delBtn = card.querySelector(".js-del");
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          if (profilesStore.slots.length <= 1) return;
+          if (!confirm(`Delete hero slot "${sp.name || "Cadet"}" permanently?`)) return;
+          profilesStore.slots = profilesStore.slots.filter((x) => x.id !== slot.id);
+          if (profilesStore.activeId === slot.id) {
+            profilesStore.activeId = profilesStore.slots[0].id;
+            save = normalizeSave(profilesStore.slots[0].save);
+            persistSave(save);
+          } else {
+            persistProfilesStore(profilesStore);
+          }
+          playSfx("tap");
+          renderHome();
+          renderProfilesModal();
+          showToast(`Deleted hero slot "${sp.name || "Cadet"}".`);
+        });
+      }
+
+      list.appendChild(card);
+    });
+
+    const canAdd = profilesStore.slots.length < MAX_HERO_SLOTS;
+    $("new-hero-section").style.display = canAdd ? "block" : "none";
+    $("profiles-full-note").style.display = canAdd ? "none" : "block";
+
+    document.querySelectorAll(".new-hero-class-btn[data-newclass]").forEach((btn) => {
+      btn.classList.toggle("selected", btn.dataset.newclass === selectedNewClass);
+    });
+    document.querySelectorAll(".new-hero-track-btn[data-newtrack]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.newtrack === selectedNewTrack);
+    });
+  }
+
   /* ---------------- Hidden Parent Dashboard (Outside Judge #1 Telemetry) ---------------- */
   function openParentDashboard() {
     const p = save.profile;
@@ -4218,6 +4420,28 @@
       openParentDashboard();
       showToast("Local save reset.");
     });
+
+    $("btn-open-profiles").addEventListener("click", openProfilesModal);
+    $("btn-close-profiles").addEventListener("click", () => { $("modal-profiles").classList.remove("show"); });
+    document.querySelectorAll(".new-hero-class-btn[data-newclass]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedNewClass = btn.dataset.newclass || "weaver";
+        playSfx("tap");
+        document.querySelectorAll(".new-hero-class-btn[data-newclass]").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.newclass === selectedNewClass);
+        });
+      });
+    });
+    document.querySelectorAll(".new-hero-track-btn[data-newtrack]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedNewTrack = btn.dataset.newtrack || "track_p5";
+        playSfx("tap");
+        document.querySelectorAll(".new-hero-track-btn[data-newtrack]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.newtrack === selectedNewTrack);
+        });
+      });
+    });
+    $("btn-create-hero").addEventListener("click", createNewHeroAdventure);
 
     setupParentLongPress();
   }
