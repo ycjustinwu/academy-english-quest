@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://academy-english-quest.local/schemas/pack.schema.json",
-  "title": "Academy English Quest — Offline Question Pack Schema (v1.0)",
-  "description": "Strict data contract between Plan E (LLM/Adult-approved content pipeline) and Plan B (Offline HTML5/PWA client). Zero runtime LLM calls allowed.",
+  "title": "Academy English Quest — Offline Question Pack Schema (v2.0)",
+  "description": "Backward-compatible v2.0 contract supporting v1 legacy packs plus all 16 HK Primary 5 Usage & Reading Comprehension categories. Zero runtime LLM calls allowed.",
   "type": "object",
   "required": [
     "pack_id",
@@ -17,18 +17,15 @@
   "properties": {
     "pack_id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{2,48}$",
-      "description": "Unique slug, e.g. 'v1-diagnostic', 'v1-track-a-core', 'v1-track-b-core'."
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,48}$"
     },
     "pack_version": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "Semantic version, e.g. '1.0.0'."
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     "track": {
       "type": "string",
-      "enum": ["diagnostic", "track_a", "track_b"],
-      "description": "Diagnostic routes players into track_a (foundational) or track_b (advanced)."
+      "enum": ["diagnostic", "track_a", "track_b", "track_p5"]
     },
     "title": {
       "type": "string",
@@ -46,8 +43,7 @@
     },
     "accent": {
       "type": "string",
-      "const": "en-GB",
-      "description": "Locked to British English pre-baked MP3 audio."
+      "const": "en-GB"
     },
     "approval": {
       "type": "object",
@@ -58,30 +54,87 @@
           "type": "string",
           "enum": ["draft", "approved"]
         },
-        "approved_by": {
-          "type": "string",
-          "minLength": 1
-        },
-        "approved_at": {
-          "type": "string",
-          "format": "date-time"
-        },
+        "approved_by": { "type": "string", "minLength": 1 },
+        "approved_at": { "type": "string", "format": "date-time" },
         "review_method": {
           "type": "string",
           "enum": ["wordlist_scan_plus_20pct_sample", "full_manual_review"]
         }
       }
     },
+    "passages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/passage" }
+    },
     "questions": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 300,
-      "items": {
-        "$ref": "#/$defs/question"
-      }
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/question" }
     }
   },
   "$defs": {
+    "passage": {
+      "type": "object",
+      "required": ["passage_id", "title", "text_type", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "passage_id": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "text_type": {
+          "type": "string",
+          "enum": ["diary", "notice", "story", "email", "leaflet", "article", "dialogue", "news", "blog", "poster"]
+        },
+        "body": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "word_count": { "type": "integer", "minimum": 1 },
+        "meta": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "pair": {
+      "type": "object",
+      "required": ["left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "left": { "type": "string", "minLength": 1 },
+        "right": { "type": "string", "minLength": 1 }
+      }
+    },
+    "form_field": {
+      "type": "object",
+      "required": ["label", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "answer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "label_pin": {
+      "type": "object",
+      "required": ["pin", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "pin": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "answer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "punctuation_slot": {
+      "type": "object",
+      "required": ["answer", "options"],
+      "additionalProperties": false,
+      "properties": {
+        "answer": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "question": {
       "type": "object",
       "required": [
@@ -97,123 +150,176 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[A-Z0-9_-]{4,32}$",
-          "description": "Unique question ID, e.g. 'TA-V-001'."
-        },
-        "leitner_key": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 64,
-          "description": "Canonical word or grammar rule key tracked in local Leitner weakness pool (e.g. 'vocab:reluctant', 'grammar:past_perfect')."
-        },
-        "domain": {
-          "type": "string",
-          "enum": ["vocab", "grammar"]
-        },
-        "cefr": {
-          "type": "string",
-          "enum": ["A1", "A2", "B1", "B2", "C1"]
-        },
-        "level_tier": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10,
-          "description": "Maps question progression to RPG stage/chapter difficulty."
-        },
+        "id": { "type": "string", "pattern": "^[A-Z0-9_-]{4,32}$" },
+        "leitner_key": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "domain": { "type": "string", "enum": ["vocab", "grammar", "usage", "reading"] },
+        "cefr": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1"] },
+        "level_tier": { "type": "integer", "minimum": 1, "maximum": 10 },
         "mechanic": {
           "type": "string",
           "enum": [
             "mcq_audio_context",
             "tile_cloze_spell",
-            "grammar_fix_order"
-          ],
-          "description": "Three low-friction mobile mechanics: (1) audio/context 4-choice, (2) tap-tile cloze/spelling, (3) grammar correction or sentence reordering."
+            "grammar_fix_order",
+            "reading_mcq",
+            "cloze_bank_fill",
+            "error_correction_tap",
+            "sequence_order",
+            "guided_sentence_write",
+            "match_pairs",
+            "form_fill_extract",
+            "svg_labelling",
+            "punctuation_editor",
+            "true_false_check"
+          ]
         },
-        "target_word": {
+        "curriculum_tag": {
           "type": "string",
-          "description": "Primary vocabulary word (optional for pure grammar items)."
+          "enum": [
+            "I.1 Cloze",
+            "I.2 Error correction",
+            "I.3 Rearranging sentences",
+            "I.4 Filling in the blanks",
+            "I.5 Sentence writing",
+            "I.6 Matching",
+            "I.7 Form filling",
+            "I.8 Jumbled words",
+            "I.9 Punctuation",
+            "I.10 Labelling",
+            "II.1 Summary Cloze",
+            "II.2 Complete sentence answers",
+            "II.3 Sequencing",
+            "II.4 Multiple choice",
+            "II.5 Matching",
+            "II.6 True/False"
+          ]
         },
+        "passage_id": { "type": ["string", "null"] },
+        "target_word": { "type": "string" },
         "audio_en_gb": {
           "type": ["string", "null"],
-          "pattern": "^assets/audio/[a-z0-9/_-]+\\.mp3$",
-          "description": "Relative path to pre-baked en-GB MP3 audio clip."
+          "pattern": "^assets/audio/[a-z0-9/_-]+\\.mp3$"
         },
-        "prompt": {
-          "type": "string",
-          "minLength": 4,
-          "maxLength": 280,
-          "description": "Question stem or cloze sentence (use '___' for blank)."
-        },
+        "allow_pre_audio": { "type": "boolean" },
+        "prompt": { "type": "string", "minLength": 4, "maxLength": 600 },
         "choices": {
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
           "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "description": "Required for 'mcq_audio_context' (4 distinct choices)."
+          "items": { "type": "string", "minLength": 1 }
         },
         "tiles": {
           "type": "array",
           "minItems": 3,
+          "maxItems": 14,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "blanks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "word_bank": {
+          "type": "array",
+          "minItems": 2,
           "maxItems": 12,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "description": "Tap-to-select letter/syllable/word tiles (shuffled by client). Required for 'tile_cloze_spell' and 'grammar_fix_order'."
+          "items": { "type": "string", "minLength": 1 }
         },
-        "answer": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Exact canonical answer string."
+        "error_segments": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": { "type": "string", "minLength": 1 }
         },
+        "error_index": { "type": "integer", "minimum": 0 },
+        "fix_choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sequence_items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "accepted_answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/pair" }
+        },
+        "form_card": {
+          "type": "object",
+          "required": ["title", "lines"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "lines": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        "form_fields": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/form_field" }
+        },
+        "svg_diagram": { "type": "string", "minLength": 20 },
+        "label_clues": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "label_pins": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/label_pin" }
+        },
+        "punctuation_tokens": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" }
+        },
+        "punctuation_slots": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/punctuation_slot" }
+        },
+        "statement": { "type": "string", "minLength": 4 },
+        "evidence_quote": { "type": "string" },
+        "answer": { "type": "string", "minLength": 1 },
         "hint_eliminates": {
           "type": "array",
           "minItems": 2,
           "maxItems": 2,
-          "items": {
-            "type": "string"
-          },
-          "description": "Two distractor choices removed when player activates Truth Prism (50/50 item)."
+          "items": { "type": "string" }
         },
-        "explanation_brief": {
-          "type": "string",
-          "minLength": 4,
-          "maxLength": 180,
-          "description": "One-sentence crisp English feedback shown after an answer."
-        },
-        "boss_eligible": {
-          "type": "boolean",
-          "default": false,
-          "description": "True if suitable for Boss battle turns."
-        }
+        "explanation_brief": { "type": "string", "minLength": 4, "maxLength": 260 },
+        "boss_eligible": { "type": "boolean", "default": false }
       },
       "allOf": [
-        {
-          "if": {
-            "properties": { "mechanic": { "const": "mcq_audio_context" } }
-          },
-          "then": {
-            "required": ["choices"]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "mechanic": {
-                "enum": ["tile_cloze_spell", "grammar_fix_order"]
-              }
-            }
-          },
-          "then": {
-            "required": ["tiles"]
-          }
-        }
+        { "if": { "properties": { "mechanic": { "enum": ["mcq_audio_context", "reading_mcq"] } } }, "then": { "required": ["choices"] } },
+        { "if": { "properties": { "mechanic": { "enum": ["tile_cloze_spell", "grammar_fix_order"] } } }, "then": { "required": ["tiles"] } },
+        { "if": { "properties": { "mechanic": { "const": "cloze_bank_fill" } } }, "then": { "required": ["blanks", "word_bank"] } },
+        { "if": { "properties": { "mechanic": { "const": "error_correction_tap" } } }, "then": { "required": ["error_segments", "error_index", "fix_choices"] } },
+        { "if": { "properties": { "mechanic": { "const": "sequence_order" } } }, "then": { "required": ["sequence_items"] } },
+        { "if": { "properties": { "mechanic": { "const": "guided_sentence_write" } } }, "then": { "required": ["tiles", "accepted_answers"] } },
+        { "if": { "properties": { "mechanic": { "const": "match_pairs" } } }, "then": { "required": ["pairs"] } },
+        { "if": { "properties": { "mechanic": { "const": "form_fill_extract" } } }, "then": { "required": ["form_card", "form_fields", "word_bank"] } },
+        { "if": { "properties": { "mechanic": { "const": "svg_labelling" } } }, "then": { "required": ["svg_diagram", "label_pins", "word_bank"] } },
+        { "if": { "properties": { "mechanic": { "const": "punctuation_editor" } } }, "then": { "required": ["punctuation_tokens", "punctuation_slots"] } },
+        { "if": { "properties": { "mechanic": { "const": "true_false_check" } } }, "then": { "required": ["statement"] } }
       ]
     }
   }

@@ -14,13 +14,27 @@
   const PACK_URLS = {
     diagnostic: "packs/v1-diagnostic.json",
     track_a: "packs/v1-track-a.json",
-    track_b: "packs/v1-track-b.json"
+    track_b: "packs/v1-track-b.json",
+    track_p5: "packs/v2-track-p5.json"
   };
 
+  const AUDIO_ALLOWED_MECHANICS = new Set(["mcq_audio_context", "tile_cloze_spell"]);
+
+  function isAudioAllowedForQuestion(q) {
+    if (!q || !q.audio_en_gb) return false;
+    if (q.allow_pre_audio === false) return false;
+    return AUDIO_ALLOWED_MECHANICS.has(q.mechanic) || q.allow_pre_audio === true;
+  }
+
   const TRACK_META = {
-    track_a: { id: "track_a", name: "Track A · Academy Core", range: "A1–B1", packId: "v1-track-a" },
-    track_b: { id: "track_b", name: "Track B · Academy Vanguard", range: "B1–C1", packId: "v1-track-b" }
+    track_a: { id: "track_a", name: "Track A · Academy Core", range: "A1–B1", packId: "v1-track-a", defaultCount: 120 },
+    track_b: { id: "track_b", name: "Track B · Academy Vanguard", range: "B1–C1", packId: "v1-track-b", defaultCount: 120 },
+    track_p5: { id: "track_p5", name: "Primary 5 · HK Syllabus", range: "16 Cats", packId: "v2-track-p5", defaultCount: 310 }
   };
+
+  function normalizeTrackId(tr) {
+    return tr === "track_b" || tr === "track_p5" ? tr : "track_a";
+  }
 
   const HOUSES = {
     storm: { name: "Tempest Spire", crest: "assets/img/house-storm.webp" },
@@ -137,6 +151,7 @@
   };
 
   const GEAR_CATALOG = [
+    // ===== WEAPONS (7 choices: Classic + 3 Magic Wands + Mythic Starwand) =====
     {
       id: "blade",
       slot: "weapon",
@@ -145,11 +160,97 @@
       cost: 35,
       minLv: 1,
       img: "assets/img/gear-blade.webp",
+      boltClass: "hero-gold",
       atk: 8,
       crit: 5,
       armor: 0,
       affix: "Crits grant +1 extra Mana (💧) & golden slash"
     },
+    {
+      id: "wand_ember",
+      slot: "weapon",
+      name: "Emberheart Wand",
+      rarity: "magic",
+      cost: 55,
+      minLv: 1,
+      img: "assets/img/wand-ember.webp",
+      boltClass: "hero-ember",
+      atk: 7,
+      crit: 10,
+      armor: 0,
+      affix: "🔥 Fire Wand: Every right answer adds +6 Fire Burn DMG!"
+    },
+    {
+      id: "bow",
+      slot: "weapon",
+      name: "Astral Longbow",
+      rarity: "rare",
+      cost: 75,
+      minLv: 2,
+      img: "assets/img/gear-bow.webp",
+      atk: 10,
+      crit: 12,
+      armor: 0,
+      affix: "Fast answers (<6s) deal +20% extra damage!"
+    },
+    {
+      id: "wand_frost",
+      slot: "weapon",
+      name: "Frostcrystal Wand",
+      rarity: "rare",
+      cost: 85,
+      minLv: 2,
+      img: "assets/img/wand-frost.webp",
+      boltClass: "hero-ice",
+      atk: 9,
+      crit: 5,
+      armor: 1,
+      affix: "❄️ Ice Wand: +1 Start Mana & chills 1st Heavy Charge (-1 HP)!"
+    },
+    {
+      id: "daggers",
+      slot: "weapon",
+      name: "Twin Volt Daggers",
+      rarity: "rare",
+      cost: 95,
+      minLv: 3,
+      img: "assets/img/gear-daggers.webp",
+      atk: 11,
+      crit: 15,
+      armor: 0,
+      affix: "2× Combo already triggers Lightning Crit Strike!"
+    },
+    {
+      id: "spear",
+      slot: "weapon",
+      name: "Stormglass Spear",
+      rarity: "legendary",
+      cost: 140,
+      minLv: 5,
+      img: "assets/img/gear-spear.webp",
+      atk: 14,
+      crit: 10,
+      armor: 0,
+      affix: "All attacks automatically pierce Arcane Ward shields!"
+    },
+    {
+      id: "wand_elder",
+      slot: "weapon",
+      name: "Sovereign Starwand",
+      rarity: "mythic",
+      cost: 320,
+      minLv: 8,
+      img: "assets/img/wand-elder.webp",
+      boltClass: "hero-meteor",
+      atk: 18,
+      crit: 18,
+      armor: 0,
+      reqCheck: (p) => (p.titan_defeats || 0) >= 1 || (p.battles_won || 0) >= 25,
+      reqText: "Beat Chronos Titan OR 25 Wins",
+      reqProgress: (p) => `Wins: ${p.battles_won || 0}/25 · Titan: ${p.titan_defeats || 0}/1`,
+      affix: "✨ +2 Start Mana · ALL Spells/Skills cost -1 💧 & +25% DMG!"
+    },
+    // ===== OFFHAND (3 choices: Shield, Spellbook, Gauntlet) =====
     {
       id: "shield",
       slot: "offhand",
@@ -164,6 +265,36 @@
       affix: "+1 Armor · Blocking reflects +15 DMG back at monster!"
     },
     {
+      id: "grimoire_arcane",
+      slot: "offhand",
+      name: "Arcane Spellbook",
+      rarity: "rare",
+      cost: 90,
+      minLv: 2,
+      img: "assets/img/gear-grimoire.webp",
+      atk: 5,
+      crit: 5,
+      armor: 0,
+      affix: "📖 Spellbook: +1 Start Mana & +15% Spell/Skill DMG!"
+    },
+    {
+      id: "gauntlet",
+      slot: "offhand",
+      name: "Aether Gauntlet",
+      rarity: "legendary",
+      cost: 165,
+      minLv: 4,
+      img: "assets/img/gear-gauntlet.webp",
+      atk: 10,
+      crit: 8,
+      armor: 1,
+      reqCheck: (p) => (p.boss_defeats || 0) >= 1,
+      reqText: "Defeat Stage 8 Void Boss",
+      reqProgress: (p) => `Void Boss: ${p.boss_defeats || 0}/1`,
+      affix: "+1 Armor & every 3× Combo forges +1 Armor Plate!"
+    },
+    // ===== RELIC (3 choices: Lantern, Boots, Mythic Phoenix Orb) =====
+    {
       id: "lantern",
       slot: "relic",
       name: "Arcane Lantern",
@@ -176,6 +307,36 @@
       armor: 0,
       affix: "+1 50/50 Prism · Weakness Break grants +1 extra Mana"
     },
+    {
+      id: "boots",
+      slot: "relic",
+      name: "Tempest Greaves",
+      rarity: "rare",
+      cost: 85,
+      minLv: 3,
+      img: "assets/img/gear-boots.webp",
+      atk: 5,
+      crit: 12,
+      armor: 0,
+      affix: "⚡ Fast answers (<5s) grant +1 Mana & +10% XP!"
+    },
+    {
+      id: "relic_phoenix",
+      slot: "relic",
+      name: "Phoenix Astral Orb",
+      rarity: "mythic",
+      cost: 280,
+      minLv: 6,
+      img: "assets/img/relic-phoenix.webp",
+      atk: 8,
+      crit: 0,
+      armor: 1,
+      reqCheck: (p) => (p.flawless_wins || 0) >= 3 || (p.mastered_keys || []).length >= 80,
+      reqText: "3 Flawless Stages OR Master 80 Words",
+      reqProgress: (p) => `Flawless: ${p.flawless_wins || 0}/3 · Words: ${(p.mastered_keys || []).length}/80`,
+      affix: "🔥 Auto-revives ONCE per battle with 2 HP + 2 Mana!"
+    },
+    // ===== AMULET (3 choices: Storm Amulet, Signet Ring, Mythic Crown) =====
     {
       id: "amulet",
       slot: "amulet",
@@ -190,6 +351,36 @@
       affix: "+25% Star Shards & +30% Lightning Crit damage"
     },
     {
+      id: "ring",
+      slot: "amulet",
+      name: "Astral Signet Ring",
+      rarity: "legendary",
+      cost: 135,
+      minLv: 4,
+      img: "assets/img/gear-ring.webp",
+      atk: 7,
+      crit: 12,
+      armor: 0,
+      affix: "Casting any active Spell/Skill refunds +1 Mana on hit!"
+    },
+    {
+      id: "amulet_infinity",
+      slot: "amulet",
+      name: "Crown of the Grand Lexicon",
+      rarity: "mythic",
+      cost: 350,
+      minLv: 7,
+      img: "assets/img/amulet-infinity.webp",
+      atk: 10,
+      crit: 15,
+      armor: 0,
+      reqCheck: (p) => (p.streak_days || 0) >= 7 || (p.heroic_wins || 0) >= 1,
+      reqText: "7-Day Streak OR 1 Heroic Win",
+      reqProgress: (p) => `Streak: ${p.streak_days || 0}/7d · Heroic: ${p.heroic_wins || 0}/1`,
+      affix: "👑 +50% Shards · +25% XP · Raises Max Mana to 6 💧!"
+    },
+    // ===== HEAD (2 choices: Circlet, Mythic Archmage Hat) =====
+    {
       id: "circlet",
       slot: "head",
       name: "Astral Circlet",
@@ -203,6 +394,23 @@
       affix: "Start every battle with 2 Mana (💧💧) ready!"
     },
     {
+      id: "hat_archmage",
+      slot: "head",
+      name: "Archmage Starlight Hat",
+      rarity: "mythic",
+      cost: 260,
+      minLv: 7,
+      img: "assets/img/hat-archmage.webp",
+      atk: 9,
+      crit: 12,
+      armor: 0,
+      reqCheck: (p) => (p.skills || []).length >= 8 || p.level >= 9,
+      reqText: "Learn 8 Skills OR Reach Lv.9",
+      reqProgress: (p) => `Skills: ${(p.skills || []).length}/8 · Lv.${p.level}/9`,
+      affix: "🪄 +3 Start Mana & +25% Elemental Spell DMG!"
+    },
+    // ===== ARMOR (2 choices: Cloak, Mythic Celestial Robe) =====
+    {
       id: "cloak",
       slot: "armor",
       name: "Starweave Cloak",
@@ -214,6 +422,22 @@
       crit: 0,
       armor: 1,
       affix: "+1 Max HP & +1 Armor Plate every battle!"
+    },
+    {
+      id: "robe_celestial",
+      slot: "armor",
+      name: "Celestial Archmage Robe",
+      rarity: "mythic",
+      cost: 300,
+      minLv: 8,
+      img: "assets/img/robe-celestial.webp",
+      atk: 6,
+      crit: 8,
+      armor: 2,
+      reqCheck: (p) => (p.titan_defeats || 0) >= 1 || (p.heroic_wins || 0) >= 2,
+      reqText: "Beat Chronos Titan OR 2 Heroic Wins",
+      reqProgress: (p) => `Titan: ${p.titan_defeats || 0}/1 · Heroic: ${p.heroic_wins || 0}/2`,
+      affix: "✨ +2 Max HP, +2 Armor & chills 1st Heavy Charge!"
     }
   ];
 
@@ -269,6 +493,17 @@
       streakUnlock: 7,
       img: "assets/img/pet-lynx.webp",
       desc: "7-Day Streak Reward (FREE) · +16 DMG & Crit Burst on 3× Combo!"
+    },
+    {
+      id: "wolf",
+      name: "Frost Pup",
+      cost: 0,
+      mythicUnlock: true,
+      reqCheck: (p) => (p.titan_defeats || 0) >= 1 || (p.mastered_keys || []).length >= 100 || (p.streak_days || 0) >= 14,
+      reqText: "Beat Titan / 100 Words / 14d Streak",
+      reqProgress: (p) => `Titan: ${p.titan_defeats || 0}/1 · Words: ${(p.mastered_keys || []).length}/100 · Streak: ${p.streak_days || 0}/14d`,
+      img: "assets/img/pet-wolf.webp",
+      desc: "Mythic Companion (FREE) · +20 Frost Bite DMG & chills Heavy Charge!"
     }
   ];
 
@@ -288,20 +523,28 @@
     { id: "grammar_lord", name: "Grammar Lord", img: "assets/img/trophy-grammar-lord.webp", desc: "Beat Stage 8 or 25 grammar Qs" }
   ];
 
-  /* ==================== 3-BRANCH 9-NODE MAGIC SKILL TREE ==================== */
+  /* ==================== 4-BRANCH 16-NODE SPELLBOOK & SKILL TREE ==================== */
   const SKILL_TREE = [
+    // Elemental Spells Branch (NEW!)
+    { id: "spell_fireball", branch: "magic", tier: 1, req: null, spCost: 1, icon: "🔥", img: "assets/img/skill-fireball.webp", name: "Fireball", active: true, isSpell: true, boltClass: "hero-ember", mana: 2, desc: "2 💧 Spell: 1.7× Fire DMG + 12 Burn DMG!" },
+    { id: "spell_frost_nova", branch: "magic", tier: 2, req: "spell_fireball", spCost: 1, icon: "❄️", img: "assets/img/skill-frost.webp", name: "Frost Nova", active: true, isSpell: true, boltClass: "hero-ice", mana: 2, desc: "2 💧 Spell: 1.4× Ice Blast + FREEZES (Stuns) enemy!" },
+    { id: "spell_tempest", branch: "magic", tier: 3, req: "spell_frost_nova", spCost: 1, icon: "⚡", img: "assets/img/skill-tempest.webp", name: "Tempest Chain", active: true, isSpell: true, boltClass: "hero-fire", mana: 3, desc: "3 💧 Spell: 2.1× Ward-Pierce Lightning + 5 ✦!" },
+    { id: "spell_meteor", branch: "magic", tier: 4, req: "spell_tempest", spCost: 2, mythic: true, icon: "☄️", img: "assets/img/skill-meteor.webp", name: "Meteor Starfall", active: true, isSpell: true, boltClass: "hero-meteor", mana: 5, reqCheck: (p) => p.level >= 7 || (p.boss_defeats || 0) >= 1, reqText: "Lv.7 or Beat Stage 8 Boss", desc: "5 💧 Ultimate (2 SP): 3.2× Pierce Starfall + Heal 1 HP!" },
     // Combat Branch
-    { id: "arcane_bolt", branch: "combat", tier: 1, req: null, icon: "⚡", img: "assets/img/skill-bolt.webp", name: "Arcane Bolt", active: true, mana: 1, desc: "1 💧: Next right answer deals +30% DMG!" },
-    { id: "chain_spark", branch: "combat", tier: 2, req: "arcane_bolt", icon: "🌩️", img: "assets/img/skill-spark.webp", name: "Chain Spark", active: false, mana: 0, desc: "Passive: Crit Lightning triggers at 2× Combo!" },
-    { id: "nova_rupture", branch: "combat", tier: 3, req: "chain_spark", icon: "💥", img: "assets/img/skill-nova.webp", name: "Nova Rupture", active: true, mana: 4, desc: "4 💧: Shatters Ward + 2.2× Nova Ultimate!" },
+    { id: "arcane_bolt", branch: "combat", tier: 1, req: null, spCost: 1, icon: "⚡", img: "assets/img/skill-bolt.webp", name: "Arcane Bolt", active: true, mana: 1, desc: "1 💧: Next right answer deals +30% DMG!" },
+    { id: "chain_spark", branch: "combat", tier: 2, req: "arcane_bolt", spCost: 1, icon: "🌩️", img: "assets/img/skill-spark.webp", name: "Chain Spark", active: false, mana: 0, desc: "Passive: Crit Lightning triggers at 2× Combo!" },
+    { id: "nova_rupture", branch: "combat", tier: 3, req: "chain_spark", spCost: 1, icon: "💥", img: "assets/img/skill-nova.webp", name: "Nova Rupture", active: true, mana: 4, desc: "4 💧: Shatters Ward + 2.2× Nova Ultimate!" },
+    { id: "mythic_blade", branch: "combat", tier: 4, req: "nova_rupture", spCost: 2, mythic: true, icon: "⚔️", img: "assets/img/skill-mythic-blade.webp", name: "Blade Sovereign", active: false, mana: 0, reqCheck: (p) => (p.battles_won || 0) >= 5, reqText: "Win 5 Battles", desc: "Passive (2 SP): Crits deal 1.85× DMG & grant +1 Mana!" },
     // Ward Branch
-    { id: "mana_shield", branch: "ward", tier: 1, req: null, icon: "🛡️", img: "assets/img/skill-shield.webp", name: "Mana Shield", active: true, mana: 2, desc: "2 💧: Gain +1 Armor Ward right now!" },
-    { id: "second_wind", branch: "ward", tier: 2, req: "mana_shield", icon: "🔥", img: "assets/img/skill-phoenix.webp", name: "Second Wind", active: false, mana: 0, desc: "Passive: 1× per battle, survive lethal blow at 1 HP!" },
-    { id: "elixir_mastery", branch: "ward", tier: 3, req: "second_wind", icon: "🧪", img: "assets/img/skill-elixir.webp", name: "Elixir Mastery", active: false, mana: 0, desc: "Passive: HP Elixir heals +2 HP & grants +1 Mana!" },
+    { id: "mana_shield", branch: "ward", tier: 1, req: null, spCost: 1, icon: "🛡️", img: "assets/img/skill-shield.webp", name: "Mana Shield", active: true, mana: 2, desc: "2 💧: Gain +1 Armor Ward right now!" },
+    { id: "second_wind", branch: "ward", tier: 2, req: "mana_shield", spCost: 1, icon: "🔥", img: "assets/img/skill-phoenix.webp", name: "Second Wind", active: false, mana: 0, desc: "Passive: 1× per battle, survive lethal blow at 1 HP!" },
+    { id: "elixir_mastery", branch: "ward", tier: 3, req: "second_wind", spCost: 1, icon: "🧪", img: "assets/img/skill-elixir.webp", name: "Elixir Mastery", active: false, mana: 0, desc: "Passive: HP Elixir heals +2 HP & grants +1 Mana!" },
+    { id: "mythic_aegis", branch: "ward", tier: 4, req: "elixir_mastery", spCost: 2, mythic: true, icon: "🌟", img: "assets/img/skill-mythic-aegis.webp", name: "Eternal Aegis", active: false, mana: 0, reqCheck: (p) => (p.boss_defeats || 0) >= 1, reqText: "Beat Stage 8 Void Boss", desc: "Passive (2 SP): Start with +2 Armor & reflect +25 DMG!" },
     // Scholar Branch
-    { id: "echo_sense", branch: "scholar", tier: 1, req: null, icon: "🎧", img: "assets/img/skill-echo.webp", name: "Echo Sense", active: false, mana: 0, desc: "Passive: +10% XP & slower audio highlights clues!" },
-    { id: "truth_sight", branch: "scholar", tier: 2, req: "echo_sense", icon: "🔮", img: "assets/img/skill-sight.webp", name: "Truth Sight", active: true, mana: 2, desc: "2 💧: Marks 1 trap tile red (or cuts 2 MCQ)!" },
-    { id: "leitner_bane", branch: "scholar", tier: 3, req: "truth_sight", icon: "🗡️", img: "assets/img/skill-bane.webp", name: "Leitner Bane", active: false, mana: 0, desc: "Passive: 2× Crit DMG + 50% XP on old mistakes!" }
+    { id: "echo_sense", branch: "scholar", tier: 1, req: null, spCost: 1, icon: "🎧", img: "assets/img/skill-echo.webp", name: "Echo Sense", active: false, mana: 0, desc: "Passive: +10% XP & slower audio highlights clues!" },
+    { id: "truth_sight", branch: "scholar", tier: 2, req: "echo_sense", spCost: 1, icon: "🔮", img: "assets/img/skill-sight.webp", name: "Truth Sight", active: true, mana: 2, desc: "2 💧: Marks 1 trap tile red (or cuts 2 MCQ)!" },
+    { id: "leitner_bane", branch: "scholar", tier: 3, req: "truth_sight", spCost: 1, icon: "🗡️", img: "assets/img/skill-bane.webp", name: "Leitner Bane", active: false, mana: 0, desc: "Passive: 2× Crit DMG + 50% XP on old mistakes!" },
+    { id: "mythic_scholar", branch: "scholar", tier: 4, req: "leitner_bane", spCost: 2, mythic: true, icon: "📖", img: "assets/img/skill-mythic-scholar.webp", name: "Grand Scholar", active: false, mana: 0, reqCheck: (p) => (p.mastered_keys || []).length >= 50, reqText: "Master 50 Words", desc: "Passive (2 SP): +35% XP, +25% Shards & 4× Combo +1 HP!" }
   ];
 
   /* ==================== STORYLINE & CAMPAIGN SEALS ==================== */
@@ -432,7 +675,9 @@
         cefr_start: "A2",
         diagnostic_done: false,
         diagnostic_scores: null,
-        stage_cleared: { track_a: 0, track_b: 0 },
+        stage_cleared: { track_a: 0, track_b: 0, track_p5: 0 },
+        p5_mode: "all",
+        category_stats: {},
         xp: 0,
         level: 1,
         shards: 0,
@@ -450,9 +695,12 @@
         boss_defeats: 0,
         titan_defeats: 0,
         heroic_wins: 0,
+        flawless_wins: 0,
         heroic_mode: false,
         graduated_count: 0,
         mastered_keys: [],
+        recent_q_ids: [],
+        last_battle_q_ids: [],
         trophies: [],
         unlocked_frames: ["bronze"],
         bestiary: {},
@@ -474,14 +722,22 @@
     if (!Array.isArray(p.skills)) p.skills = [];
     if (!Array.isArray(p.story_seen_acts)) p.story_seen_acts = [];
     if (!Array.isArray(p.mastered_keys)) p.mastered_keys = [];
+    if (!Array.isArray(p.recent_q_ids)) p.recent_q_ids = [];
+    if (!Array.isArray(p.last_battle_q_ids)) p.last_battle_q_ids = [];
     if (!Array.isArray(p.trophies)) p.trophies = [];
     if (!Array.isArray(p.unlocked_frames) || p.unlocked_frames.length === 0) p.unlocked_frames = ["bronze"];
     if (!p.stage_cleared || typeof p.stage_cleared !== "object") {
-      p.stage_cleared = { track_a: 0, track_b: 0 };
+      p.stage_cleared = { track_a: 0, track_b: 0, track_p5: 0 };
     } else {
-      p.stage_cleared = { track_a: p.stage_cleared.track_a || 0, track_b: p.stage_cleared.track_b || 0 };
+      p.stage_cleared = {
+        track_a: p.stage_cleared.track_a || 0,
+        track_b: p.stage_cleared.track_b || 0,
+        track_p5: p.stage_cleared.track_p5 || 0
+      };
     }
-    if (p.track !== "track_a" && p.track !== "track_b") p.track = "track_a";
+    if (p.track !== "track_a" && p.track !== "track_b" && p.track !== "track_p5") p.track = "track_a";
+    if (p.p5_mode !== "all" && p.p5_mode !== "usage" && p.p5_mode !== "reading") p.p5_mode = "all";
+    if (!p.category_stats || typeof p.category_stats !== "object") p.category_stats = {};
     if (!FRAME_CATALOG.some((f) => f.id === p.frame)) p.frame = "bronze";
     if (!p.slots || typeof p.slots !== "object") {
       p.slots = { ...base.profile.slots };
@@ -687,12 +943,14 @@
 
   /* ---------------- App State ---------------- */
   let save = loadSave();
-  let packs = { diagnostic: null, track_a: null, track_b: null };
+  let packs = { diagnostic: null, track_a: null, track_b: null, track_p5: null };
   let questionByKey = {};
+  let passageById = {};
   let packsLoadedPromise = null;
   let session = null;
   let pendingResult = null;
   let selectedSlot = "weapon";
+  let selectedSkillBranch = "magic";
   let cachedCount = 0;
   let essentialCount = 396;
   let swStateLabel = "Ready";
@@ -700,8 +958,86 @@
   let storyContinueCb = null;
 
   function getTrackStageCleared(p = save.profile) {
-    const tr = p.track === "track_b" ? "track_b" : "track_a";
+    const tr = normalizeTrackId(p.track);
     return (p.stage_cleared && p.stage_cleared[tr]) || 0;
+  }
+
+  function makeV2Ctx() {
+    return {
+      session,
+      escapeHtml,
+      shuffle,
+      playSfx,
+      resolveTurn,
+      showToast,
+      getPassageById: (id) => passageById[id] || null
+    };
+  }
+
+  function applyHeroGearVisuals(triggerFlash = false) {
+    const p = save.profile;
+    const slots = p.slots || {};
+    const equippedItems = Object.values(slots).map((id) => getGearById(id)).filter(Boolean);
+    const hasMythic = equippedItems.some((g) => g.rarity === "mythic");
+    let auraCls = "";
+    if (hasMythic) auraCls = "gear-aura-mythic";
+    else if (hasEquippedGear("wand_frost")) auraCls = "gear-aura-ice";
+    else if (hasEquippedGear("wand_ember") || hasEquippedGear("relic_phoenix")) auraCls = "gear-aura-fire";
+    else if (hasEquippedGear("grimoire_arcane") || hasEquippedGear("circlet") || hasEquippedGear("lantern")) auraCls = "gear-aura-arcane";
+
+    const auraClasses = ["gear-aura-fire", "gear-aura-ice", "gear-aura-arcane", "gear-aura-mythic"];
+    [document.querySelector(".paperdoll-hero-box"), document.querySelector(".avatar-stage"), $("hero-battle-wrap")].forEach((el) => {
+      if (!el) return;
+      el.classList.remove(...auraClasses);
+      if (auraCls) el.classList.add(auraCls);
+    });
+
+    const auraRing = $("paperdoll-aura-ring");
+    if (auraRing) {
+      auraRing.classList.remove(...auraClasses);
+      if (auraCls) auraRing.classList.add(auraCls);
+    }
+
+    const eqWeapon = getGearById(slots.weapon);
+    const floatW = $("paperdoll-float-weapon");
+    if (floatW) {
+      if (eqWeapon) {
+        floatW.src = eqWeapon.img;
+        floatW.alt = eqWeapon.name;
+        floatW.style.display = "block";
+      } else {
+        floatW.style.display = "none";
+      }
+    }
+
+    const eqOff = getGearById(slots.offhand);
+    const floatO = $("paperdoll-float-offhand");
+    if (floatO) {
+      if (eqOff) {
+        floatO.src = eqOff.img;
+        floatO.alt = eqOff.name;
+        floatO.style.display = "block";
+      } else {
+        floatO.style.display = "none";
+      }
+    }
+
+    const eqHead = getGearById(slots.head);
+    const crownFx = $("paperdoll-crown-fx");
+    if (crownFx) {
+      if (eqHead) {
+        crownFx.textContent = eqHead.id === "hat_archmage" ? "👑" : "💎";
+        crownFx.title = eqHead.name;
+        crownFx.style.display = "block";
+      } else {
+        crownFx.style.display = "none";
+      }
+    }
+
+    if (triggerFlash) {
+      const box = document.querySelector(".paperdoll-hero-box");
+      if (box) retriggerClass(box, "gear-swap-flash");
+    }
   }
 
   function getCurrentStageNum(p = save.profile) {
@@ -734,11 +1070,15 @@
     const p = save.profile;
     const newlyUnlocked = [];
 
-    // Streak pets (FREE unlocks!)
+    // Streak & Mythic pets (FREE unlocks!)
     PET_CATALOG.forEach((pet) => {
-      if (pet.streakUnlock && (p.streak_days || 0) >= pet.streakUnlock && !p.owned_pets.includes(pet.id)) {
+      if (p.owned_pets.includes(pet.id)) return;
+      if (pet.streakUnlock && (p.streak_days || 0) >= pet.streakUnlock) {
         p.owned_pets.push(pet.id);
         newlyUnlocked.push(`🐾 Companion Unlocked: ${pet.name}!`);
+      } else if (pet.mythicUnlock && pet.reqCheck && pet.reqCheck(p)) {
+        p.owned_pets.push(pet.id);
+        newlyUnlocked.push(`🌟 MYTHIC Companion Unlocked: ${pet.name}!`);
       }
     });
 
@@ -870,16 +1210,21 @@
   function getSkillById(id) { return SKILL_TREE.find((s) => s.id === id) || null; }
   function hasSkill(id) { return save.profile.skills.includes(id); }
   function hasEquippedGear(id) { return Object.values(save.profile.slots || {}).includes(id); }
+  function getEffectiveManaCost(sk) {
+    if (!sk || !sk.mana) return 0;
+    return hasEquippedGear("wand_elder") ? Math.max(1, sk.mana - 1) : sk.mana;
+  }
 
   function computeHeroStats() {
     const p = save.profile;
     const cls = CLASSES[p.class_id] || CLASSES.ranger;
     let atk = cls.baseAtk + (p.level - 1) * 2;
     let crit = cls.baseCrit;
-    let armor = cls.baseArmor;
+    let armor = cls.baseArmor + (hasSkill("mythic_aegis") ? 2 : 0);
     let maxHp = p.heroic_mode ? Math.max(3, cls.baseHp - 1) : cls.baseHp;
-    let shardPct = p.heroic_mode ? 50 : 0;
+    let shardPct = (p.heroic_mode ? 50 : 0) + (hasSkill("mythic_scholar") ? 25 : 0);
     let startMana = 0;
+    let maxMana = hasEquippedGear("amulet_infinity") ? 6 : 5;
 
     Object.values(p.slots || {}).forEach((gid) => {
       const g = getGearById(gid);
@@ -889,11 +1234,17 @@
       crit += g.crit + (rank >= 2 ? 5 : 0);
       armor += g.armor;
       if (gid === "amulet") shardPct += 25;
+      if (gid === "amulet_infinity") shardPct += 50;
       if (gid === "circlet") startMana += 2;
+      if (gid === "hat_archmage") startMana += 3;
+      if (gid === "wand_elder") startMana += 2;
+      if (gid === "wand_frost") startMana += 1;
+      if (gid === "grimoire_arcane") startMana += 1;
       if (gid === "cloak") maxHp += 1;
+      if (gid === "robe_celestial") maxHp += 2;
     });
 
-    return { cls, atk, crit: Math.min(75, crit), armor, maxHp, shardPct, startMana };
+    return { cls, atk, crit: Math.min(80, crit), armor, maxHp, shardPct, startMana, maxMana };
   }
 
   function switchScreen(name) {
@@ -1019,6 +1370,18 @@
     $("btn-mode-normal").className = "mode-pill" + (!p.heroic_mode ? " active-normal" : "");
     $("btn-mode-heroic").className = "mode-pill" + (p.heroic_mode ? " active-heroic" : "");
 
+    const p5Row = $("p5-mode-row");
+    if (p5Row) {
+      const isP5 = p.track === "track_p5";
+      p5Row.style.display = isP5 ? "flex" : "none";
+      if (isP5) {
+        const curP5Mode = p.p5_mode || "all";
+        p5Row.querySelectorAll(".p5-mode-btn[data-p5mode]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.p5mode === curP5Mode);
+        });
+      }
+    }
+
     // World Map & Sorting Gate Strip + Dynamic Primary CTA
     const trMeta = TRACK_META[p.track] || TRACK_META.track_a;
     const cleared = getTrackStageCleared(p);
@@ -1045,7 +1408,7 @@
     $("forge-count-badge").textContent = dueCount === 1 ? "1 word waiting" : `${dueCount} words waiting`;
 
     const sp = p.skill_points || 0;
-    const buyable = GEAR_CATALOG.filter((g) => !p.owned_gear.includes(g.id) && p.level >= g.minLv && p.shards >= g.cost).length;
+    const buyable = GEAR_CATALOG.filter((g) => !p.owned_gear.includes(g.id) && p.level >= g.minLv && (!g.reqCheck || g.reqCheck(p)) && p.shards >= g.cost).length;
     $("armory-sub-badge").textContent = sp > 0
       ? `✨ ${sp} Skill Pt ready!`
       : buyable > 0
@@ -1053,6 +1416,7 @@
         : `${p.trophies.length}/7 Trophies · Gear`;
 
     renderDailyQuests();
+    applyHeroGearVisuals(false);
   }
 
   function updateOfflineBadge(text, stateClass) {
@@ -1113,13 +1477,19 @@
 
       let rarityCls = "";
       if (eqGear) {
-        rarityCls = rank >= 3 ? "rarity-legendary" : rank >= 2 ? "rarity-rare" : `rarity-${eqGear.rarity}`;
+        rarityCls = eqGear.rarity === "mythic"
+          ? "rarity-mythic"
+          : rank >= 3
+            ? "rarity-legendary"
+            : rank >= 2
+              ? "rarity-rare"
+              : `rarity-${eqGear.rarity}`;
       }
       btn.className = `equip-slot ${rarityCls}${selectedSlot === slotKey ? " selected-slot" : ""}${locked ? " locked-slot" : ""}`;
 
       if (eqGear) {
         btn.innerHTML = `
-          <img class="spotlight-art" src="${eqGear.img}" alt="${escapeHtml(eqGear.name)}">
+          <img class="gear-pet-art" src="${eqGear.img}" alt="${escapeHtml(eqGear.name)}">
           ${rank > 0 ? `<span class="slot-rank-badge">+${rank}</span>` : ""}
           <span class="slot-tag">${escapeHtml(meta.label)}</span>
         `;
@@ -1136,9 +1506,10 @@
       <div class="stat-chip"><strong>⚔️ ${stats.atk}</strong><small>Attack</small></div>
       <div class="stat-chip"><strong>🛡️ ${stats.armor}</strong><small>Armor</small></div>
       <div class="stat-chip"><strong>🎯 ${stats.crit}%</strong><small>Crit</small></div>
-      <div class="stat-chip"><strong>✦ +${stats.shardPct}%</strong><small>Shards</small></div>
+      <div class="stat-chip"><strong>💧 ${stats.maxMana}</strong><small>Max Mana</small></div>
     `;
 
+    applyHeroGearVisuals(false);
     renderSlotInspector();
     renderSkillTree();
     renderChronicle();
@@ -1150,25 +1521,28 @@
     list.innerHTML = "";
 
     if (selectedSlot === "pet") {
-      $("inspector-title").textContent = "🐉 Companion Pedestal";
-      $("inspector-tip").textContent = "Assists on 3× Combo!";
+      $("inspector-title").textContent = "🐉 Companion Pedestal (8)";
+      $("inspector-tip").textContent = "Assists on Combo!";
       PET_CATALOG.forEach((pet) => {
         const owned = p.owned_pets.includes(pet.id);
         const equipped = p.equipped_pet === pet.id;
-        const isSpecial = !!pet.bossUnlock || !!pet.streakUnlock;
+        const isSpecial = !!pet.bossUnlock || !!pet.streakUnlock || !!pet.mythicUnlock;
         const canBuy = !owned && !isSpecial && p.shards >= pet.cost;
         const lockedLabel = pet.bossUnlock
           ? "Stage 8 Boss"
           : pet.streakUnlock
             ? `${pet.streakUnlock}d Streak`
-            : `Hatch ${pet.cost}✦`;
+            : pet.mythicUnlock
+              ? "Mythic Goal"
+              : `Hatch ${pet.cost}✦`;
         const row = document.createElement("div");
         row.className = "forge-item-row" + (equipped ? " equipped" : "");
         row.innerHTML = `
-          <img class="spotlight-art" src="${pet.img}" alt="${escapeHtml(pet.name)}">
+          <img class="gear-pet-art" src="${pet.img}" alt="${escapeHtml(pet.name)}">
           <div class="forge-item-copy">
-            <strong>${escapeHtml(pet.name)}</strong>
+            <strong>${escapeHtml(pet.name)}${pet.mythicUnlock ? ` <span class="rarity-pill mythic">Mythic</span>` : ""}</strong>
             <span class="affix">${escapeHtml(pet.desc)}</span>
+            ${!owned && pet.mythicUnlock && pet.reqProgress ? `<span class="req-note">🔒 ${escapeHtml(pet.reqText)} · ${escapeHtml(pet.reqProgress(p))}</span>` : ""}
           </div>
           <div class="forge-actions">
             <button type="button" class="loot-action-btn ${equipped ? "equipped" : owned ? "equip" : canBuy ? "" : "locked-btn"}">
@@ -1181,6 +1555,7 @@
           else if (owned) { p.equipped_pet = pet.id; playSfx("heal"); showToast(`${pet.name} joined you!`); }
           else if (pet.bossUnlock) { showToast("Defeat Stage 8 Boss (The Void Archivist) to hatch FREE!"); return; }
           else if (pet.streakUnlock) { showToast(`Reach a ${pet.streakUnlock}-day streak to unlock ${pet.name} FREE!`); return; }
+          else if (pet.mythicUnlock) { showToast(`Unlock: ${pet.reqText}`); return; }
           else if (p.shards >= pet.cost) {
             p.shards -= pet.cost;
             p.owned_pets.push(pet.id);
@@ -1202,30 +1577,41 @@
     }
 
     const meta = SLOT_META[selectedSlot];
-    $("inspector-title").textContent = `${meta.label} Slot · Master Torin's Forge`;
+    const items = GEAR_CATALOG.filter((g) => g.slot === selectedSlot);
+    $("inspector-title").textContent = `${meta.label} Slot (${items.length}) · Master Torin's Forge`;
     $("inspector-tip").textContent = p.level < meta.minLv ? `Unlocks at Lv.${meta.minLv}` : "Buy · Equip · Temper (+3)";
 
-    const items = GEAR_CATALOG.filter((g) => g.slot === selectedSlot);
     items.forEach((g) => {
       const owned = p.owned_gear.includes(g.id);
       const equipped = p.slots[selectedSlot] === g.id;
       const rank = p.gear_ranks[g.id] || 0;
-      const temperCost = [30, 50, 75][rank] || 0;
+      const temperCost = g.rarity === "mythic" ? ([50, 80, 120][rank] || 0) : ([30, 50, 75][rank] || 0);
       const lvOk = p.level >= g.minLv;
-      const canBuy = !owned && lvOk && p.shards >= g.cost;
+      const reqOk = !g.reqCheck || g.reqCheck(p);
+      const canBuy = !owned && lvOk && reqOk && p.shards >= g.cost;
+      const primaryLabel = equipped
+        ? "Equipped ✓"
+        : owned
+          ? "Equip"
+          : !lvOk
+            ? `🔒 Lv.${g.minLv}`
+            : !reqOk
+              ? "🔒 Locked"
+              : `Buy ${g.cost}✦`;
 
       const row = document.createElement("div");
       row.className = "forge-item-row" + (equipped ? " equipped" : "");
       row.innerHTML = `
-        <img class="spotlight-art" src="${g.img}" alt="${escapeHtml(g.name)}">
+        <img class="gear-pet-art" src="${g.img}" alt="${escapeHtml(g.name)}">
         <div class="forge-item-copy">
-          <strong>${escapeHtml(g.name)}${rank > 0 ? ` +${rank}` : ""}</strong>
+          <strong>${escapeHtml(g.name)}${rank > 0 ? ` +${rank}` : ""} <span class="rarity-pill ${g.rarity}">${g.rarity}</span></strong>
           <span class="affix">${escapeHtml(g.affix)}</span>
           <span class="sub-stat">ATK +${g.atk + rank * 3} · CRIT +${g.crit + (rank >= 2 ? 5 : 0)}%${g.armor ? ` · ARMOR +${g.armor}` : ""}</span>
+          ${!owned && (!lvOk || !reqOk) ? `<span class="req-note">🔒 ${!lvOk ? `Reach Lv.${g.minLv}` : ""}${!lvOk && !reqOk ? " · " : ""}${!reqOk ? `${escapeHtml(g.reqText)}${g.reqProgress ? ` (${escapeHtml(g.reqProgress(p))})` : ""}` : ""}</span>` : ""}
         </div>
         <div class="forge-actions">
           <button type="button" class="js-primary loot-action-btn ${equipped ? "equipped" : owned ? "equip" : canBuy ? "" : "locked-btn"}">
-            ${equipped ? "Equipped ✓" : owned ? "Equip" : !lvOk ? `🔒 Lv.${g.minLv}` : `Buy ${g.cost}✦`}
+            ${primaryLabel}
           </button>
           ${owned && rank < 3 ? `<button type="button" class="js-temper loot-action-btn temper">Temper +${rank + 1} (${temperCost}✦)</button>` : ""}
         </div>
@@ -1243,12 +1629,16 @@
           playSfx("miss");
           showToast(`Reach Level ${g.minLv} to unlock ${g.name}!`);
           return;
+        } else if (!reqOk) {
+          playSfx("miss");
+          showToast(`Unlock requirement: ${g.reqText}`);
+          return;
         } else if (p.shards >= g.cost) {
           p.shards -= g.cost;
           p.owned_gear.push(g.id);
           p.slots[selectedSlot] = g.id;
           playSfx("chest");
-          showToast(`Forged & equipped ${g.name}!`);
+          showToast(`${g.rarity === "mythic" ? "🌟 MYTHIC FORGED: " : "Forged & equipped "}${g.name}!`);
         } else {
           playSfx("miss");
           showToast(`Need ${g.cost - p.shards} more Star Shards!`);
@@ -1256,6 +1646,7 @@
         }
         persistSave(save);
         renderHeroSheet();
+        applyHeroGearVisuals(true);
         renderHome();
       });
 
@@ -1273,6 +1664,7 @@
           showToast(`🔥 Tempered ${g.name} to +${rank + 1}!`);
           persistSave(save);
           renderHeroSheet();
+          applyHeroGearVisuals(true);
           renderHome();
         });
       }
@@ -1289,61 +1681,98 @@
     $("btn-respec-skills").textContent = respecCost === 0 ? "Respec (Free)" : `Respec (${respecCost}✦)`;
 
     const grid = $("skill-tree-grid");
+    grid.className = "";
     grid.innerHTML = "";
 
     const branches = [
-      { key: "combat", title: "⚡ Combat", cls: "combat" },
+      { key: "magic", title: "🪄 Spells", cls: "magic" },
+      { key: "combat", title: "⚔️ Combat", cls: "combat" },
       { key: "ward", title: "🛡️ Ward", cls: "ward" },
       { key: "scholar", title: "🔮 Scholar", cls: "scholar" }
     ];
 
+    const tabs = document.createElement("div");
+    tabs.className = "skill-branch-tabs";
     branches.forEach((br) => {
-      const col = document.createElement("div");
-      col.className = "skill-branch";
-      col.innerHTML = `<div class="branch-title ${br.cls}">${br.title}</div>`;
-
-      SKILL_TREE.filter((s) => s.branch === br.key).forEach((skill) => {
-        const learned = p.skills.includes(skill.id);
-        const reqMet = !skill.req || p.skills.includes(skill.req);
-        const canLearn = !learned && reqMet && sp > 0;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "skill-node" + (learned ? " learned" : canLearn ? " unlockable" : "");
-        btn.innerHTML = `
-          <div class="skill-orb"><img src="${skill.img}" alt="${escapeHtml(skill.name)}"></div>
-          <strong>${escapeHtml(skill.name)}</strong>
-          <small>${escapeHtml(skill.desc)}</small>
-          <span class="node-badge">${learned ? "Learned ✓" : canLearn ? "Learn (1 SP)" : reqMet ? "Need 1 SP" : "🔒 Tier " + skill.tier}</span>
-        `;
-        btn.addEventListener("click", () => {
-          if (learned) {
-            showToast(`${skill.name} already mastered!`);
-            return;
-          }
-          if (!reqMet) {
-            playSfx("miss");
-            showToast("Learn the skill directly above first!");
-            return;
-          }
-          if (sp <= 0) {
-            playSfx("miss");
-            showToast("Level up from English battles to earn more Skill Points!");
-            return;
-          }
-          p.skill_points -= 1;
-          p.skills.push(skill.id);
-          persistSave(save);
-          playSfx("skill");
-          showToast(`✨ Learned ${skill.name}!`);
-          renderHeroSheet();
-          renderHome();
-        });
-        col.appendChild(btn);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `skill-branch-tab ${br.cls}` + (selectedSkillBranch === br.key ? " active" : "");
+      btn.textContent = br.title;
+      btn.addEventListener("click", () => {
+        playSfx("tap");
+        selectedSkillBranch = br.key;
+        renderSkillTree();
       });
-
-      grid.appendChild(col);
+      tabs.appendChild(btn);
     });
+    grid.appendChild(tabs);
+
+    const track = document.createElement("div");
+    track.className = "skill-branch-track";
+    SKILL_TREE.filter((s) => s.branch === selectedSkillBranch).forEach((skill) => {
+      const spCost = skill.spCost || 1;
+      const learned = p.skills.includes(skill.id);
+      const reqMet = !skill.req || p.skills.includes(skill.req);
+      const extraMet = !skill.reqCheck || skill.reqCheck(p);
+      const canLearn = !learned && reqMet && extraMet && sp >= spCost;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "skill-node"
+        + (skill.mythic ? " mythic-node" : "")
+        + (learned ? " learned" : canLearn ? " unlockable" : "");
+
+      const badgeText = learned
+        ? "Learned ✓"
+        : canLearn
+          ? `Learn (${spCost} SP)`
+          : !reqMet
+            ? `🔒 Tier ${skill.tier}`
+            : !extraMet
+              ? "🔒 Challenge"
+              : `Need ${spCost} SP`;
+
+      btn.innerHTML = `
+        <div class="skill-orb"><img src="${skill.img}" alt="${escapeHtml(skill.name)}"></div>
+        <div class="skill-node-copy">
+          <strong>T${skill.tier} · ${escapeHtml(skill.name)}${skill.mythic ? ` <span class="rarity-pill mythic">Mythic</span>` : ""}</strong>
+          <small>${escapeHtml(skill.desc)}</small>
+          ${!learned && !extraMet && skill.reqText ? `<span class="req-note">🔒 Unlock: ${escapeHtml(skill.reqText)}</span>` : ""}
+        </div>
+        <span class="node-badge">${badgeText}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (learned) {
+          showToast(`${skill.name} already mastered!`);
+          return;
+        }
+        if (!reqMet) {
+          playSfx("miss");
+          showToast("Learn the skill directly above first!");
+          return;
+        }
+        if (!extraMet) {
+          playSfx("miss");
+          showToast(`Unlock requirement: ${skill.reqText}`);
+          return;
+        }
+        if (sp < spCost) {
+          playSfx("miss");
+          showToast(`Need ${spCost} SP — level up from English battles!`);
+          return;
+        }
+        p.skill_points -= spCost;
+        p.skills.push(skill.id);
+        persistSave(save);
+        playSfx("skill");
+        showToast(`${skill.mythic ? "🌟 MYTHIC LEARNED: " : "✨ Learned "}${skill.name}!`);
+        renderHeroSheet();
+        renderHome();
+      });
+      track.appendChild(btn);
+    });
+
+    grid.appendChild(track);
   }
 
   function renderChronicle() {
@@ -1450,7 +1879,8 @@
     const rankInfo = getRankInfo(p);
 
     $("map-track-label").textContent = `${trMeta.name} (${trMeta.range})`;
-    $("map-progress-label").textContent = `${cleared} / 10 Stages Cleared · 120 Approved Quests`;
+    const trQuestCount = (packs[p.track] && Array.isArray(packs[p.track].questions) && packs[p.track].questions.length) || trMeta.defaultCount || 120;
+    $("map-progress-label").textContent = `${cleared} / 10 Stages Cleared · ${trQuestCount} Approved Quests`;
     $("map-rank-img").src = rankInfo.img;
 
     const container = $("world-map-stages");
@@ -1536,7 +1966,7 @@
 
   /* ---------------- Multi-Pack Loader & Session Construction (260 Approved Qs) ---------------- */
   async function loadAllPacks() {
-    if (packs.diagnostic && packs.track_a && packs.track_b) return packs;
+    if (packs.diagnostic && packs.track_a && packs.track_b && packs.track_p5) return packs;
     if (packsLoadedPromise) return packsLoadedPromise;
     packsLoadedPromise = (async () => {
       const keys = Object.keys(PACK_URLS);
@@ -1547,6 +1977,9 @@
           if (!resp.ok) throw new Error(`Failed to load ${PACK_URLS[k]}`);
           const data = await resp.json();
           packs[k] = data;
+          (data.passages || []).forEach((ps) => {
+            if (ps && ps.passage_id) passageById[ps.passage_id] = ps;
+          });
           (data.questions || []).forEach((q) => {
             questionByKey[q.leitner_key] = { ...q, _packId: data.pack_id };
           });
@@ -1560,6 +1993,18 @@
       packsLoadedPromise = null;
       throw err;
     }
+  }
+
+  function interleaveMechanics(qs) {
+    const remaining = qs.slice();
+    const out = [];
+    while (remaining.length > 0) {
+      const prevMech = out.length > 0 ? out[out.length - 1].mechanic : null;
+      let pickIdx = remaining.findIndex((q) => q.mechanic !== prevMech);
+      if (pickIdx === -1) pickIdx = 0;
+      out.push(remaining.splice(pickIdx, 1)[0]);
+    }
+    return out;
   }
 
   function buildSessionQueue(mode, stageNum = 1) {
@@ -1584,57 +2029,199 @@
       return sortedDue.map((k) => ({ ...questionByKey[k], isWeaknessBreak: true }));
     }
 
-    // Campaign Stage Mode (10 Questions: 20-30% Cross-Pack Leitner Weakness Break + Stage Tier Qs)
-    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    // Campaign Stage Mode (10 Questions: Leitner 1-battle cooldown max 2 + unseen/non-recent anti-repeat + mechanic interleaving)
+    const activeTrack = normalizeTrackId(save.profile.track);
     const trackPack = packs[activeTrack];
     const allTrackQs = (trackPack.questions || []).map((q) => ({ ...q, isWeaknessBreak: false }));
     const masteredSet = new Set(save.profile.mastered_keys || []);
+    const recentIds = Array.isArray(save.profile.recent_q_ids) ? save.profile.recent_q_ids : [];
+    const recentSet = new Set(recentIds);
+    const lastBattleSet = new Set(Array.isArray(save.profile.last_battle_q_ids) ? save.profile.last_battle_q_ids : []);
     const stageDef = CAMPAIGN_STAGES[stageNum - 1] || CAMPAIGN_STAGES[0];
     const targetSize = 10;
 
-    // 1. Pull up to 3 due Leitner items across ALL 260 questions (20-30% re-injection)
+    function shuffleByDistance(items) {
+      const grouped = new Map();
+      for (const q of items) {
+        const d = Math.abs(q.level_tier - stageDef.tier);
+        if (!grouped.has(d)) grouped.set(d, []);
+        grouped.get(d).push(q);
+      }
+      const result = [];
+      for (const d of Array.from(grouped.keys()).sort((a, b) => a - b)) {
+        result.push(...shuffle(grouped.get(d)));
+      }
+      return result;
+    }
+
+    // 1. Pull up to 2 due Leitner items (respecting P.5 mode filter) with a 1-battle cooldown
+    const p5Mode = activeTrack === "track_p5" ? (save.profile.p5_mode || "all") : "all";
     const dueSorted = poolKeys
-      .filter((k) => !!questionByKey[k])
+      .filter((k) => {
+        const q = questionByKey[k];
+        if (!q || lastBattleSet.has(q.id)) return false;
+        if (activeTrack === "track_p5") {
+          if (p5Mode === "usage" && q.domain === "reading") return false;
+          if (p5Mode === "reading" && q.domain !== "reading") return false;
+        }
+        return true;
+      })
       .sort((ka, kb) => {
         const a = save.leitner_pool[ka];
         const b = save.leitner_pool[kb];
         return a.box - b.box || b.misses - a.misses;
       });
-    const weaknessQs = dueSorted.slice(0, 3).map((k) => ({ ...questionByKey[k], isWeaknessBreak: true }));
+    const weaknessQs = dueSorted.slice(0, 2).map((k) => ({ ...questionByKey[k], isWeaknessBreak: true }));
     const usedKeys = new Set(weaknessQs.map((q) => q.leitner_key));
-
-    // 2. Pull primary stage tier questions (prefer unmastered first, save boss_eligible for finale)
-    const tierPrimary = allTrackQs.filter((q) => q.level_tier === stageDef.tier && !usedKeys.has(q.leitner_key));
-    const unmastered = shuffle(tierPrimary.filter((q) => !masteredSet.has(q.leitner_key)));
-    const mastered = shuffle(tierPrimary.filter((q) => masteredSet.has(q.leitner_key)));
-    const orderedPrimary = [...unmastered, ...mastered];
-
     const selected = [...weaknessQs];
-    for (const q of orderedPrimary) {
-      if (selected.length >= targetSize) break;
-      selected.push(q);
-      usedKeys.add(q.leitner_key);
+
+    if (activeTrack === "track_p5") {
+      const usagePool = allTrackQs.filter((q) => q.domain !== "reading");
+      const readingPool = allTrackQs.filter((q) => q.domain === "reading");
+
+      const pickFrom = (pool, count) => {
+        const picked = [];
+        const push = (list) => {
+          for (const q of list) {
+            if (picked.length >= count) break;
+            if (usedKeys.has(q.leitner_key)) continue;
+            picked.push(q);
+            usedKeys.add(q.leitner_key);
+          }
+        };
+        push(shuffle(pool.filter((q) => q.level_tier === stageDef.tier && !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+        push(shuffle(pool.filter((q) => Math.abs(q.level_tier - stageDef.tier) === 1 && !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+        push(shuffleByDistance(pool.filter((q) => !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+        push(shuffleByDistance(pool.filter((q) => !recentSet.has(q.id))));
+        const lru = pool
+          .filter((q) => !usedKeys.has(q.leitner_key))
+          .sort((a, b) => {
+            const ia = recentIds.indexOf(a.id);
+            const ib = recentIds.indexOf(b.id);
+            if (ia !== ib) return ia - ib;
+            return Math.abs(a.level_tier - stageDef.tier) - Math.abs(b.level_tier - stageDef.tier);
+          });
+        push(lru);
+        return picked;
+      };
+
+      const groupByPassage = (qs) => {
+        const order = [];
+        const map = new Map();
+        qs.forEach((q) => {
+          const pid = q.passage_id || "__none__";
+          if (!map.has(pid)) {
+            map.set(pid, []);
+            order.push(pid);
+          }
+          map.get(pid).push(q);
+        });
+        const out = [];
+        order.forEach((pid) => out.push(...map.get(pid)));
+        return out;
+      };
+
+      const pickReadingGrouped = (count) => {
+        const picked = [];
+        if (count <= 0) return picked;
+        const byPass = new Map();
+        readingPool.forEach((q) => {
+          const pid = q.passage_id || "__none__";
+          if (!byPass.has(pid)) byPass.set(pid, []);
+          byPass.get(pid).push(q);
+        });
+        const passTier = (pid) => Math.min(...byPass.get(pid).map((q) => q.level_tier));
+        const passIds = shuffle(Array.from(byPass.keys()));
+        passIds.sort((pa, pb) => {
+          const freshA = byPass.get(pa).filter((q) => !usedKeys.has(q.leitner_key) && !recentSet.has(q.id)).length;
+          const freshB = byPass.get(pb).filter((q) => !usedKeys.has(q.leitner_key) && !recentSet.has(q.id)).length;
+          const hasFreshA = freshA > 0 ? 0 : 1;
+          const hasFreshB = freshB > 0 ? 0 : 1;
+          if (hasFreshA !== hasFreshB) return hasFreshA - hasFreshB;
+          const distA = Math.abs(passTier(pa) - stageDef.tier);
+          const distB = Math.abs(passTier(pb) - stageDef.tier);
+          if (distA !== distB) return distA - distB;
+          return freshB - freshA;
+        });
+        for (const pass of [0, 1, 2]) {
+          for (const pid of passIds) {
+            if (picked.length >= count) break;
+            const grp = byPass.get(pid);
+            const filtered = grp.filter((q) => {
+              if (usedKeys.has(q.leitner_key)) return false;
+              if (pass === 0) return !masteredSet.has(q.leitner_key) && !recentSet.has(q.id);
+              if (pass === 1) return !recentSet.has(q.id);
+              return true;
+            });
+            for (const q of shuffle(filtered)) {
+              if (picked.length >= count) break;
+              picked.push(q);
+              usedKeys.add(q.leitner_key);
+            }
+          }
+        }
+        return groupByPassage(picked);
+      };
+
+      const rem = Math.max(0, targetSize - selected.length);
+      if (p5Mode === "usage") {
+        return interleaveMechanics([...selected, ...pickFrom(usagePool, rem)]);
+      }
+      if (p5Mode === "reading") {
+        return groupByPassage([...selected, ...pickReadingGrouped(rem)]);
+      }
+      // Mix mode: target 5 Usage + 5 Reading (accounting for Leitner items & backfilling any deficit)
+      const lwUsage = selected.filter((q) => q.domain !== "reading");
+      const lwRead = selected.filter((q) => q.domain === "reading");
+      const usageTarget = Math.max(0, 5 - lwUsage.length);
+      const readingTarget = Math.max(0, targetSize - lwUsage.length - usageTarget - lwRead.length);
+      const uPicked = pickFrom(usagePool, usageTarget);
+      const rPicked = pickReadingGrouped(readingTarget);
+      const deficit = Math.max(0, targetSize - (lwUsage.length + uPicked.length + lwRead.length + rPicked.length));
+      if (deficit > 0) {
+        uPicked.push(...pickFrom(usagePool, deficit));
+        const remDef = Math.max(0, targetSize - (lwUsage.length + uPicked.length + lwRead.length + rPicked.length));
+        if (remDef > 0) rPicked.push(...pickReadingGrouped(remDef));
+      }
+      return [...interleaveMechanics([...lwUsage, ...uPicked]), ...groupByPassage([...lwRead, ...rPicked])];
     }
 
-    // 3. Top up from adjacent tiers if stage tier has <10 items (e.g. Stage 9/10 boss gauntlets)
-    if (selected.length < targetSize) {
-      const adj = shuffle(
-        allTrackQs.filter((q) => !usedKeys.has(q.leitner_key) && Math.abs(q.level_tier - stageDef.tier) <= 2)
-      ).sort((a, b) => {
-        if (stageDef.isBoss) return (b.boss_eligible ? 1 : 0) - (a.boss_eligible ? 1 : 0);
-        return Math.abs(a.level_tier - stageDef.tier) - Math.abs(b.level_tier - stageDef.tier);
-      });
-      for (const q of adj) {
+    function addFromPool(candidates) {
+      for (const q of candidates) {
         if (selected.length >= targetSize) break;
+        if (usedKeys.has(q.leitner_key)) continue;
         selected.push(q);
         usedKeys.add(q.leitner_key);
       }
     }
 
-    // Put boss-eligible questions near the climax (turns 8-10)
+    // Priority 1: Same tier, unmastered & not recently seen
+    addFromPool(shuffle(allTrackQs.filter((q) => q.level_tier === stageDef.tier && !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+    // Priority 2: Distance 1 adjacent tier, unmastered & not recently seen
+    addFromPool(shuffle(allTrackQs.filter((q) => Math.abs(q.level_tier - stageDef.tier) === 1 && !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+    // Priority 3: Distance <=2 adjacent tier, unmastered & not recently seen
+    addFromPool(shuffle(allTrackQs.filter((q) => Math.abs(q.level_tier - stageDef.tier) <= 2 && !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+    // Priority 4: Any remaining track question, unmastered & not recently seen (closest tier first)
+    addFromPool(shuffleByDistance(allTrackQs.filter((q) => !masteredSet.has(q.leitner_key) && !recentSet.has(q.id))));
+    // Priority 5: Any remaining track question not recently seen (closest tier first)
+    addFromPool(shuffleByDistance(allTrackQs.filter((q) => !recentSet.has(q.id))));
+    // Priority 6: Final fallback — least recently seen first
+    if (selected.length < targetSize) {
+      const lru = allTrackQs
+        .filter((q) => !usedKeys.has(q.leitner_key))
+        .sort((a, b) => {
+          const ia = recentIds.indexOf(a.id);
+          const ib = recentIds.indexOf(b.id);
+          if (ia !== ib) return ia - ib;
+          return Math.abs(a.level_tier - stageDef.tier) - Math.abs(b.level_tier - stageDef.tier);
+        });
+      addFromPool(lru);
+    }
+
+    // Put up to 2 boss-eligible questions near the climax (turns 9-10) and interleave mechanics on turns 1-8
     const bossPart = selected.filter((q) => q.boss_eligible).slice(-2);
     const bossIds = new Set(bossPart.map((q) => q.id));
-    const rest = selected.filter((q) => !bossIds.has(q.id));
+    const rest = interleaveMechanics(selected.filter((q) => !bossIds.has(q.id)));
     return [...rest, ...bossPart];
   }
 
@@ -1674,7 +2261,7 @@
       waveHpMap[w.id] = { hp: maxHp, maxHp, turnCount: 0, slain: false };
     });
 
-    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    const activeTrack = normalizeTrackId(save.profile.track);
     const packIdLabel = mode === "diagnostic"
       ? "v1-diagnostic"
       : mode === "forge"
@@ -1694,8 +2281,8 @@
       hp: mode === "diagnostic" ? 5 : stats.maxHp,
       maxHp: mode === "diagnostic" ? 5 : stats.maxHp,
       armor: stats.armor,
-      mana: Math.min(5, stats.startMana),
-      maxMana: 5,
+      mana: Math.min(stats.maxMana, stats.startMana),
+      maxMana: stats.maxMana,
       correct: 0,
       combo: 0,
       bestCombo: 0,
@@ -1708,6 +2295,9 @@
       bossDefeatedThisRun: false,
       titanDefeatedThisRun: false,
       secondWindUsed: false,
+      phoenixOrbUsed: false,
+      frostChillUsed: false,
+      frostChillNext: false,
       waveHpMap,
       currentIntent: "strike",
       enemyStunned: false,
@@ -1718,8 +2308,11 @@
         potion: 1
       },
       prismUsedThisTurn: false,
+      playedIds: [],
       selectedTileIndices: [],
-      shuffledTiles: []
+      shuffledTiles: [],
+      lastPassageId: null,
+      typedBonusCrit: false
     };
 
     $("hero-battle-avatar").src = stats.cls.img;
@@ -1736,6 +2329,7 @@
       petSlot.classList.remove("visible");
     }
 
+    applyHeroGearVisuals(false);
     switchScreen("battle");
     renderTurn();
   }
@@ -1793,9 +2387,11 @@
   }
 
   function renderMana() {
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 6; i++) {
       const pip = $(`mp-${i}`);
-      if (pip) pip.classList.toggle("lit", session.mana >= i);
+      if (!pip) continue;
+      if (i === 6) pip.style.display = session.maxMana >= 6 ? "inline-block" : "none";
+      pip.classList.toggle("lit", session.mana >= i);
     }
     renderSkillCastBar();
   }
@@ -1811,26 +2407,28 @@
     SKILL_TREE.filter((s) => s.active && hasSkill(s.id)).forEach((s) => activeButtons.push(s));
 
     activeButtons.forEach((sk) => {
+      const effMana = getEffectiveManaCost(sk);
       const isArmed = session.armedSkill === sk.id;
-      const canUse = !session.answered && session.mana >= sk.mana && !isArmed;
+      const canUse = !session.answered && session.mana >= effMana && !isArmed;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cast-skill-btn" + (isArmed ? " armed" : "");
+      btn.className = "cast-skill-btn" + (sk.isSpell ? " spell-btn" : "") + (isArmed ? " armed" : "");
       btn.disabled = !canUse && !isArmed;
       btn.title = sk.desc;
-      btn.innerHTML = `${sk.img ? `<img src="${sk.img}" alt="">` : `<span>${sk.icon}</span>`}<span>${escapeHtml(sk.name)}</span><span>(${sk.mana}💧)</span>`;
+      btn.innerHTML = `${sk.img ? `<img src="${sk.img}" alt="">` : `<span>${sk.icon}</span>`}<span>${escapeHtml(sk.name)}</span><span>(${effMana}💧)</span>`;
       btn.addEventListener("click", () => activateBattleSkill(sk));
       bar.appendChild(btn);
     });
   }
 
   function activateBattleSkill(sk) {
-    if (!session || session.answered || session.mana < sk.mana) return;
+    const effMana = getEffectiveManaCost(sk);
+    if (!session || session.answered || session.mana < effMana) return;
     const q = session.queue[session.idx];
 
     // Instant Utility Skills
     if (sk.id === "mana_shield") {
-      session.mana -= sk.mana;
+      session.mana -= effMana;
       session.armor += 1;
       playSfx("block");
       renderPlayerHp();
@@ -1841,7 +2439,7 @@
     }
 
     if (sk.id === "truth_sight") {
-      session.mana -= sk.mana;
+      session.mana -= effMana;
       playSfx("skill");
       applySightAssist(q, false);
       renderMana();
@@ -1849,7 +2447,7 @@
     }
 
     if (sk.id === "time_warp") {
-      session.mana -= sk.mana;
+      session.mana -= effMana;
       session.armedSkill = sk.id;
       playSfx("skill");
       applySightAssist(q, true);
@@ -1859,7 +2457,7 @@
     }
 
     if (sk.id === "aegis_slam") {
-      session.mana -= sk.mana;
+      session.mana -= effMana;
       session.armedSkill = sk.id;
       session.armor += 1;
       session.enemyStunned = true;
@@ -1871,8 +2469,19 @@
       return;
     }
 
+    if (sk.id === "spell_frost_nova") {
+      session.mana -= effMana;
+      session.armedSkill = sk.id;
+      session.enemyStunned = true;
+      playSfx("skill");
+      renderEnemyIntent();
+      renderMana();
+      showToast("❄️ Frost Nova armed! Monster FROZEN (Stunned)!");
+      return;
+    }
+
     if (sk.id === "volley") {
-      session.mana -= sk.mana;
+      session.mana -= effMana;
       session.armedSkill = sk.id;
       playSfx("skill");
       if (q.mechanic === "mcq_audio_context" && q.hint_eliminates) {
@@ -1886,15 +2495,26 @@
       return;
     }
 
-    // Empowered Next-Attack Skills (arcane_bolt, nova_rupture, void_execute)
-    session.mana -= sk.mana;
+    // Empowered Next-Attack Skills & Elemental Spells (arcane_bolt, nova_rupture, void_execute, spell_fireball, spell_tempest, spell_meteor)
+    session.mana -= effMana;
     session.armedSkill = sk.id;
     playSfx("skill");
     renderMana();
-    showToast(`${sk.icon} ${sk.name} armed for your next strike!`);
+    const toastMsg = sk.id === "spell_fireball"
+      ? "🔥 Fireball armed! Next strike deals 1.7× + 12 Burn DMG!"
+      : sk.id === "spell_tempest"
+        ? "⚡ Tempest Chain armed! 2.1× Ward-Pierce + 5 ✦!"
+        : sk.id === "spell_meteor"
+          ? "☄️ Meteor Starfall armed! 3.2× Mythic Ultimate + 1 HP!"
+          : `${sk.icon} ${sk.name} armed for your next strike!`;
+    showToast(toastMsg);
   }
 
   function applySightAssist(q, revealFirstTile) {
+    if (window.AEQMechanicsV2 && window.AEQMechanicsV2.isV2Mechanic(q.mechanic)) {
+      window.AEQMechanicsV2.applyHint(q, $("mechanic-container"), makeV2Ctx(), revealFirstTile ? "time_warp" : "truth_sight");
+      return;
+    }
     if (q.mechanic === "mcq_audio_context" && Array.isArray(q.hint_eliminates)) {
       document.querySelectorAll(".choice-btn").forEach((btn) => {
         if (q.hint_eliminates.includes(btn.dataset.choice)) {
@@ -1963,7 +2583,7 @@
   function updateBattleBackdrop(q, wave) {
     const img = $("battle-img-bg");
     if (wave.boss) img.src = "assets/img/bg-boss.webp";
-    else if (q.domain === "grammar") img.src = "assets/img/bg-library-day.webp";
+    else if (q.domain === "grammar" || q.domain === "usage" || q.domain === "reading") img.src = "assets/img/bg-library-day.webp";
     else img.src = "assets/img/bg-battle-day.webp";
   }
 
@@ -2061,6 +2681,7 @@
     session.enemyStunned = false;
     session.armedSkill = null;
     session.selectedTileIndices = [];
+    session.typedBonusCrit = false;
 
     renderPlayerHp();
     updateBattleBackdrop(q, wave);
@@ -2075,26 +2696,66 @@
     $("combo-count").textContent = `${session.combo}x`;
     comboPill.classList.toggle("lit", session.combo >= 2);
 
-    const modeMeta = {
+    const modeMeta = (window.AEQMechanicsV2 && window.AEQMechanicsV2.getModeMeta(q)) || {
       mcq_audio_context: { icon: "assets/img/icon-mode-vocab.webp", text: "🎧 Listen & Pick 1" },
       tile_cloze_spell: { icon: "assets/img/icon-mode-vocab.webp", text: "🧩 Tap Tiles to Spell" },
       grammar_fix_order: { icon: "assets/img/icon-mode-grammar.webp", text: "⚡ Tap Words in Order" }
-    }[q.mechanic];
+    }[q.mechanic] || { icon: "assets/img/icon-mode-vocab.webp", text: "⚔️ Battle Quest" };
 
     $("q-mode-icon").src = modeMeta.icon;
     $("q-mode-text").textContent = modeMeta.text;
 
-    const audioBtn = $("btn-play-audio");
-    audioBtn.style.display = q.audio_en_gb ? "inline-flex" : "none";
-    $("audio-btn-label").textContent = q.mechanic === "grammar_fix_order" ? "Hint en-GB" : "Play en-GB";
+    const pWrap = $("passage-drawer-wrap");
+    if (pWrap) {
+      const passage = q.passage_id ? passageById[q.passage_id] : null;
+      if (passage) {
+        pWrap.style.display = "block";
+        const pTitle = $("passage-toggle-title");
+        const pPaperTitle = $("passage-paper-title");
+        const pPaperType = $("passage-paper-type");
+        const pPaperBody = $("passage-paper-body");
+        const pPaper = $("passage-paper");
+        const pToggle = $("btn-toggle-passage");
+        const pChev = $("passage-toggle-chevron");
+        if (pTitle) pTitle.textContent = `📖 ${passage.title}`;
+        if (pPaperTitle) pPaperTitle.textContent = passage.title;
+        if (pPaperType) pPaperType.textContent = String(passage.text_type || "reading").toUpperCase();
+        if (pPaperBody) {
+          const metaLine = passage.meta ? `<p style="font-size:11px;color:#4a5568;font-style:italic;margin-bottom:6px;">${escapeHtml(passage.meta)}</p>` : "";
+          const paras = (Array.isArray(passage.body) ? passage.body : [String(passage.body || "")])
+            .map((line) => `<p>${escapeHtml(line)}</p>`).join("");
+          pPaperBody.innerHTML = metaLine + paras;
+        }
+        if (session.lastPassageId !== q.passage_id) {
+          if (pPaper) pPaper.classList.add("open");
+          if (pToggle) pToggle.setAttribute("aria-expanded", "true");
+          if (pChev) pChev.textContent = "▲";
+          session.lastPassageId = q.passage_id;
+        }
+      } else {
+        pWrap.style.display = "none";
+        session.lastPassageId = null;
+      }
+    }
 
-    $("q-prompt").innerHTML = formatPromptWithBlank(q.prompt, "");
+    const audioAllowed = isAudioAllowedForQuestion(q);
+    const audioBtn = $("btn-play-audio");
+    audioBtn.style.display = audioAllowed ? "inline-flex" : "none";
+    $("audio-btn-label").textContent = "Play en-GB";
+
+    if (q.mechanic === "cloze_bank_fill") {
+      $("q-prompt").textContent = q.curriculum_tag === "II.1 Summary Cloze"
+        ? "Summary Cloze — tap words below to complete the summary:"
+        : "Tap words below to fill in the numbered blanks:";
+    } else {
+      $("q-prompt").innerHTML = formatPromptWithBlank(q.prompt, "");
+    }
     $("feedback-box").classList.remove("show", "wrong");
 
     renderMechanic(q);
     updateItemButtons(q);
 
-    if (q.audio_en_gb && q.mechanic !== "grammar_fix_order" && !$("modal-boss").classList.contains("show")) {
+    if (audioAllowed && !$("modal-boss").classList.contains("show")) {
       setTimeout(() => {
         if (session && session.queue[session.idx] === q && !session.answered) {
           playEnGbAudio(q.audio_en_gb, 1.0);
@@ -2106,6 +2767,11 @@
   function renderMechanic(q) {
     const container = $("mechanic-container");
     container.innerHTML = "";
+
+    if (window.AEQMechanicsV2 && window.AEQMechanicsV2.isV2Mechanic(q.mechanic)) {
+      window.AEQMechanicsV2.render(q, container, makeV2Ctx());
+      return;
+    }
 
     if (q.mechanic === "mcq_audio_context") {
       const grid = document.createElement("div");
@@ -2352,6 +3018,16 @@
     const waveSt = session.waveHpMap[wave.id];
     const leitnerState = updateLeitner(q, isCorrect);
     const cls = session.stats.cls;
+    const usedTypedBonus = !!(isCorrect && session.typedBonusCrit);
+    session.typedBonusCrit = false;
+
+    if (q.curriculum_tag) {
+      if (!save.profile.category_stats || typeof save.profile.category_stats !== "object") save.profile.category_stats = {};
+      const curCat = save.profile.category_stats[q.curriculum_tag] || { right: 0, total: 0 };
+      curCat.total += 1;
+      if (isCorrect) curCat.right += 1;
+      save.profile.category_stats[q.curriculum_tag] = curCat;
+    }
 
     const fbBox = $("feedback-box");
     const fbHead = $("feedback-head");
@@ -2372,7 +3048,7 @@
       }
 
       const elapsedSec = (Date.now() - session.turnStartMs) / 1000;
-      const comboThreshold = hasSkill("chain_spark") ? 2 : 3;
+      const comboThreshold = (hasSkill("chain_spark") || hasEquippedGear("daggers")) ? 2 : 3;
       const isComboLightning = session.combo >= comboThreshold;
 
       // Crit calculation (Ranger Eagle Eye fast bonus + Leitner Bane + Starlight Lynx guaranteed crit!)
@@ -2382,10 +3058,14 @@
       const guaranteedCrit = isComboLightning || (q.isWeaknessBreak && hasSkill("leitner_bane")) || (isComboLightning && eqPetPre && eqPetPre.id === "lynx");
       const isCrit = guaranteedCrit || Math.random() * 100 < critChance;
 
-      // Skill multipliers & Ward piercing
+      // Skill & Elemental Spell multipliers + Ward piercing
       let skillMult = 1.0;
-      let pierceWard = false;
+      let flatBonusDmg = 0;
+      let pierceWard = hasEquippedGear("spear");
+      let spellShardBonus = 0;
       const sk = session.armedSkill;
+      const armedDef = sk ? (getSkillById(sk) || (cls.skill && cls.skill.id === sk ? cls.skill : null)) : null;
+
       if (sk === "arcane_bolt") skillMult = 1.3;
       else if (sk === "aegis_slam") skillMult = 1.5;
       else if (sk === "time_warp") skillMult = 1.6;
@@ -2394,26 +3074,68 @@
       else if (sk === "void_execute") {
         skillMult = waveSt.hp <= waveSt.maxHp * 0.5 ? 2.5 : 1.7;
         pierceWard = true;
+      } else if (sk === "spell_fireball") {
+        skillMult = 1.7;
+        flatBonusDmg += 12;
+      } else if (sk === "spell_frost_nova") {
+        skillMult = 1.4;
+      } else if (sk === "spell_tempest") {
+        skillMult = 2.1;
+        pierceWard = true;
+        spellShardBonus = 5;
+      } else if (sk === "spell_meteor") {
+        skillMult = 3.2;
+        pierceWard = true;
+        if (session.hp < session.maxHp) {
+          session.hp = Math.min(session.maxHp, session.hp + 1);
+          renderPlayerHp();
+          showToast("☄️ Starfall restored +1 HP!");
+        }
       }
 
+      // Spell & Skill Amplification from Spellbook / Archmage Hat / Sovereign Starwand
+      if (sk) {
+        let amp = 1.0;
+        if (hasEquippedGear("grimoire_arcane")) amp += 0.15;
+        if (hasEquippedGear("wand_elder")) amp += 0.25;
+        if (armedDef && armedDef.isSpell && hasEquippedGear("hat_archmage")) amp += 0.25;
+        skillMult *= amp;
+      }
+
+      // Bow fast-answer damage bonus
+      if (hasEquippedGear("bow") && elapsedSec < 6) skillMult *= 1.2;
+
       const comboMult = 1 + Math.min(0.4, (session.combo - 1) * 0.12);
-      const critMult = isCrit ? (q.isWeaknessBreak && hasSkill("leitner_bane") ? 2.0 : 1.5) : 1.0;
-      let dmg = Math.round(session.stats.atk * comboMult * skillMult * critMult);
+      const critMult = isCrit
+        ? (q.isWeaknessBreak && hasSkill("leitner_bane")
+            ? (hasSkill("mythic_blade") ? 2.15 : 2.0)
+            : (hasSkill("mythic_blade") ? 1.85 : 1.5))
+        : 1.0;
+      let dmg = Math.round(session.stats.atk * comboMult * skillMult * critMult) + flatBonusDmg;
+
+      // Emberheart Wand burn damage on every correct answer
+      if (hasEquippedGear("wand_ember")) dmg += 6;
+
+      // Typed sentence bonus (+20% DMG)
+      if (usedTypedBonus) dmg = Math.round(dmg * 1.2);
 
       // Storm Amulet +30% lightning crit DMG
       if (isComboLightning && hasEquippedGear("amulet")) dmg = Math.round(dmg * 1.3);
 
-      // Shield reflect bonus from prior block
+      // Shield / Mythic Aegis reflect bonus from prior block
       if (session.shieldReflectReady) {
-        dmg += 15;
+        dmg += hasSkill("mythic_aegis") ? 25 : 15;
         session.shieldReflectReady = false;
       }
 
-      // Pet assist bonus on 3x Combo
+      // Pet assist bonus on combo
       const eqPet = getPetById(save.profile.equipped_pet);
       const petAssist = isComboLightning && !!eqPet;
       if (petAssist) {
-        dmg += eqPet.id === "lynx" ? 16 : eqPet.id === "drakelet" ? 15 : 12;
+        dmg += eqPet.id === "wolf" ? 20 : eqPet.id === "lynx" ? 16 : eqPet.id === "drakelet" ? 15 : 12;
+        if (eqPet.id === "wolf" && session.currentIntent === "heavy") {
+          session.frostChillNext = true;
+        }
       }
 
       // Apply Arcane Ward reduction unless pierced or crit
@@ -2438,9 +3160,19 @@
       let manaGain = 1;
       if (cls.id === "weaver") manaGain += 1;
       if (isCrit && hasEquippedGear("blade")) manaGain += 1;
+      if (isCrit && hasSkill("mythic_blade")) manaGain += 1;
       if (q.isWeaknessBreak && hasEquippedGear("lantern")) manaGain += 1;
+      if (hasEquippedGear("boots") && elapsedSec < 5) manaGain += 1;
+      if (sk && hasEquippedGear("ring")) manaGain += 1;
       if (petAssist && (eqPet.id === "fox" || eqPet.id === "spark")) manaGain += 1;
       session.mana = Math.min(session.maxMana, session.mana + manaGain);
+
+      // Aether Gauntlet: every 3x Combo grants +1 Armor
+      if (hasEquippedGear("gauntlet") && session.combo > 0 && session.combo % 3 === 0) {
+        session.armor += 1;
+        renderPlayerHp();
+        showToast("🛡️ Aether Gauntlet forged +1 Armor!");
+      }
 
       // Shadow Sentinel Soul Siphon heal on 3x Combo
       if (cls.id === "sentinel" && session.combo > 0 && session.combo % 3 === 0 && session.hp < session.maxHp) {
@@ -2449,38 +3181,51 @@
         showToast("🩸 Soul Siphon healed +1 HP!");
       }
 
+      // Mythic Scholar: 4x Combo heals +1 HP
+      if (hasSkill("mythic_scholar") && session.combo > 0 && session.combo % 4 === 0 && session.hp < session.maxHp) {
+        session.hp = Math.min(session.maxHp, session.hp + 1);
+        renderPlayerHp();
+        showToast("📖 Grand Scholar restored +1 HP!");
+      }
+
       if (session.combo === 3) completeDailyQuest("combo3");
       if (session.mode === "forge") completeDailyQuest("forge");
 
       let xpGain = (wave.boss ? 30 : 18) + (isCrit ? 8 : 0) + (q.isWeaknessBreak ? 10 : 0);
       if (hasSkill("echo_sense")) xpGain = Math.round(xpGain * 1.1);
+      if (hasEquippedGear("boots") && elapsedSec < 5) xpGain = Math.round(xpGain * 1.1);
+      if (hasEquippedGear("amulet_infinity")) xpGain = Math.round(xpGain * 1.25);
+      if (hasSkill("mythic_scholar")) xpGain = Math.round(xpGain * 1.35);
       if (q.isWeaknessBreak && hasSkill("leitner_bane")) xpGain = Math.round(xpGain * 1.5);
-      let shardGain = (wave.boss ? 10 : 4) + (justSlain ? 8 : 0) + (petAssist && eqPet.id === "tortoise" ? 4 : 0);
+      let shardGain = (wave.boss ? 10 : 4) + (justSlain ? 8 : 0) + spellShardBonus + (petAssist && eqPet.id === "tortoise" ? 4 : 0);
 
       session.xpEarned += xpGain;
       session.shardsEarned += shardGain;
 
-      const vfxSrc = sk === "nova_rupture" || (wave.boss && justSlain)
+      const vfxSrc = sk === "nova_rupture" || sk === "spell_meteor" || (wave.boss && justSlain)
         ? "assets/img/vfx-nova-burst.webp"
-        : isComboLightning || sk === "time_warp"
+        : isComboLightning || sk === "time_warp" || sk === "spell_tempest" || sk === "spell_frost_nova"
           ? "assets/img/vfx-lightning-strike.webp"
           : "assets/img/vfx-slash-cyan.webp";
 
       const popText = justSlain
         ? `💀 -${dmg} SLAIN!`
         : sk
-          ? `✨ -${dmg} SKILL!`
+          ? `✨ -${dmg} ${armedDef && armedDef.isSpell ? "SPELL!" : "SKILL!"}`
           : isCrit
             ? `⚡ -${dmg} CRIT!`
             : warded
               ? `-${dmg} (Warded)`
               : `-${dmg}!`;
 
+      const eqWeapon = getGearById((save.profile.slots || {}).weapon);
+      const boltClass = (armedDef && armedDef.boltClass) || (eqWeapon && eqWeapon.boltClass) || cls.boltClass;
+
       playSfx(justSlain ? "victory" : isCrit || sk ? "crit" : "hit");
       playHeroAttackSequence({
         vfxSrc,
         popText,
-        boltClass: hasEquippedGear("blade") ? "hero-gold" : cls.boltClass,
+        boltClass,
         petAssist,
         wave
       });
@@ -2505,24 +3250,41 @@
       }
     } else {
       session.combo = 0;
-      const incomingHp = session.currentIntent === "heavy" ? 2 : 1;
+      let incomingHp = session.currentIntent === "heavy" ? 2 : 1;
+      let chilled = false;
+      if (incomingHp === 2 && !session.frostChillUsed && (hasEquippedGear("wand_frost") || hasEquippedGear("robe_celestial"))) {
+        incomingHp = 1;
+        session.frostChillUsed = true;
+        chilled = true;
+      } else if (incomingHp === 2 && session.frostChillNext) {
+        incomingHp = 1;
+        session.frostChillNext = false;
+        chilled = true;
+      }
       let blocked = false;
       let stunned = session.enemyStunned;
       let shatterIdx = -1;
       let secondWind = false;
+      let phoenixRevived = false;
 
       let diagnosticShield = false;
       if (!stunned) {
         if (session.armor > 0) {
           session.armor -= 1;
           blocked = true;
-          if (hasEquippedGear("shield")) session.shieldReflectReady = true;
+          if (hasEquippedGear("shield") || hasSkill("mythic_aegis")) session.shieldReflectReady = true;
         } else {
           shatterIdx = Math.max(0, session.hp - 1);
           session.hp = Math.max(0, session.hp - incomingHp);
           if (session.hp === 0 && session.mode === "diagnostic") {
             session.hp = 1;
             diagnosticShield = true;
+          } else if (session.hp === 0 && hasEquippedGear("relic_phoenix") && !session.phoenixOrbUsed) {
+            session.phoenixOrbUsed = true;
+            session.hp = Math.min(session.maxHp, 2);
+            session.mana = Math.min(session.maxMana, session.mana + 2);
+            phoenixRevived = true;
+            showToast("🔥 Phoenix Astral Orb revived you (+2 HP, +2 💧)!");
           } else if (session.hp === 0 && hasSkill("second_wind") && !session.secondWindUsed) {
             session.secondWindUsed = true;
             session.hp = 1;
@@ -2531,39 +3293,51 @@
         }
       }
 
-      playMonsterCounterSequence({ blocked, stunned, damageHp: incomingHp, shatterIdx, secondWind: secondWind || diagnosticShield });
+      playMonsterCounterSequence({ blocked, stunned, damageHp: incomingHp, shatterIdx, secondWind: secondWind || diagnosticShield || phoenixRevived });
 
       fbBox.classList.add("wrong");
       fbHead.className = "feedback-head bad";
       fbTitle.textContent = stunned
-        ? "💫 Monster Stunned — 0 Damage!"
+        ? "💫 Monster Frozen / Stunned — 0 Damage!"
         : blocked
-          ? "🛡️ Armor Blocked the Hit!"
+          ? (hasSkill("mythic_aegis") ? "🌟 Mythic Aegis Blocked (+25 Reflect)!" : "🛡️ Armor Blocked the Hit!")
           : diagnosticShield
             ? "🛡️ Sorting Shield — Keep Going!"
-            : secondWind
-              ? "🔥 Second Wind Saved You (1 HP)!"
-              : incomingHp === 2
-                ? `🔥 ${wave.name} Heavy Charge Hit!`
-                : `${wave.name} Struck You!`;
-      fbXp.textContent = stunned || blocked ? "0 HP Lost" : (secondWind || diagnosticShield) ? "1 HP Kept!" : `-${incomingHp} HP`;
+            : phoenixRevived
+              ? "🔥 Phoenix Astral Orb Revived You (2 HP)!"
+              : secondWind
+                ? "🔥 Second Wind Saved You (1 HP)!"
+                : incomingHp === 2
+                  ? `🔥 ${wave.name} Heavy Charge Hit!`
+                  : chilled
+                    ? `❄️ Heavy Hit Chilled to -1 HP!`
+                    : `${wave.name} Struck You!`;
+      fbXp.textContent = stunned || blocked ? "0 HP Lost" : phoenixRevived ? "2 HP + 2💧!" : (secondWind || diagnosticShield) ? "1 HP Kept!" : `-${incomingHp} HP`;
       fbAns.style.display = "block";
       fbAns.textContent = `Correct Answer: ${q.answer}`;
     }
 
     session.armedSkill = null;
+    if (!session.playedIds) session.playedIds = [];
+    if (!session.playedIds.includes(q.id)) session.playedIds.push(q.id);
+    if (!Array.isArray(save.profile.recent_q_ids)) save.profile.recent_q_ids = [];
+    const prevIdx = save.profile.recent_q_ids.indexOf(q.id);
+    if (prevIdx !== -1) save.profile.recent_q_ids.splice(prevIdx, 1);
+    save.profile.recent_q_ids.push(q.id);
+    if (save.profile.recent_q_ids.length > 45) {
+      save.profile.recent_q_ids = save.profile.recent_q_ids.slice(-45);
+    }
     persistSave(save);
     renderMana();
     $("combo-count").textContent = `${session.combo}x`;
     $("combo-pill").classList.toggle("lit", session.combo >= 2);
-    fbExpl.textContent = q.explanation_brief;
+    let explText = q.explanation_brief || "";
+    if (usedTypedBonus) explText += " ⌨️ Typed Bonus +20%!";
+    if (q.evidence_quote) explText += ` 📖 Evidence: "${q.evidence_quote}"`;
+    fbExpl.textContent = explText;
 
     document.querySelectorAll(".rune-tile, #btn-tile-clear, #btn-tile-submit").forEach((el) => { el.disabled = true; });
     updateItemButtons(q);
-
-    if (q.mechanic === "grammar_fix_order" && q.audio_en_gb) {
-      $("audio-btn-label").textContent = "Hear en-GB";
-    }
 
     const isLast = session.idx >= session.queue.length - 1 || (session.mode !== "diagnostic" && session.hp <= 0);
     $("btn-next-q").textContent = isLast
@@ -2575,17 +3349,23 @@
   }
 
   function updateItemButtons(q) {
-    const canPrism =
-      !session.answered &&
+    const isV2Prism = window.AEQMechanicsV2 && window.AEQMechanicsV2.canUsePrism(q);
+    const isV1Prism =
       q.mechanic === "mcq_audio_context" &&
       Array.isArray(q.hint_eliminates) &&
-      q.hint_eliminates.length === 2 &&
+      q.hint_eliminates.length === 2;
+    const canPrism =
+      !session.answered &&
+      (isV2Prism || isV1Prism) &&
       session.charges.prism > 0 &&
       !session.prismUsedThisTurn;
     $("item-prism").disabled = !canPrism;
     $("charge-prism").textContent = `×${session.charges.prism}`;
 
-    $("item-echo").disabled = !q.audio_en_gb;
+    const audioAllowed = isAudioAllowedForQuestion(q);
+    $("item-echo").disabled = !audioAllowed;
+    const echoHint = $("echo-hint-txt");
+    if (echoHint) echoHint.textContent = audioAllowed ? "Slower voice" : "Disabled here";
 
     const canPotion = !session.answered && session.charges.potion > 0 && session.hp < session.maxHp;
     $("item-potion").disabled = !canPotion;
@@ -2595,10 +3375,13 @@
   /* ---------------- Finish Session, Tap-to-Open Chest & Next Unlock ---------------- */
   function renderNextUnlockHook() {
     const p = save.profile;
-    const unownedGear = GEAR_CATALOG.filter((g) => !p.owned_gear.includes(g.id) && p.level >= g.minLv).sort((a, b) => a.cost - b.cost);
-    const unownedPets = PET_CATALOG.filter((pet) => !pet.bossUnlock && !p.owned_pets.includes(pet.id)).sort((a, b) => a.cost - b.cost);
+    const unownedGear = GEAR_CATALOG.filter((g) => !p.owned_gear.includes(g.id) && p.level >= g.minLv && (!g.reqCheck || g.reqCheck(p))).sort((a, b) => a.cost - b.cost);
+    const unownedPets = PET_CATALOG.filter((pet) => !pet.bossUnlock && !pet.streakUnlock && !pet.mythicUnlock && !p.owned_pets.includes(pet.id)).sort((a, b) => a.cost - b.cost);
     const combined = [...unownedGear, ...unownedPets].sort((a, b) => a.cost - b.cost);
-    const target = combined[0] || (!p.owned_pets.includes("drakelet") ? getPetById("drakelet") : null);
+    const target = combined[0]
+      || (!p.owned_pets.includes("drakelet") ? getPetById("drakelet") : null)
+      || GEAR_CATALOG.find((g) => !p.owned_gear.includes(g.id) && g.rarity === "mythic")
+      || (!p.owned_pets.includes("wolf") ? getPetById("wolf") : null);
 
     const box = $("next-unlock-box");
     if (!target) {
@@ -2612,6 +3395,20 @@
       $("next-unlock-title").textContent = `Boss Reward: ${target.name}`;
       $("next-unlock-sub").textContent = "Defeat The Void Archivist to hatch FREE!";
       $("next-unlock-fill").style.width = "50%";
+      return;
+    }
+
+    if (target.mythicUnlock) {
+      $("next-unlock-title").textContent = `Mythic Companion: ${target.name}`;
+      $("next-unlock-sub").textContent = target.reqText || "Complete Mythic challenge to hatch FREE!";
+      $("next-unlock-fill").style.width = "40%";
+      return;
+    }
+
+    if (target.reqCheck && !target.reqCheck(p)) {
+      $("next-unlock-title").textContent = `🔒 Mythic Chase: ${target.name}`;
+      $("next-unlock-sub").textContent = `${target.reqText} (${target.reqProgress ? target.reqProgress(p) : ""})`;
+      $("next-unlock-fill").style.width = "30%";
       return;
     }
 
@@ -2705,7 +3502,7 @@
     const total = session.idx + 1;
     const accuracy = Math.round((session.correct / total) * 100);
     const won = session.hp > 0 && accuracy >= 50;
-    const activeTrack = save.profile.track === "track_b" ? "track_b" : "track_a";
+    const activeTrack = normalizeTrackId(save.profile.track);
     const stageNum = session.stageNum || 1;
     const modeFinished = session.mode;
 
@@ -2743,6 +3540,10 @@
       save.profile.titan_defeats = (save.profile.titan_defeats || 0) + 1;
     }
 
+    if (modeFinished !== "diagnostic") {
+      save.profile.last_battle_q_ids = (session.playedIds || []).slice();
+    }
+
     save.session_logs.unshift({
       date: nowHKTParts().date,
       started_at: session.startedAtIso,
@@ -2754,8 +3555,13 @@
     });
     if (save.session_logs.length > 100) save.session_logs.length = 100;
 
+    const isFlawlessStage = won && modeFinished === "stage" && accuracy === 100 && total >= 10;
+    if (isFlawlessStage) {
+      save.profile.flawless_wins = (save.profile.flawless_wins || 0) + 1;
+    }
+
     evaluateUnlocksAndTrophies({
-      flawlessStage: won && modeFinished === "stage" && accuracy === 100 && total >= 10,
+      flawlessStage: isFlawlessStage,
       speedrunStage: won && modeFinished === "stage" && durationSec < 180 && total >= 10
     });
     persistSave(save);
@@ -2896,7 +3702,7 @@
 
     const cleared = getTrackStageCleared(p);
     const masteredCnt = (p.mastered_keys || []).length;
-    const trShort = p.track === "track_b" ? "Track B" : "Track A";
+    const trShort = p.track === "track_b" ? "Track B" : p.track === "track_p5" ? "P.5" : "Track A";
 
     $("parent-summary").innerHTML = `
       <div class="stat-tile"><div class="stat-val">${activeDates14d.size}/14</div><div class="stat-lbl">14d Active</div></div>
@@ -2914,6 +3720,27 @@
 
     $("parent-sw-info").textContent =
       `Network: ${navigator.onLine ? "Online" : "OFFLINE (Airplane Mode)"} · SW: ${swStateLabel} · Cached: ${cachedCount} / ${essentialCount}`;
+
+    const catGrid = $("parent-category-grid");
+    if (catGrid && window.AEQMechanicsV2 && Array.isArray(window.AEQMechanicsV2.CURRICULUM_CATEGORIES)) {
+      catGrid.innerHTML = "";
+      const cStats = p.category_stats && typeof p.category_stats === "object" ? p.category_stats : {};
+      window.AEQMechanicsV2.CURRICULUM_CATEGORIES.forEach((cat) => {
+        const rec = cStats[cat];
+        const chip = document.createElement("div");
+        if (rec && rec.total > 0) {
+          const pct = Math.round((rec.right / rec.total) * 100);
+          const tone = pct >= 80 ? "good" : pct >= 60 ? "mid" : "weak";
+          chip.className = `parent-cat-chip ${tone}`;
+          chip.innerHTML = `<span>${escapeHtml(cat)}</span><strong>${rec.right}/${rec.total} (${pct}%)</strong>`;
+        } else {
+          chip.className = "parent-cat-chip";
+          chip.style.opacity = "0.62";
+          chip.innerHTML = `<span>${escapeHtml(cat)}</span><strong>—</strong>`;
+        }
+        catGrid.appendChild(chip);
+      });
+    }
 
     const poolDiv = $("parent-leitner-list");
     poolDiv.innerHTML = "";
@@ -3133,12 +3960,16 @@
         return;
       }
       p.shards -= cost;
-      p.skill_points = (p.skill_points || 0) + p.skills.length;
+      const refundedSp = p.skills.reduce((sum, id) => {
+        const node = getSkillById(id);
+        return sum + (node && node.spCost ? node.spCost : 1);
+      }, 0);
+      p.skill_points = (p.skill_points || 0) + refundedSp;
       p.skills = [];
       p.respecs_used = (p.respecs_used || 0) + 1;
       persistSave(save);
       playSfx("heal");
-      showToast("✨ All Skill Points refunded!");
+      showToast(`✨ Refunded ${refundedSp} Skill Points!`);
       renderHeroSheet();
       renderHome();
     });
@@ -3181,13 +4012,26 @@
     $("btn-play-audio").addEventListener("click", () => {
       if (!session) return;
       const q = session.queue[session.idx];
-      if (q && q.audio_en_gb) playEnGbAudio(q.audio_en_gb, 1.0);
+      if (isAudioAllowedForQuestion(q)) playEnGbAudio(q.audio_en_gb, 1.0);
     });
 
     $("item-prism").addEventListener("click", () => {
       if (!session || session.answered) return;
       const q = session.queue[session.idx];
-      if (!q.hint_eliminates || session.charges.prism <= 0 || session.prismUsedThisTurn) return;
+      if (session.charges.prism <= 0 || session.prismUsedThisTurn) return;
+      if (window.AEQMechanicsV2 && window.AEQMechanicsV2.isV2Mechanic(q.mechanic)) {
+        const applied = window.AEQMechanicsV2.applyHint(q, $("mechanic-container"), makeV2Ctx(), "prism");
+        if (!applied) {
+          showToast("No extra hint needed on this turn!");
+          return;
+        }
+        session.charges.prism -= 1;
+        session.prismUsedThisTurn = true;
+        playSfx("heal");
+        updateItemButtons(q);
+        return;
+      }
+      if (!q.hint_eliminates) return;
       session.charges.prism -= 1;
       session.prismUsedThisTurn = true;
       playSfx("heal");
@@ -3198,10 +4042,32 @@
       showToast("Truth Prism removed 2 wrong answers!");
     });
 
+    const btnTogglePassage = $("btn-toggle-passage");
+    if (btnTogglePassage) {
+      btnTogglePassage.addEventListener("click", () => {
+        const paper = $("passage-paper");
+        const chev = $("passage-toggle-chevron");
+        if (!paper) return;
+        const isOpen = paper.classList.toggle("open");
+        btnTogglePassage.setAttribute("aria-expanded", String(isOpen));
+        if (chev) chev.textContent = isOpen ? "▲" : "▼";
+        playSfx("tap");
+      });
+    }
+
+    document.querySelectorAll(".p5-mode-btn[data-p5mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        save.profile.p5_mode = btn.dataset.p5mode || "all";
+        persistSave(save);
+        playSfx("tap");
+        renderHome();
+      });
+    });
+
     $("item-echo").addEventListener("click", () => {
       if (!session) return;
       const q = session.queue[session.idx];
-      if (q && q.audio_en_gb) {
+      if (isAudioAllowedForQuestion(q)) {
         showToast("Slow Echo — 0.75× British English");
         playEnGbAudio(q.audio_en_gb, 0.75);
       }
@@ -3246,7 +4112,7 @@
       playSfx("crit");
       if (session) {
         const q = session.queue[session.idx];
-        if (q && q.audio_en_gb && q.mechanic !== "grammar_fix_order") playEnGbAudio(q.audio_en_gb, 1.0);
+        if (isAudioAllowedForQuestion(q)) playEnGbAudio(q.audio_en_gb, 1.0);
       }
     });
 
@@ -3284,6 +4150,16 @@
       renderHome();
       openParentDashboard();
       showToast("Switched to Track B · Academy Vanguard (B1–C1)");
+    });
+
+    $("btn-switch-track-p5").addEventListener("click", () => {
+      save.profile.track = "track_p5";
+      save.profile.diagnostic_done = true;
+      persistSave(save);
+      playSfx("tap");
+      renderHome();
+      openParentDashboard();
+      showToast("Switched to Primary 5 · HK Syllabus (16 Categories)");
     });
 
     $("btn-rerun-diagnostic").addEventListener("click", () => {

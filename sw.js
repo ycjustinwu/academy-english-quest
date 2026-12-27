@@ -1,24 +1,26 @@
-/* Academy English Quest — v3.0 Full Offline Campaign Service Worker
- * - SHELL_CACHE (aeq-shell-v3.0): Core app shell + all 4 static JSON packs (~220 KB, installs in <1s, Network-First online / instant offline fallback).
- * - MEDIA_CACHE (aeq-media-v1): Immutable images, compressed MP4s, and ALL 270 pre-baked en-GB MP3 audio clips.
- *   Persists across app updates so phones never re-download unchanged media. Full HTTP 206 Range support for iOS Safari.
+/* Academy English Quest — v3.5 Phase D Approved 310-Q Primary 5 Release Service Worker
+ * - SHELL_CACHE (aeq-shell-v3.5): Core app shell + mechanics-v2.js + all 4 static JSON packs (Network-First online / offline fallback).
+ * - MEDIA_CACHE (aeq-media-v3): Bumped to deliver all 15 new Gemini v4 Magic Wand/Mythic/Spell WebPs alongside 20 white-bg v3 assets.
+ *   Full HTTP 206 Range support for iOS Safari.
  */
 
-const SHELL_CACHE = "aeq-shell-v3.0";
-const MEDIA_CACHE = "aeq-media-v1";
+const SHELL_CACHE = "aeq-shell-v3.5";
+const MEDIA_CACHE = "aeq-media-v3";
 const LAZY_CACHE = "aeq-lazy-v1";
 
 const SHELL_URLS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./mechanics-v2.js",
   "./app.js",
   "./manifest.json",
   "./schema/assets-manifest.json",
   "./packs/v1-sample-10.json",
   "./packs/v1-diagnostic.json",
   "./packs/v1-track-a.json",
-  "./packs/v1-track-b.json"
+  "./packs/v1-track-b.json",
+  "./packs/v2-track-p5.json"
 ];
 
 const PACK_FILES_FOR_AUDIO = [
@@ -121,6 +123,27 @@ const ESSENTIAL_MEDIA_URLS = [
   "./assets/img/gear-amulet.webp",
   "./assets/img/gear-circlet.webp",
   "./assets/img/gear-cloak.webp",
+  "./assets/img/gear-bow.webp",
+  "./assets/img/gear-daggers.webp",
+  "./assets/img/gear-spear.webp",
+  "./assets/img/gear-gauntlet.webp",
+  "./assets/img/gear-boots.webp",
+  "./assets/img/gear-ring.webp",
+  "./assets/img/wand-ember.webp",
+  "./assets/img/wand-frost.webp",
+  "./assets/img/wand-elder.webp",
+  "./assets/img/gear-grimoire.webp",
+  "./assets/img/relic-phoenix.webp",
+  "./assets/img/amulet-infinity.webp",
+  "./assets/img/hat-archmage.webp",
+  "./assets/img/robe-celestial.webp",
+  "./assets/img/skill-fireball.webp",
+  "./assets/img/skill-frost.webp",
+  "./assets/img/skill-tempest.webp",
+  "./assets/img/skill-meteor.webp",
+  "./assets/img/skill-mythic-blade.webp",
+  "./assets/img/skill-mythic-aegis.webp",
+  "./assets/img/skill-mythic-scholar.webp",
   "./assets/img/pet-kestrel.webp",
   "./assets/img/pet-finch.webp",
   "./assets/img/pet-tortoise.webp",
@@ -128,6 +151,7 @@ const ESSENTIAL_MEDIA_URLS = [
   "./assets/img/pet-drakelet.webp",
   "./assets/img/pet-spark.webp",
   "./assets/img/pet-lynx.webp",
+  "./assets/img/pet-wolf.webp",
   "./assets/img/banner-victory.webp",
   "./assets/img/banner-defeat.webp",
   "./assets/img/banner-boss-warning.webp",

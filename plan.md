@@ -1,144 +1,210 @@
-# Update Plan — Phase 1.2: Brightness, Clarity, Big Visuals & Two-Way Combat Juice
+# Improvement Plan — v3.1–v4.0: Primary 5 Multi-Format Exam Engine, Bright White Gear/Pets & Anti-Spoiler Audio
 
-- **最後更新：** 2026-12-20 18:43 HKT (UTC+8)
-- **依據：** [feedback.md](feedback.md)（Johannes 首次實機試玩 5 項反饋）＋ 小朋友視角 RPG 留存動力設計
-- **目標版本：** Phase 1.2（部署至現有 GitHub Pages，SW cache 升版至 `aeq-core-v1.2`）
-
----
-
-## Scope & Non-Goals
-
-- **Scope（今次 Phase 1.2 更新包含）：**
-  1. 提亮 Home 及 Battle 初始畫面亮度與層次。
-  2. 全面放大手機端關鍵圖示、頭像、徽章、HP 水晶與道具卡。
-  3. 補齊所有選擇區與操作掣嘅清晰指引 + 首次遊玩 1 頁式 Mentor 快速教學（重用已有 `npc-mentor.webp` / `ui-tutorial-banner.webp` 資產）。
-  4. 重構戰鬥上半部為 **Hero（＋寵物）vs Big Monster 對戰舞台**（怪物由 `86px` 放大至 `128–142px`）。
-  5. 加入爽快嘅 **雙向戰鬥動畫**：答啱＝主角衝刺出招＋光束/斬擊打飛怪獸＋浮動傷害字；答錯＝怪獸發紅衝擊主角＋畫面紅邊閃爍震動＋主角損血跳字。
-  6. **補上小朋友「會想自己開嚟再玩」嘅核心 RPG 閉環（全部重用已有 `v1_core` 美術資產，零新圖成本）：**
-     - **3 連擊儲氣必殺槽（Overcharge 0/3 → 3/3）**
-     - **手動撳爆寶箱（Tap-to-Open Chest）＋「差少少就解鎖」進度鉤子**
-     - **迷你軍械庫＆寵物系統（Armory & Companion）**：令 Star Shards 真係有得使，裝備同寵物有實際微增益兼會出場幫手打怪
-     - **每日 3 個微任務（Daily Mini-Quests）**：自然引導玩普通關＋打 Weakness Forge
-     - **防棄坑友善機制**：唔白打（保留全部已賺 XP／星晶幣）
-- **Non-Goals（留待 Phase 2 / 3，唔拖慢今次更新）：**
-  - 唔改動 `packs/v1-sample-10.json` 題目內容或 `schema/pack.schema.json`。
-  - 唔進入 Phase 2（280 題量產）或 Phase 3 完整大系統（世界地圖多關卡、20 題診斷分流、7 日寵物路線圖、全獎盃牆）。
-  - 唔加外部 CDN 字體／套件，維持 100% 離線 PWA。
-- **Done Criteria（驗收標準）：**
-  - 喺 `390×844` 手機直向視窗無垂直爆版或遮擋作答區，0 console errors。
-  - Johannes 唔靠大人解釋，自己望一眼就知點揀 Hero／House、點作答、點用道具、點買裝／帶寵物。
-  - 答啱同答錯分別觸發清晰可見嘅「主角打怪」與「怪獸反擊打中主角」動畫（每回合動畫 ≤ 0.7 秒，唔拖慢節奏）。
-  - 玩完 1 局賺到嘅 Star Shards 即刻夠（或差 1 局就夠）解鎖第一隻寵物／裝備，並能裝備喺下一局實戰見到效果。
-  - Service Worker 升級至 `aeq-core-v1.2` 後，離線飛航模式正常載入全部更新檔案。
+- **最後更新：** 2026-12-27 HKT (UTC+8)
+- **依據：** [human.md](human.md)（Johannes Playtest Session #2 反饋與 HK Primary 5 16 類題型藍圖）
+- **版本承接：** 本計劃取代已上線嘅 Phase 1.2 計劃（`d6de9cb`，舊版完整保留於 git 歷史），並直接建基於現有 `v3.0 Full Campaign`（`634af8d`）。
 
 ---
 
-## 5 大改動方案（對應每項反饋）
+## Scope, Non-Goals & Done Criteria
 
-### 1. 提亮初始畫面與整體視覺層次（解決「起初畫面太暗」）
-- **修改檔案：** `styles.css`
-- **具體改動：**
-  - `.backdrop video, .backdrop img` 加入 `filter: brightness(1.22) saturate(1.18) contrast(1.04)`，令奇幻浮空學院同戰鬥場景明亮有生氣。
-  - 減輕 `.backdrop::after` 黑幕透明度：Home 改為 `rgba(10,18,38,0.34)`（頂）→ `rgba(10,18,38,0.12)`（中）→ `rgba(8,14,32,0.58)`（底）；Battle 頂部舞台區保持通透（`0.18`），只喺下半部題目卡位置加深保文字對比度。
-  - 提亮卡片底色與邊框發光：`--bg-panel: rgba(18, 30, 62, 0.76)`、`--bg-panel-strong: rgba(15, 25, 52, 0.90)`，加柔和青金頂光，唔再一團黑。
+### Scope（分 4 個里程碑 Phase A–D 推進）
+1. **Workstream 1（P0）：** 徹底封鎖重組句子等題型嘅英文發音（重組／亂序詞全程 100% 靜音，白名單制 Audio Gate + QA 自動審計）。
+2. **Workstream 2（P0）：** 提供 [graphics-prompts-v3-white-gear-pets.md](graphics-prompts-v3-white-gear-pets.md) 予 Gemini (Nano Banana) 生成全部 20 張 **純白背景（`#FFFFFF`）＋明亮工作室打光** 武器與寵物圖，並以 `.gear-pet-art` 白框過渡、同步後升版 `aeq-media-v2`。
+3. **Workstream 3（P0–P1）：** 先於 `v3.1` 加入 **防重複抽題引擎（解決好快撞題 — Root Cause #5）**；再擴充 Schema 至 v2.0，實作 **8 個模組化手機友善渲染器**，完整覆蓋全部 **16 類 HK Primary 5 題型**（Section I Usage 10 類 + Section II Reading Comprehension 6 類），連同可摺合閱讀篇章抽屜與離線 SVG 標籤圖。
+4. **Workstream 4（P1–P2）：** 建立獨立 `track_p5` 題庫 `packs/v2-track-p5.json`（**300+ 題**、10 關戰役、**15 篇**生活／校園／故事篇章、**10 張**離線 SVG 圖、支援練習模式篩選），並完整保留 `track_a` 與 Joshua 嘅 `track_b`。
 
-### 2. 全面放大圖示與觸控目標（解決「圖示要大D」）
-- **修改檔案：** `styles.css`, `index.html`
-- **前後尺寸對照：**
+### Non-Goals
+- **唔加入執行期 LLM 呼叫**，全部題目、篇章、SVG 圖同 `en-GB` MP3 維持靜態離線資產。
+- **唔破壞 `aeq_save_v1` 存檔結構**與家長頁 Base64 備份／還原碼。
+- **唔刪除或覆寫**現有 `v1-track-a.json`、`v1-track-b.json`、`v1-diagnostic.json`。
+- **唔引入外部 CDN 字體／套件／圖片**，保持 100% 離線 PWA。
 
-| UI 元素 | 現有尺寸 | Phase 1.2 目標尺寸 |
-|---------|----------|--------------------|
-| 頂部 HUD 狀態圖示（Streak / Shards / Offline） | `18×18 px` | `24×24 px` |
-| Home 主角頭像框（`.avatar-stage`） | `86×86 px` | `96×96 px` |
-| Home Hero 選擇圖示（`.mini-choice img`） | `28×28 px` | `46×46 px`（加圓角發光框） |
-| Home House 徽章（`.house-btn img`） | `32×32 px` | `48×48 px`（改清晰 4 格大徽章卡） |
-| 戰鬥玩家 HP 水晶（`.hp-crystal`） | `22×22 px` | `28×28 px` |
-| 戰鬥 Combo 火焰圖示 | `16×16 px` | `24×24 px` |
-| 播放英式語音掣圖示（`.audio-btn img`） | `24×24 px` | `32×32 px`（更醒目大膠囊按鈕） |
-| 戰鬥道具圖示（Prism / Echo / Elixir） | `24×24 px` | `36×36 px`（改上圖下文清晰卡片） |
-| 題型模式圖示（`.q-mechanic-label img`） | `20×20 px` | `28×28 px` |
-
-### 3. 補齊清晰指引與首次遊玩教學（解決「揀果D野冇 instruction，唔知做緊咩」）
-- **修改檔案：** `index.html`, `styles.css`, `app.js`, `sw.js`
-- **具體改動：**
-  - **Home 頁加上 3 步明確小標題：**
-    - `1. NAME YOUR HERO`（輸入框加 placeholder `"Tap to type your name"`）
-    - `2. PICK YOUR HERO`（Astral Ranger 加副標 `"Fast Bow"`、Rune Forger 加副標 `"Heavy Blade"`）
-    - `3. PICK YOUR ACADEMY HOUSE`（Tempest / Ember / Aegis / Cipher 底部加一句動態提示，例如 `"Tempest Spire — Storm Mages"`，點邊個就即時顯示該院介紹）
-  - **首次遊玩 1 頁式 Mentor 快速教學 Modal（`aeq_tutorial_seen_v1`）：**
-    - 重用現有 `v1_core` 資產 `assets/img/ui-tutorial-banner.webp` 與 `assets/img/npc-mentor.webp`（同步加入 `sw.js` `PHASE1_ESSENTIAL_URLS`）。
-    - 用 3 句超短大字 + 圖示說明：
-      1. **Listen & Answer** — Tap Play to hear British English, then pick or build the answer.
-      2. **Hit = Attack Monster!** — Right answers strike the monster & build Combos.
-      3. **Miss = Monster Hits You!** — Wrong answers cost 1 HP, and the word goes to Weakness Forge.
-    - 底部大掣 **`Got It — Let's Battle!`**，並喺 Home 右上角加一個 `?` 按鈕隨時重開。
-  - **戰鬥內明確任務提示條 + 道具白話副標：**
-    - 每題上方以高對比膠囊明確講要做咩：
-      - MCQ：`🎧 LISTEN & PICK 1 ANSWER`
-      - Tile Spell：`🧩 TAP TILES TO SPELL THE WORD`
-      - Grammar Order：`⚡ TAP WORDS IN ORDER TO FIX`
-    - 3 個道具掣加上 2–3 字直白說明：`50/50 Prism · Cut 2 wrong`、`0.75× Echo · Slower voice`、`+1 HP Elixir · Heal 1 HP`。
-
-### 4. 放大怪物並升級為「主角 vs 怪獸」對戰舞台（解決「怪物圖示太細」）
-- **修改檔案：** `index.html`, `styles.css`, `app.js`
-- **具體改動：**
-  - 將原本扁平橫條 `.enemy-stage` 重構為 **Arena Duel Stage**（約 `168–180px` 高，背景透出 `bg-battle.webp` / `bg-library.webp` / `bg-boss.webp`）：
-    - **左方 — 玩家主角（Hero Fighter）：** `76×76 px` 圓形頭像（沿用所選 `avatar-ranger.webp` 或 `avatar-knight.webp` + `frame-bronze.webp`）＋「YOU」標籤＋個人受擊特效層＋浮動 `-1 HP` 跳字。
-    - **中央 — 動態攻擊彈道軌跡層：** 放飛斬光波／閃電／怪獸衝擊波。
-    - **右方／視覺焦點 — 大型怪獸展示區：** 普通怪 **`128×128 px`**、Miniboss / Boss **`142×142 px`**（帶發光底座與微幅呼吸浮動動畫 `enemyFloat`，Boss 帶暗紅氣場），上方顯示怪物名稱、Rank 標籤與加粗雙層血條（主血條 + 延遲消退白色扣血條）。
-  - 同步收緊上下多餘空白（padding 與間距微調），確保喺 `390×844` 同較矮嘅 iPhone SE / Android 螢幕上，對戰舞台 + 題目 + 4 個選項/詞塊 + 道具列依然一屏好按、唔會過度捲動。
-
-### 5. 雙向戰鬥動畫：答啱打怪獸、答錯俾怪打中（核心 RPG 爽感）
-- **修改檔案：** `styles.css`, `app.js`, `index.html`
-- **答啱序列（Hero → Monster，約 600ms）：**
-  1. 主角向右**衝刺前撲（`heroLunge`）**，同時發射青金能量光彈/斬波橫跨舞台飛向怪獸（`projectileHeroToEnemy`）。
-  2. 命中瞬間喺大型怪獸正上方播放大尺寸 `vfx-slash-cyan.webp`（普通）、`vfx-lightning-strike.webp`（3+ Combo 暴擊）或 `vfx-nova-burst.webp`（Boss 終結）。
-  3. 怪獸**閃白＋向後擊退震動（`enemyRecoil`）**，浮現大型金色傷害數字（`-25!` / `-45 CRIT!` / `KO!`），怪獸血條即時平滑扣減（帶白色殘血拖尾）。
-- **答錯序列（Monster → Hero，約 600ms）：**
-  1. 怪獸亮紅光並向左**猛衝撲擊（`enemyLunge`）**，噴出暗紅衝擊波打向主角（`projectileEnemyToHero`）。
-  2. 主角頭像**閃紅＋向後劇烈震動（`heroHurt`）**，主角身上疊加紅色受擊斬光，浮現醒目紅色 **`-1 HP!`** 跳字。
-  3. 整個戰鬥畫面觸發短促 **Screen Shake（`arenaShake`，280ms）** 與 **螢幕四邊紅色受擊暈影閃爍（`damageVignette`）**；被扣嗰粒 HP 水晶做一次破碎縮放動畫再變暗。
-  4. 若啟動 `+1 HP Elixir`，主角身上播放 `vfx-heal-aura.webp` 綠金回血光環並跳出 `+1 HP!`。
-- **節奏保護：** 答案解釋卡（`feedback-box`）延遲 `260ms` 滑入，等玩家先完整睇清「打中／俾打中」一瞬間，同時 `Next Turn →` 即時可按，完全唔卡流暢度。
+### Done Criteria（驗收標準）
+- `390×844` 手機直向視窗完整操作 **16 / 16 類題型**，無垂直爆版或遮擋作答區，0 console errors。
+- **0 次重組句子發音洩漏**：重組句子／亂序詞喺答題前與答題後皆完全隱藏主播放掣、停用 `Slow Echo`、無自動播放、無 Boss 關窗後偷播。
+- **防重複驗證：** 連玩 4 場 Stage 1 取得 **40 條完全不重複題目**，且第 1 場錯題（Leitner）於第 2 場冷卻、第 3 場再重練。
+- **20 / 20 張武器與寵物白底圖**（Nano Banana 同步後）通過 Pillow 自動驗證：四角 `RGB >= (245, 245, 245)`、平均亮度 `>= 180 / 255`，且 `aeq-media-v2` 強制舊機抓取新圖。
+- `scripts/validate_pack.py` 與 `scripts/qa_packs.py` 100% 通過（零 Schema 錯誤、零美式拼字、零答案洩漏、零違規 `allow_pre_audio`）。
+- 飛航模式離線正常載入全部新資產與題包。
 
 ---
 
-## 小朋友角度：點解會自己想繼續玩？（RPG 留存動力設計）
+## Root Cause #5 — 為何 Johannes 好快撞返重複題目（`v3.1` 即時修正）
 
-從 9 歲（Johannes）同 12 歲（Joshua）玩家角度出發，「答啱加分、升 Level」玩 1–2 次就會悶，因為**星晶幣冇得使、打完冇嘢帶走、下一場同上一場一模一樣**。參考 *Pokémon*、*Brawl Stars*、*Hades*、*Minecraft* 等小朋友會自發再開嘅 RPG 心理閉環，拆解出 **6 大留存引擎**（全數直接用返 `assets-manifest.json` 現成 `v1_core` 美術資產，零額外畫圖）：
-
-### A. 今次 Phase 1.2 即時落實（核心多巴胺閉環）
-
-| # | RPG 原素 | 小朋友心態（點解會上癮） | 具體設計（全用現有 `v1_core` 資產） |
-|---|----------|--------------------------|------------------------------------|
-| 1 | **錢有得使：迷你軍械庫（Armory）** | 「我儲夠 40 粒星晶幣買到把符文劍啦！下場試下幾勁！」（現時 Star Shards 係死數，冇花費出口） | Home 加一個大按鈕 **`Armory & Pets`**（`nav-armory.webp`＋`npc-smith.webp`），開放 4 件真實有用嘅裝備：<br>• **Runic Blade**（`gear-blade.webp`，35 ✦）：普通攻擊變金光斬擊＋額外 +5 傷害字<br>• **Arcane Lantern**（`gear-lantern.webp`，50 ✦）：每場 +1 次 `50/50 Prism` 使用次數<br>• **Aether Shield**（`gear-shield.webp`，65 ✦）：每場首次答錯**自動格擋 1 次傷害**（Shield Block 特效，唔扣 HP！）<br>• **Storm Core Amulet**（`gear-amulet.webp`，80 ✦）：每場額外 +25% Star Shards |
-| 2 | **同伴／養寵物出場幫手（Companion Pets）** | 「我想孵化條飛龍仔陪我打怪！」（*Pokémon* 收集＋陪伴感對 9–12 歲殺傷力極高） | 善用已有 `v1_core` 寵物：<br>• 4 隻學院寵物（`pet-kestrel` / `pet-finch` / `pet-tortoise` / `pet-fox`，45 ✦ 或完成 1 場解鎖對應分院寵物蛋）<br>• **Spark Wyvern**（`pet-drakelet.webp`）：**擊敗 Boss（The Void Archivist）免費孵化！**<br>• 裝備後，寵物頭像會**真係企喺戰鬥舞台主角側邊**，每當 3 連擊時會一齊發光衝刺補刀（`+PET ASSIST!`）！ |
-| 3 | **3 連擊儲氣必殺槽（Combo Overcharge）** | 「仲差 1 題就滿氣放雷電大招！」（令每一題都有即時小目標，唔係齋數 1/10） | 戰鬥舞台下方放 3 格發光充能格（⚡⚡⚡）：連續答對 3 題即進入 **OVERCHARGE**，主角邊框發電，下一題答啱直接觸發 `vfx-lightning-strike.webp` 全屏雷劈＋雙倍傷害數字＋額外 `+5 ✦`！ |
-| 4 | **手動撳爆寶箱（Tap-to-Open Chest）＋「差少少」鉤子** | 「等我親手撳開個箱睇抽到乜！」＋「喂，差 12 粒星晶幣就買到燈籠，玩多一鋪先！」（Near-Miss 效應） | 結算畫面**唔自動開箱**，先顯示震動發光嘅閉合寶箱（滿分或打贏 Boss 出 `ui-chest-legendary.webp` 傳說箱，其餘出 `reward-chest.webp`），要小朋友**親手點一下**先播 `anim-chest-open.mp4`／`anim-chest-legendary.mp4` 爆出獎勵卡片（`ui-card-aura.webp`）！<br>結算底部永遠顯示一條 **「Next Unlock 進度條」**（例：`Only 12 ✦ away from Arcane Lantern!` 或 `Beat Boss to hatch Spark Wyvern!`）。 |
-| 5 | **每日 3 項微任務（Daily Mini-Quests）** | 「今日仲差 1 個任務就拎晒 3 個印仔！」（直接拉動 14 日裸測自發開機，順便令仔主動去清錯題） | Home 顯示精簡 3 條每日任務（HKT 00:00 自動刷新，用 `ui-daily-stamp.webp` 蓋印）：<br>1. Finish 1 Trial（`+20 ✦`）<br>2. Land a 3x Combo Overcharge（`+25 ✦`）<br>3. Clear 1 word in Weakness Forge（`+30 ✦` — 把 Leitner 錯題溫習變成「領賞任務」，小朋友自己衝去清！） |
-| 6 | **防受挫友善機制（零白打原則）** | 「雖然輸咗，但我都賺到星晶幣買裝，仲有得報仇！」（9 歲最怕打輸歸零即刻棄坑） | 即使 HP 扣到 0 提早撤退，**100% 保留當場已賺 XP 同 Star Shards**，並於結算顯示鼓勵句（例：`So close! You reached Wave 3 — equip Aether Shield to block a hit!`）。 |
-
-### B. 預留至 Phase 2 / 3（配合 280 題正式版解鎖中長期黏性）
-
-| RPG 原素 | 留待 Phase 3 理由 | 使用現有資產 |
-|----------|-------------------|--------------|
-| **世界地圖節點闖關 + 怪物輪換** | 280 題分章節後，每關不同怪物組合先有探索感 | `map-world.webp`, `node-current/cleared/boss.webp`, `enemy-5`..`enemy-20` |
-| **Lv.5 主角覺醒進化 + 稀有頭像框** | 配合多日遊玩 XP 曲線，作為第 4–7 日大目標 | `avatar-weaver.webp`, `avatar-sentinel.webp`, `frame-gold.webp`, `frame-lightning.webp` |
-| **7 日登入寵物路線圖 + 成就獎盃牆** | 直接對應 14 日裸測 Day 3 / Day 7 留存關卡 | `pet-spark.webp`（Day 3）, `pet-lynx.webp`（Day 7）, `trophy-*.webp`（7 個獎盃） |
-| **怪物圖鑑收集（Bestiary）** | 收集「打贏過邊幾隻怪獸」嘅圖鑑格子（未遇見顯示 `ui-locked-monolith.webp` 剪影） | 全部 `v1_core` 怪物圖 |
+- **實測根因：** `v1-track-a.json` 每關（單一 `level_tier`）只有 **11–18 題**（Stage 1 只有 11 題，Stage 9 只有 9 題，Stage 10 只有 4 題）；舊版 `buildSessionQueue()` 並無任何 `recent_q_ids` 冷卻歷史，且每局強插最多 3 題 Leitner 弱點題（就算啱啱上一局先做完），所以第 2 場即刻撞返超過一半甚至 9/10 舊題。
+- **`v3.1` 防重複抽題引擎（`app.js`）：**
+  1. **近期冷卻紀錄：** 新增 `profile.recent_q_ids`（上限 45 題）與 `profile.last_battle_q_ids`，兼容舊存檔 `aeq_save_v1`。
+  2. **Leitner 1 場冷卻：** Campaign 關卡每場最多抽取 **2 題** 到期錯題，且跳過上一場剛做完嘅題目（`Weakness Forge` 專區則照舊全數提供）。
+  3. **6 層未見優先抽樣：** 同關未做＆非近期 → ±1 Tier 未做＆非近期 → ±2 Tier 未做＆非近期 → 全賽道未做＆非近期 → 非近期 → 最耐冇見過（LRU）兜底。
+  4. **題型穿插（`interleaveMechanics`）：** Turns 1–8 自動避免連續兩題同一種題型。
 
 ---
 
-## 執行步驟與驗證清單
+## Workstream 1 — 徹底杜絕重組句子音訊劇透（Anti-Spoiler Audio Gate · P0）
 
-1. **擴充存檔結構（向下兼容 `aeq_save_v1`）：** 在 `profile` 保留原欄位並補上預設值（`owned_gear`, `equipped_gear`, `owned_pets`, `equipped_pet`, `daily_quests`, `boss_defeats`, `tutorial_seen`），確保舊存檔／Base64 備份碼 100% 兼容唔會清零。
-2. **更新 `styles.css`：** 提亮背景與卡片、全面放大圖示、重構 Duel Arena（Hero＋寵物 vs 大怪獸＋充能必殺槽）、加入雙向攻擊／受擊／格擋／螢幕震動／紅邊閃爍 keyframes、加入 Armory Drawer 與 Tap-to-Open 寶箱樣式。
-3. **更新 `index.html`：** Home 頁加上 3 步選擇小標題＋分院介紹＋Daily 3 微任務條＋Armory & Pets 入口＋`?` 教學掣；新增 Mentor 快速教學 Modal、Armory & Pets Modal、結算手動開箱互動區與 Next Unlock 進度條；重構戰鬥 Duel Arena 與白話提示條。
-4. **更新 `app.js`：** 實作首次 Mentor 教學、雙向戰鬥動畫與時序控制、3 連擊 Overcharge 充能、裝備與寵物實戰效果（Aether Shield 自動格擋、Arcane Lantern +1 Prism、Runic Blade 加傷、寵物連擊補刀）、手動開箱＋Next Unlock 計算、每日 3 任務自動派獎與印章。
-5. **更新 `sw.js`：** 快取升版至 `aeq-core-v1.2`，並將新增即用嘅 `v1_core` 資產（`npc-mentor.webp`, `npc-smith.webp`, `ui-tutorial-banner.webp`, `ui-chest-legendary.webp`, `anim-chest-legendary.mp4`, `ui-card-aura.webp`, `ui-daily-stamp.webp`, `ui-locked-monolith.webp`, `nav-armory.webp`, 4 件 `gear-*`, 5 隻 `pet-*`）納入 `PHASE1_ESSENTIAL_URLS`。
-6. **實機視窗驗證（`390×844` 本地伺服器 + 瀏覽器截圖對照）：**
-   - 驗證 Home 頁亮度、大圖示、清晰步驟指示、每日微任務與 Mentor 教學。
-   - 驗證戰鬥頁大怪獸顯示、答啱打怪（含 3x Overcharge 雷擊與寵物補刀）、答錯被怪打中（紅邊＋震動＋`-1 HP`）與 Aether Shield 格擋。
-   - 驗證結算手動開箱 → 賺星晶幣 → Armory 買裝備／孵化寵物 → 裝備入下一局可見。
-   - 驗證 0 console errors 且 `aeq_save_v1` Base64 備份／還原依然正常。
-7. **部署：** 經你確認後 commit 並 push 至 `main` 更新 GitHub Pages，再交畀 Johannes 同 Joshua 實機覆測。
+### 問題根因
+- `scripts/generate_audio.py:55` 將 `grammar_fix_order` 嘅完整正解句子錄成 MP3。
+- `app.js:2087-2089` 依然顯示 `"Hint en-GB"`、`app.js:2564-2566` 答完切去 `"Hear en-GB"`、`app.js:2588` 啟用 `item-echo`、`app.js:3181-3185` 同 `app.js:3201-3208` 點擊即播完整答案句子。
+
+### 實作方案（改用白名單 Allowlist · 全程完全靜音）
+- **修改檔案：** `app.js`（`renderTurn`、`updateItemButtons`、`resolveTurn`、`btn-play-audio` listener、`item-echo` listener、`btn-enter-boss` listener）、`index.html`（`#echo-hint-txt`）、`scripts/qa_packs.py`。
+- **白名單常數與共用 Helper：**
+  ```js
+  const AUDIO_ALLOWED_MECHANICS = new Set(["mcq_audio_context", "tile_cloze_spell"]);
+
+  function isAudioAllowedForQuestion(q) {
+    if (!q || !q.audio_en_gb) return false;
+    if (q.allow_pre_audio === false) return false;
+    return AUDIO_ALLOWED_MECHANICS.has(q.mechanic) || q.allow_pre_audio === true;
+  }
+  ```
+- **具體封鎖位置：**
+  1. **全程靜音（答題前＋答題後皆封鎖）：** 若 `!isAudioAllowedForQuestion(q)`，隱藏 `#btn-play-audio`（`display: none`）、停用 `#item-echo` 並改副標為 `"Disabled here"`、移除 `resolveTurn` 嘅 `"Hear en-GB"` 切換、喺 `btn-play-audio` / `item-echo` click handler 加 hard guard，並阻止 `renderTurn` 自動播放與 `btn-enter-boss` 關窗後偷播。
+  2. **保留兼容：** `v1-track-a.json`、`v1-track-b.json`、`v1-diagnostic.json` 嘅 `grammar_fix_order` 喺毋須重錄音檔嘅情況下即時完全靜音。
+- **QA 自動審計（`scripts/qa_packs.py`）：**
+  - 新增強制檢查：任何非聽力題型（`grammar_fix_order`、`usage_*`、`rc_*`）若出現 `allow_pre_audio: true`，即時報錯 `FAIL`。
+
+---
+
+## Workstream 2 — 武器與寵物全面升級為「明亮純白背景」（White Studio Assets & Pedestal UI · P0）
+
+### 為何只改 CSS 無效？
+實測全部 20 張 `gear-*.webp` 與 `pet-*.webp` 均為 `1408×1408` **不透明 RGB WebP（無 Alpha 通道）**，四角為近黑 `RGB(0..7, 1..12, 9..29)`、平均亮度僅 `16.6–38.9 / 255`。現有 `styles.css:170-173` `.spotlight-art` 的藍光漸層完全被黑像素遮擋，CSS 無法憑空「變白」背景。
+
+### 完整資產清單（共 20 張 — 已備妥 [graphics-prompts-v3-white-gear-pets.md](graphics-prompts-v3-white-gear-pets.md)）
+
+| 類別 | 現役 `v3.0`（13 張，優先必做） | Season 2 預備（7 張，同步重繪） |
+|------|--------------------------------|---------------------------------|
+| **武器／裝備 `gear-*.webp`** | `gear-blade`, `gear-shield`, `gear-lantern`, `gear-amulet`, `gear-circlet`, `gear-cloak` | `gear-bow`, `gear-daggers`, `gear-spear`, `gear-gauntlet`, `gear-boots`, `gear-ring` |
+| **寵物 `pet-*.webp`** | `pet-drakelet`, `pet-kestrel`, `pet-finch`, `pet-tortoise`, `pet-fox`, `pet-spark`, `pet-lynx` | `pet-wolf` |
+
+### 雙層修正方案
+1. **Asset 層（Nano Banana 純白工作室底色生成＋壓縮）：**
+   - 家長將 [graphics-prompts-v3-white-gear-pets.md](graphics-prompts-v3-white-gear-pets.md) 內嘅 Prompt 貼入 **Gemini (Nano Banana)** 生成純白 `#FFFFFF` 無縫工作室背景＋明亮日光打光新圖，並存入 Google Drive **`RPG english/`**。
+   - 同步入 repo 後統一壓縮至 **`512×512` `.webp`**（手機清晰度綽綽有餘，同時減細約 60% 離線體積），並以 Pillow 自動驗證：四角平均 `RGB >= (245, 245, 245)`、整圖平均亮度 `>= 180 / 255`。
+2. **UI／CSS 層（`styles.css`、`index.html`、`app.js`）：**
+   - `v3.1` 先加入過渡性白框類別 `.gear-pet-art`（`background: #ffffff; filter: brightness(1.38) ...`），待白底 WebP 同步完成後將 `filter` 改為 `none` 並加上 `object-fit: contain`。
+   - 喺以下 **全部 6 個武器／寵物渲染位置** 以 `.gear-pet-art` 取代 `.spotlight-art`：
+     1. 紙娃娃裝備格 `.equip-slot`（已裝備時內層白底圖卡＋外框保留 Magic 青／Rare 金／Legendary 熔岩橙發光邊框）
+     2. 鐵匠舖裝備與寵物清單列 `.forge-item-row img`
+     3. 紙娃娃底部寵物掣 `.paperdoll-pet-btn img`
+     4. 主頁主角旁寵物徽章 `.home-pet-badge`
+     5. 戰鬥舞台寵物出場位 `.battle-pet-slot`
+     6. 結算下件解鎖預覽 `#next-unlock-img` 與教學 Modal 內裝備圖示（`index.html:505`）
+3. **Service Worker 強制更新快取（`sw.js` — 關鍵防呆）：**
+   - 由於 `sw.js:182` 會跳過 `MEDIA_CACHE` 中已存在嘅舊 URL，**只改圖檔唔升快取名會令舊手機永遠睇到舊黑圖！**
+   - 必須同步將 `SHELL_CACHE` 升至 `aeq-shell-v3.1`，並將 `MEDIA_CACHE` 升至 **`aeq-media-v2`**（或於更新清單加入清理舊 `aeq-media-v1` 邏輯）。
+
+---
+
+## Workstream 3 — 16 類 HK Primary 5 題型引擎與 Schema v2.0 設計（Multi-Mechanic Engine · P1）
+
+### Schema v2.0 擴充（`schema/pack.schema.json`、`scripts/validate_pack.py`、`scripts/qa_packs.py`）
+**100% 向下兼容 v1 舊題包**，新增以下可選欄位：
+- **Top-level 新增 `passages[]`：** 每篇含 `passage_id`、`title`、`text_type`（`diary` / `notice` / `story` / `email` / `leaflet` / `article` / `dialogue` / `news` / `blog`）、`body`（分段陣列）、`word_count`、`meta`（如發件人、日期、地點）。
+- **擴充 `domain`：** 由 `["vocab", "grammar"]` 擴至 `["vocab", "grammar", "usage", "reading"]`。
+- **Question 新增可選欄位：**
+  - `curriculum_tag`：精準對應 16 類官方標籤（如 `usage_cloze`、`reading_true_false` 等）。
+  - `passage_id`：關聯 `passages[]` 篇章。
+  - `stimulus`：額外結構化素材（如表單欄位 Notice/Poster、離線 SVG 圖表與標註座標 `pins[]`、多空格完形文段）。
+  - `accepted_answers[]`：容許同義／大小寫微調標準答案（用於造句／完整句子回答）。
+  - `pairs[]`：配對組 `[{ left, right }]`。
+  - `statements[]`：排序步驟或判斷敘述清單。
+  - `blanks[]`：多空格題每格選項與正解。
+  - `error_segments[]`：改錯題可點選詞塊清單與正解。
+  - `punctuation_slots[]`：標點插入槽與選項（`.` / `,` / `?` / `!` / `'` / `"` / 大寫）。
+  - `allow_pre_audio`：明確布林值，由 QA 審計把關。
+
+### 8 個模組化渲染器 ⇄ 全部 16 類 HK Primary 5 題型對應表
+
+| 渲染器（Mechanic ID） | 覆蓋課程類別（16/16） | 手機 `390×844` 互動設計 | 答題前聽力 |
+|----------------------|-----------------------|--------------------------|------------|
+| 1. `mcq_audio_context` / `reading_mcq` | **II.4 Multiple choice**（＋既有詞彙 MCQ） | 4 選 1 大按鈕卡片；閱讀題附 `📖 Read Passage` 抽屜。 | 詞彙允許；**閱讀禁用** |
+| 2. `cloze_bank_fill` | **I.1 Cloze**、**I.4 Filling in the blanks**、**II.1 Summary Cloze** | 短文內嵌高亮編號空格 `(1) ___` `(2) ___`（多格或單格）；下方點選 Word Bank 詞塊填入，支援點回取消與 `Clear`。 | **禁用** |
+| 3. `error_correction_tap` | **I.2 Error correction** | 句中每個詞塊可點擊；先點選「有錯嘅詞塊」（標紅），再從 3–4 個修正建議／詞塊或短輸入改正（或選 `No mistake` 變體）。 | **禁用** |
+| 4. `grammar_fix_order` / `sequence_order` | **I.3 Rearranging sentences**、**I.8 Jumbled words**、**II.3 Sequencing** | **重組／亂序詞：** 點詞塊排句（可含陷阱詞）；**事件排序：** 點選 4 張事件卡編排 `1 → 2 → 3 → 4` 次序。 | **嚴禁** |
+| 5. `guided_sentence_write` | **I.5 Sentence writing**、**II.2 Complete sentence answers** | **Hybrid 雙模式：** 預設「詞塊提示建構」降低細芒輸入阻力，旁設可選 **`⌨️ Type it myself`** 自由打字切換掣（用自己打字答啱額外 **`+20% CRIT 暴擊獎勵`**！），對照 `accepted_answers[]` 並做英式標點與句首大寫寬容校驗。 | **禁用** |
+| 6. `match_pairs` | **I.6 Matching**、**II.5 Matching** | 左右兩欄清晰大按鈕（3–4 對）；點左邊亮青光、點右邊連線配對，配啱鎖定並即時顯示顏色標記（A/B/C/D），可重選。 | **禁用** |
+| 7. `form_fill_extract` / `svg_labelling` | **I.7 Form filling**、**I.10 Labelling** | **填表：** 上方展示模擬學校通告／報名海報卡片，下方表格逐格點選詞庫／填值；**標籤：** 清晰 **白底離線內嵌 SVG 圖表** 帶編號圓點 `(1)–(4)`，點選編號並配對正確英文標籤。 | **禁用** |
+| 8. `punctuation_editor` / `true_false_check` | **I.9 Punctuation**、**II.6 True/False** | **標點：** 句子詞間顯示可點選圓槽 `[ · ]`，點槽輪換或彈出大號標點盤（`.` `,` `?` `!` `'` `"` `Aa`）；**True/False：** 大型雙按鈕 `TRUE` / `FALSE`（附篇章抽屜），答後高亮文中證據句。 | **禁用** |
+
+### 可摺合閱讀篇章抽屜（Passage Drawer）
+- 所有 Section II 閱讀題共用 `#btn-toggle-passage`（`📖 Read Passage`），點擊喺題目卡上方平滑展開 **高對比米白底深色字紙本卡片**（字體 `15px`、行距 `1.65`、標題／體裁標籤、可收合／鎖定）。
+- 同一戰鬥 Wave（Turns 6–10）共用同一篇章，第 1 題自動展開一次讓玩家閱讀，其後可隨時一按重睇。
+
+### RPG 戰鬥節奏、道具、技能與 Leitner 兼容矩陣
+- **10 回合 P.5 標準關卡編排：**
+  - **Wave 1（Turns 1–5）：** 多樣化 Section I Usage 混合題（每關至少涵蓋 4 種不同題型，唔再連續 5 題一樣）。
+  - **Wave 2（Turns 6–10）：** 鎖定 1 篇 HK P.5 閱讀篇章，連續出 4–5 題不同 Section II 題型，第 9–10 題配合 Boss／精英高潮收尾。
+- **道具與技能對應：**
+  - `50/50 Prism`：MCQ 消 2 錯項；Matching／Form／Cloze 自動鎖定 1 個正確配對／空格；True/False 改為高亮篇章關鍵證據句。
+  - `Slow Echo (0.75×)`：**僅喺白名單聽力題啟用**；其餘題型明確 disabled 並顯示提示 `"No audio on this type"`。
+  - `Truth Sight`（學者系主動技）：在排序／改錯／標點題標紅 1 個陷阱詞或指出錯詞所在區塊。
+  - `Time Warp`（法師職業技）：自動填好第 1 個正確詞塊／配對或標示正確順序首項。
+- **Leitner Weakness Forge 兼容：** 當閱讀題答錯進入弱點池，重抽回 Forge 時會自動跟隨 `passage_id` 掛載原篇章，唔會出現「冇文章睇點答」嘅斷裂問題。
+- **Parent Vault 數據升級：** 家長頁新增 **16 類題型準確率分項總表**（例如：`Error correction 60%`、`Rearranging 85%`、`True/False 90%`），一眼睇清 Johannes 邊類校內卷型最弱。
+
+---
+
+## Workstream 4 — HK Primary 5 專屬題庫設計（`packs/v2-track-p5.json` · P1–P2）
+
+### 獨立賽道與練習模式
+- **新增 Track：** **`track_p5` — Primary 5 Quest（HK P.4B–P.5 Exam Aligned · CEFR A2+–B1）**，可喺 Home／Parent Vault 一鍵切換為 Johannes 默認賽道；原有 `track_a`（A1–B1 基礎）與 `track_b`（Joshua B1–C1）100% 保留。
+- **新增 Practice Mode Filter（主頁快速選單）：**
+  - `Campaign Mix`（Usage + Reading 綜合闖關）
+  - `Section I: Usage Drill`（專攻 10 類運用題）
+  - `Section II: Reading Scroll`（專攻篇章閱讀 6 類題）
+  - `Weakness Forge`（Leitner 錯題重煉）
+
+### 題庫目標規模與品質管線
+- **總量（已按家長反饋大幅擴充至 300+ 題，可連玩 30 場唔撞題！）：** **300+ 題 Primary 5 原創題目**（10 關，每關 30+ 題題池）：
+  - **Section I: Usage — 約 180 題**（10 類平均每類 18 題）
+  - **Section II: Reading Comprehension — 約 120 題**（共 **15 篇原創 HK P.5 篇章**，每篇 160–240 字，覆蓋 6 類題型）
+  - **離線內嵌 SVG 圖表 — 10 張**（用於 `I.10 Labelling`：校園設施平面圖、單車結構、植物部位、海港設施、課室佈置、社區地圖、野餐用具、氣象儀器、回收設施、營地平面圖等，白底清晰向量圖，零外部圖片依賴）。
+- **自動化管線：** `scripts/build_track_p5.py` 生成 → `scripts/validate_pack.py`（Schema v2.0）→ `scripts/qa_packs.py`（跨包去重、`en-GB` 英式拼字檢查、零答案洩漏、零違規 `allow_pre_audio`）→ 產出 **`docs/p5-review-pack.md`** 供家長掃描簽核後正式上線。
+
+### 10 關 Primary 5 課程與篇章體裁矩陣
+
+| 關卡 | HK P.4B→P.5 核心文法／運用重點 | Section I 代表題型 | Section II 篇章體裁與主題 |
+|------|--------------------------------|--------------------|---------------------------|
+| Stage 1 | 時態溫習 & Past Continuous（`while / when`） | Blanks, Error correction, Rearranging | **Diary（日記）：** A Rainy Day at Ocean Park |
+| Stage 2 | Present Perfect（`already / yet / just / since / for`） | Cloze, Jumbled words, Form filling | **School Notice / Poster（通告）：** Autumn Charity Carnival |
+| Stage 3 | Conditionals Type 0 & 1（`if / unless`） | Rearranging, Sentence writing, Labelling (Plant) | **Short Story（故事）：** The Lantern Across the Harbour |
+| Stage 4 | 被動語態入門（Present & Past Passive） | Cloze, Error correction, Matching | **Leaflet（單張）：** Protecting Hong Kong Green Turtles |
+| Stage 5 | 關係代名詞（`who / which / where / that`） | Filling in the blanks, Labelling (Map), Punctuation | **Email（電郵）：** Planning a Birthday Surprise |
+| Stage 6 | 連詞運用（`although / because of / so...that / either...or`） | Rearranging, Sentence writing, Matching | **Magazine Article（雜誌文章）：** Young Inventors of Tomorrow |
+| Stage 7 | 介詞與短語動詞（Prepositions & Phrasal Verbs） | Cloze, Form filling, Labelling (Bicycle) | **Interview / Dialogue（訪問）：** Talking to a Tram Driver |
+| Stage 8 | 間接引語與引號標點（Reported Speech & Direct Quotes） | Punctuation, Error correction, Jumbled words | **Newspaper Report（新聞）：** Missing Puppy Found at Kowloon Park |
+| Stage 9 | 比較級／最高級與量詞（`fewer/less/too/enough`） | Blanks, Sentence writing, Labelling (Weather) | **Travel Blog（遊記）：** Our Weekend Trip to Cheung Chau |
+| Stage 10 | **P.5 綜合模擬卷 Boss 關（Full Exam Gauntlet）** | 全 10 類混合精華 | **Adventure Tale（長篇冒險故事）：** The Secret of the Clocktower |
+
+---
+
+## Phased Delivery Roadmap & Milestones
+
+```mermaid
+flowchart LR
+  A["v3.1 (Done)<br/>100% Mute Rearrange<br/>+ Anti-Repeat Queue"] --> B["v3.2 (Done)<br/>20 White-Bg WebPs + aeq-media-v2<br/>+ 20 Gear / 8 Pets / 16-Node Tree"]
+  B --> C["Phase B / v3.3 (Done)<br/>15 Gemini v4 WebPs (aeq-media-v3)<br/>+ Live Hero Gear Overlays<br/>+ Schema v2.0 + 16/16 Engine"]
+  C --> D["Phase C / v3.4 (Done)<br/>track_p5 310 Qs / 15 Passages<br/>+ 10 SVGs + Review Pack"]
+  D --> E["Phase D / v3.5 (Done)<br/>Approved + 390x844 E2E 16/16<br/>+ Offline Verified & Live"]
+```
+
+| 階段 | 目標版本 | 核心交付 | 狀態／重點 |
+|------|----------|----------|------------|
+| **Phase A** | `v3.1` | 重組句子全程禁音 + 防重複抽題引擎（45 題冷卻 + Leitner 1 場冷卻）+ 白框過渡 | ✅ 已完成 |
+| **Phase A+** | `v3.2` | 同步 Drive **20 張純白底武器／寵物 (`512×512` WebP)** + `aeq-media-v2` + **3 支魔杖、Spellbook、20 件裝備、8 隻寵物（解鎖 Frost Pup）、16 節點 4 分支技能樹** | ✅ 已完成 |
+| **Phase B** | `v3.3` | 同步 **15 張 Gemini v4 魔杖／神裝／法術圖示 WebP（`aeq-media-v3`）** + **零補圖 Hero 動態裝備光環／浮空徽章疊層** + Schema v2.0、Validator/QA 升級、`mechanics-v2.js` 10 個渲染器、可摺合篇章抽屜、P.5 Focus 篩選、Parent Vault 16 類準確率 | ✅ 已完成 |
+| **Phase C** | `v3.4` | 模組化 `scripts/p5_data/` → `packs/v2-track-p5.json`（**310 題 = 190 Usage + 120 Reading、15 篇篇章、10 張白底 SVG、16/16 類別、10/10 關卡**）+ `docs/p5-review-pack.md` + 關卡難度分層抽題＋篇章連續分組 | ✅ 已完成並由 Justin Wu 簽核 `approved` |
+| **Phase D** | `v3.5` | 修正 `cloze_bank_fill` 題幹重複及紙娃娃浮空裝備徽章 CSS 覆蓋、實機 `390×844` Playwright E2E（全部 16/16 類＋8 張截圖核查）＋飛航離線測試（`aeq-shell-v3.5` / `aeq-media-v3`）＋推送至 GitHub Pages | ✅ 已完成上線，可進行 **Johannes Playtest #3** |
+
+---
+
+## 已拍板決定（Confirmed Decisions — 2026-12-27）
+
+1. **重組句子全程完全禁音：** 提交前與提交後皆禁止英文發音；擴展至全部 P.5 非聽力題型（`310/310` 靜音，實機 16/16 雙向確認）。
+2. **35 張 Gemini Nano Banana 新圖全部同步上線：** 20 張 v3 白底裝備／寵物＋15 張 v4 魔杖／神裝／法術圖示 WebP（`MEDIA_CACHE = aeq-media-v3`、`SHELL_CACHE = aeq-shell-v3.5`）。
+3. **Hero 上裝即時外觀變化（零額外角色大圖）：** CSS/DOM 疊層實作（`gear-aura-fire/ice/arcane/mythic`、浮空武器與副手徽章、頭飾冠冕徽章、換裝閃光），已修正紙娃娃圖片尺寸 scoping 並截圖確認。
+4. **`v2-track-p5.json` 已簽核 `approved`（Justin Wu）並部署至 GitHub Pages：** 舊手機開 app 後請喺 Parent Vault 撳 **Force App Update**（或聯網下拉重整一次）即刻載入 `v3.5`。
+

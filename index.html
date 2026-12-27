@@ -70,7 +70,7 @@
           <div class="avatar-stage">
             <img id="home-avatar-img" class="avatar-img" src="assets/img/hero-full-ranger.webp" alt="Your Hero">
             <img id="home-frame-overlay" class="frame-overlay" src="assets/img/frame-bronze.webp" alt="">
-            <img id="home-pet-badge" class="home-pet-badge spotlight-art" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
+            <img id="home-pet-badge" class="home-pet-badge gear-pet-art" src="assets/img/pet-kestrel.webp" alt="Equipped Pet">
           </div>
           <div class="hero-info">
             <div class="hero-name-row">
@@ -155,6 +155,15 @@
           </div>
         </div>
 
+        <div id="p5-mode-row" class="p5-mode-row" style="display:none;">
+          <span style="font-weight:800;color:var(--cyan);">📚 P.5 Focus:</span>
+          <div class="p5-mode-pills">
+            <button class="p5-mode-btn active" type="button" data-p5mode="all">🎯 Mix</button>
+            <button class="p5-mode-btn" type="button" data-p5mode="usage">📝 Usage</button>
+            <button class="p5-mode-btn" type="button" data-p5mode="reading">📖 Reading</button>
+          </div>
+        </div>
+
         <button id="btn-start-trial" class="btn-primary" type="button">
           <span id="btn-start-icon">🚪</span>
           <span id="btn-start-label">Take 20-Q Sorting Trial</span>
@@ -217,7 +226,7 @@
               <img id="hero-battle-frame" class="hero-battle-frame" src="assets/img/frame-bronze.webp" alt="">
               <img id="hero-vfx-overlay" class="hero-vfx-overlay" src="assets/img/vfx-heal-aura.webp" alt="">
               <div id="hero-hurt-slash" class="hero-hurt-slash"></div>
-              <img id="battle-pet-slot" class="battle-pet-slot spotlight-art" src="assets/img/pet-kestrel.webp" alt="Companion">
+              <img id="battle-pet-slot" class="battle-pet-slot gear-pet-art" src="assets/img/pet-kestrel.webp" alt="Companion">
             </div>
             <div class="hero-battle-tag">
               <span id="hero-battle-name">YOU</span>
@@ -247,6 +256,7 @@
             <span id="mp-3" class="mana-pip"></span>
             <span id="mp-4" class="mana-pip"></span>
             <span id="mp-5" class="mana-pip"></span>
+            <span id="mp-6" class="mana-pip" style="display:none;"></span>
           </div>
           <div class="enemy-hp-track">
             <div id="enemy-hp-trail" class="enemy-hp-trail" style="width: 100%;"></div>
@@ -270,6 +280,20 @@
             <img src="assets/img/ui-btn-audio.webp" alt="">
             <span id="audio-btn-label">Play en-GB</span>
           </button>
+        </div>
+
+        <div id="passage-drawer-wrap" class="passage-drawer-wrap" style="display:none;">
+          <button id="btn-toggle-passage" class="passage-toggle-btn" type="button" aria-expanded="false">
+            <span id="passage-toggle-title">📖 Read Passage</span>
+            <span id="passage-toggle-chevron">▼</span>
+          </button>
+          <div id="passage-paper" class="passage-paper">
+            <div class="passage-paper-head">
+              <strong id="passage-paper-title"></strong>
+              <span id="passage-paper-type" class="passage-type-pill"></span>
+            </div>
+            <div id="passage-paper-body" class="passage-paper-body"></div>
+          </div>
         </div>
 
         <p id="q-prompt" class="q-prompt">Loading battle...</p>
@@ -304,7 +328,7 @@
               <span id="charge-echo" class="item-charge">0.75×</span>
             </div>
             <strong>Slow Echo</strong>
-            <small>Slower voice</small>
+            <small id="echo-hint-txt">Slower voice</small>
           </button>
           <button id="item-potion" class="item-btn" type="button">
             <div class="item-btn-top">
@@ -342,7 +366,7 @@
 
       <div id="next-unlock-box" class="next-unlock-box">
         <div class="next-unlock-top">
-          <img id="next-unlock-img" class="spotlight-art" src="assets/img/gear-blade.webp" alt="">
+          <img id="next-unlock-img" class="gear-pet-art" src="assets/img/gear-blade.webp" alt="">
           <div style="flex:1;min-width:0;">
             <div id="next-unlock-title" style="font-size:13px;font-weight:900;color:var(--gold);">Next Unlock</div>
             <div id="next-unlock-sub" style="font-size:11px;color:var(--text-muted);margin:2px 0 5px;">Collect Star Shards!</div>
@@ -387,7 +411,7 @@
 
         <div class="sheet-tabs" role="tablist">
           <button id="tab-gear" class="sheet-tab active" type="button" data-tab="gear">⚔️ Equipment</button>
-          <button id="tab-skills" class="sheet-tab" type="button" data-tab="skills">✨ Skill Tree</button>
+          <button id="tab-skills" class="sheet-tab" type="button" data-tab="skills">🪄 Spells &amp; Skills</button>
           <button id="tab-lore" class="sheet-tab" type="button" data-tab="lore">📖 Chronicle</button>
         </div>
 
@@ -402,11 +426,15 @@
 
             <div class="paperdoll-center">
               <div class="paperdoll-hero-box">
+                <div id="paperdoll-aura-ring" class="hero-gear-aura"></div>
                 <img id="paperdoll-hero-img" src="assets/img/hero-full-ranger.webp" alt="Hero Full Body">
+                <div id="paperdoll-crown-fx" class="hero-crown-fx" style="display:none;"></div>
+                <img id="paperdoll-float-weapon" class="hero-float-gear weapon-float gear-pet-art" src="" alt="" style="display:none;">
+                <img id="paperdoll-float-offhand" class="hero-float-gear offhand-float gear-pet-art" src="" alt="" style="display:none;">
                 <div id="paperdoll-class-banner" class="paperdoll-class-banner">LV.1 Astral Ranger</div>
               </div>
               <button id="slot-pet" class="paperdoll-pet-btn" type="button" data-slot="pet">
-                <img id="paperdoll-pet-img" class="spotlight-art" src="assets/img/ui-locked-monolith.webp" alt="">
+                <img id="paperdoll-pet-img" class="gear-pet-art" src="assets/img/ui-locked-monolith.webp" alt="">
                 <span id="paperdoll-pet-label">Tap to Equip Pet</span>
               </button>
             </div>
@@ -502,7 +530,7 @@
             <div><strong>2. Watch Enemy Intent:</strong> When a monster glows <strong>🔥 Heavy Charge (2 HP)</strong>, cast a Shield or Stun skill!</div>
           </div>
           <div class="guide-item">
-            <img class="spotlight-art" src="assets/img/gear-blade.webp" alt="">
+            <img class="gear-pet-art" src="assets/img/gear-blade.webp" alt="">
             <div><strong>3. Diablo Gear &amp; Skill Tree:</strong> Open <strong>Hero &amp; Skills</strong> to equip 6 slots, temper weapons, and spend Level-Up Skill Points!</div>
           </div>
         </div>
@@ -624,12 +652,18 @@
           <div class="btn-row">
             <button id="btn-switch-track-a" class="btn-small" type="button">Track A (A1–B1)</button>
             <button id="btn-switch-track-b" class="btn-small gold" type="button">Track B (B1–C1)</button>
+            <button id="btn-switch-track-p5" class="btn-small" type="button">Primary 5 (HK P.5)</button>
             <button id="btn-rerun-diagnostic" class="btn-small" type="button">Re-run 20-Q Gate</button>
           </div>
         </div>
 
         <div class="parent-section">
-          <h4>Offline PWA Diagnostic (v3.0 · 270 en-GB MP3s)</h4>
+          <h4>HK Primary 5 — 16-Category Accuracy</h4>
+          <div id="parent-category-grid" class="parent-cat-grid"></div>
+        </div>
+
+        <div class="parent-section">
+          <h4>Offline PWA Diagnostic (v3.5 · Track P.5 310 Qs + 270 en-GB MP3s)</h4>
           <div id="parent-sw-info" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Checking cache...</div>
           <div class="btn-row">
             <button id="btn-test-offline-audio" class="btn-small" type="button">Test en-GB Audio</button>
@@ -668,6 +702,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
+  <script src="mechanics-v2.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
