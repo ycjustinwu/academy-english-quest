@@ -19,6 +19,9 @@
     "I.8 Jumbled words",
     "I.9 Punctuation",
     "I.10 Labelling",
+    "I.11 High-Frequency Vocab",
+    "I.12 Parts of Speech",
+    "I.13 Sentence Structure",
     "II.1 Summary Cloze",
     "II.2 Complete sentence answers",
     "II.3 Sequencing",
@@ -40,7 +43,8 @@
     form_fill_extract: { icon: "assets/img/icon-mode-grammar.webp", text: "📋 Form Filling" },
     svg_labelling: { icon: "assets/img/icon-mode-vocab.webp", text: "🏷️ Label Diagram" },
     punctuation_editor: { icon: "assets/img/icon-mode-grammar.webp", text: "❗ Fix Punctuation" },
-    true_false_check: { icon: "assets/img/icon-mode-vocab.webp", text: "⚖️ True or False" }
+    true_false_check: { icon: "assets/img/icon-mode-vocab.webp", text: "⚖️ True or False" },
+    pos_tag_pick: { icon: "assets/img/icon-mode-grammar.webp", text: "🏷️ Word & POS Lab" }
   };
 
   const V2_MECHANICS = new Set([
@@ -53,7 +57,8 @@
     "form_fill_extract",
     "svg_labelling",
     "punctuation_editor",
-    "true_false_check"
+    "true_false_check",
+    "pos_tag_pick"
   ]);
 
   function isV2Mechanic(mech) {
@@ -971,6 +976,26 @@
     container.appendChild(grid);
   }
 
+  /* ================= 11. Word & POS Lab (pos_tag_pick) ================= */
+  function renderPosTagPick(q, container, ctx) {
+    const card = document.createElement("div");
+    card.className = "pos-sentence-card";
+    if (q.pos_clue) {
+      const pill = document.createElement("div");
+      pill.className = "pos-clue-pill";
+      pill.textContent = q.pos_clue;
+      card.appendChild(pill);
+    }
+    const textEl = document.createElement("div");
+    textEl.className = "pos-sentence-text";
+    const escaped = ctx.escapeHtml(q.sentence_context || "");
+    textEl.innerHTML = escaped.replace(/\[([^\]]+)\]/g, '<mark class="pos-highlight">$1</mark>');
+    card.appendChild(textEl);
+    container.appendChild(card);
+
+    renderReadingMcq(q, container, ctx);
+  }
+
   /* ================= Unified Entry Points ================= */
   function render(q, container, ctx) {
     turnState = null;
@@ -986,12 +1011,13 @@
       case "svg_labelling": return renderSvgLabelling(q, container, ctx);
       case "punctuation_editor": return renderPunctuation(q, container, ctx);
       case "true_false_check": return renderTrueFalse(q, container, ctx);
+      case "pos_tag_pick": return renderPosTagPick(q, container, ctx);
       default: return renderReadingMcq(q, container, ctx);
     }
   }
 
   function applyHint(q, container, ctx, _kind) {
-    if (q.mechanic === "reading_mcq" && Array.isArray(q.hint_eliminates)) {
+    if ((q.mechanic === "reading_mcq" || q.mechanic === "pos_tag_pick") && Array.isArray(q.hint_eliminates)) {
       container.querySelectorAll(".choice-btn").forEach((btn) => {
         if (q.hint_eliminates.includes(btn.dataset.choice)) {
           btn.classList.add("eliminated");

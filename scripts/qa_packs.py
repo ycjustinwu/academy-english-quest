@@ -47,7 +47,7 @@ US_SPELLING_PATTERNS = [
 NON_LISTENING_MECHANICS = {
     "grammar_fix_order", "reading_mcq", "cloze_bank_fill", "error_correction_tap",
     "sequence_order", "guided_sentence_write", "match_pairs", "form_fill_extract",
-    "svg_labelling", "punctuation_editor", "true_false_check",
+    "svg_labelling", "punctuation_editor", "true_false_check", "pos_tag_pick",
     "usage_rearrange", "usage_jumbled_words", "usage_error_correction",
     "usage_punctuation", "usage_sentence_writing", "usage_cloze",
     "usage_matching", "usage_form_filling", "usage_labelling",
@@ -130,6 +130,8 @@ def audit_packs(pack_paths, check_audio=True):
                 q["explanation_brief"],
                 q.get("statement", ""),
                 q.get("evidence_quote", ""),
+                q.get("sentence_context", ""),
+                q.get("pos_clue", ""),
                 " ".join(q.get("choices", [])),
                 " ".join(q.get("tiles", [])),
                 " ".join(q.get("word_bank", [])),
@@ -155,7 +157,7 @@ def audit_packs(pack_paths, check_audio=True):
             all_ok = False
             print(f"ERROR [{pid}] Non-en-GB spelling detected: {us_hits[:10]}")
 
-        extra_cat = f" | p5_cats={len(cat_counts)}/16" if cat_counts else ""
+        extra_cat = f" | p5_cats={len(cat_counts)}/19" if cat_counts else ""
         print(
             f"STATS [{pid}]: total={len(pack['questions'])} | "
             f"domains={dict(dom_counts)} | cefr={dict(sorted(cefr_counts.items()))} | "

@@ -1,20 +1,23 @@
-# HK Primary 5 題庫審批清單 — Phase C (`v3.4` · 310 Qs)
+# HK Primary 5–6 題庫審批清單 — Phase E–G (`v3.9` · 480 Qs)
 
-- **生成日期：** 2026-12-27 HKT (UTC+8)
-- **題包版本：** `v2-track-p5` v`1.0.0` (`approval.status = approved`)
-- **總覽統計：** **310 題**（Section I Usage **190 題** ＋ Section II Reading **120 題**）、**15 篇原創篇章**、**10 張白底離線 SVG 圖**、**16 / 16 類別**、**10 / 10 關卡**
-- **靜音與品質保障：** 全部 310 題均為非聽力題型（`0` 音訊洩漏劇透），統一採用 `en-GB` 英式拼字與香港小學課程標準。家長抽查確認後即可講聲 `approve` 轉為 `approved`。
+- **生成日期：** 2026-12-30 HKT (UTC+8)
+- **題包版本：** `v2-track-p5` v`2.0.0` (`approval.status = approved`)
+- **總覽統計：** **480 題**（Section I Usage **360 題** ＋ Section II Reading **120 題**）、**15 篇原創篇章**、**10 張白底離線 SVG 圖**、**19 / 19 類別**、**10 / 10 關卡**
+- **靜音與品質保障：** 全部 480 題均為非聽力題型（`0` 音訊洩漏劇透），統一採用 `en-GB` 英式拼字與香港小學課程標準。
 
 ---
 
 ## Part 1 — 總覽表
 
-### 表 1：全部 16 類課程類別分佈
+### 表 1：全部 19 類課程類別分佈
 
 | 課程類別 | 題數 | 渲染器 (`mechanic`) | 涵蓋關卡 (Tier) |
 |----------|------|---------------------|-----------------|
 | **I.1 Cloze** | 20 | `cloze_bank_fill` | T1–T10 (10 關) |
 | **I.10 Labelling** | 16 | `svg_labelling` | T1–T10 (10 關) |
+| **I.11 High-Frequency Vocab** | 80 | `cloze_bank_fill`, `match_pairs`, `pos_tag_pick`, `reading_mcq` | T1–T10 (10 關) |
+| **I.12 Parts of Speech** | 45 | `cloze_bank_fill`, `error_correction_tap`, `pos_tag_pick` | T1–T10 (10 關) |
+| **I.13 Sentence Structure** | 45 | `error_correction_tap`, `grammar_fix_order`, `guided_sentence_write`, `match_pairs` | T1–T10 (10 關) |
 | **I.2 Error correction** | 20 | `error_correction_tap` | T1–T10 (10 關) |
 | **I.3 Rearranging sentences** | 20 | `grammar_fix_order` | T1–T10 (10 關) |
 | **I.4 Filling in the blanks** | 20 | `cloze_bank_fill` | T1–T10 (10 關) |
@@ -34,16 +37,16 @@
 
 | 關卡 | Usage | Reading | 總題數 | Boss 菁英題 | CEFR |
 |------|-------|---------|--------|-------------|------|
-| **Stage 1 (T1)** | 20 | 16 | **36** | 3 | A2 |
-| **Stage 2 (T2)** | 19 | 16 | **35** | 4 | A2 |
-| **Stage 3 (T3)** | 19 | 8 | **27** | 6 | A2 |
-| **Stage 4 (T4)** | 20 | 16 | **36** | 7 | A2 |
-| **Stage 5 (T5)** | 20 | 8 | **28** | 3 | A2 |
-| **Stage 6 (T6)** | 20 | 16 | **36** | 11 | B1 |
-| **Stage 7 (T7)** | 20 | 8 | **28** | 4 | B1 |
-| **Stage 8 (T8)** | 19 | 16 | **35** | 9 | B1 |
-| **Stage 9 (T9)** | 17 | 8 | **25** | 6 | B1 |
-| **Stage 10 (T10)** | 16 | 8 | **24** | 18 | B1 |
+| **Stage 1 (T1)** | 34 | 16 | **50** | 3 | A2 |
+| **Stage 2 (T2)** | 38 | 16 | **54** | 5 | A2 |
+| **Stage 3 (T3)** | 38 | 8 | **46** | 8 | A2 |
+| **Stage 4 (T4)** | 39 | 16 | **55** | 8 | A2 |
+| **Stage 5 (T5)** | 43 | 8 | **51** | 9 | A2 |
+| **Stage 6 (T6)** | 42 | 16 | **58** | 13 | B1 |
+| **Stage 7 (T7)** | 39 | 8 | **47** | 11 | B1 |
+| **Stage 8 (T8)** | 37 | 16 | **53** | 16 | B1 |
+| **Stage 9 (T9)** | 29 | 8 | **37** | 15 | B1 |
+| **Stage 10 (T10)** | 21 | 8 | **29** | 23 | B1 |
 
 ### 表 3：15 篇原創 HK Primary 5 閱讀篇章目錄
 
@@ -80,9 +83,94 @@
 | 9 | `SVG_HARBOUR_PROMENADE` | Victoria Harbour Waterfront | 1 |
 | 10 | `SVG_CAMPSITE_MAP` | Sai Kung Country Park Campsite | 1 |
 
+### 表 5：P.5–P.6 高頻必學詞彙表（共 80 字，`I.11 High-Frequency Vocab`）
+
+| ID | 單字 (`target_word`) | Tier | 題型 (`mechanic`) | 詞性 / 提示 |
+|----|----------------------|------|-------------------|-------------|
+| `P5-V-001` | **improve** | T1 | `pos_tag_pick` | Verb · make better |
+| `P5-V-002` | **strive** | T2 | `pos_tag_pick` | Verb · work very hard to reach a goal |
+| `P5-V-003` | **punctual** | T1 | `pos_tag_pick` | Adjective · arriving on time |
+| `P5-V-004` | **immediately** | T1 | `pos_tag_pick` | Adverb · at once, without waiting |
+| `P5-V-005` | **practise** | T1 | `pos_tag_pick` | Verb (en-GB) · train regularly |
+| `P5-V-006` | **result** | T1 | `reading_mcq` | Meaning / Usage |
+| `P5-V-007` | **alarm** | T1 | `reading_mcq` | Meaning / Usage |
+| `P5-V-008` | **impressive** | T2 | `pos_tag_pick` | Adjective · causing admiration |
+| `P5-V-009` | **continue** | T1 | `pos_tag_pick` | Verb · keep doing without stopping |
+| `P5-V-010` | **consider** | T2 | `reading_mcq` | Meaning / Usage |
+| `P5-V-011` | **support** | T2 | `pos_tag_pick` | Verb · help and encourage |
+| `P5-V-012` | **responsible** | T2 | `pos_tag_pick` | Adjective · in charge and trustworthy |
+| `P5-V-013` | **development** | T3 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-014` | **revision** | T2 | `reading_mcq` | Meaning / Usage |
+| `P5-V-015` | **however** | T3 | `pos_tag_pick` | Linking adverb · shows contrast |
+| `P5-V-016` | **snore** | T2 | `reading_mcq` | Meaning / Usage |
+| `P5-V-017` | **exercise** | T1 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-018` | **resolution** | T3 | `reading_mcq` | Meaning / Usage |
+| `P5-V-019` | **attention** | T2 | `pos_tag_pick` | Noun · careful focus |
+| `P5-V-020` | **regular** | T3 | `match_pairs` | Meaning / Usage |
+| `P5-V-021` | **diligent** | T3 | `pos_tag_pick` | Adjective · hard-working and careful |
+| `P5-V-022` | **cautious** | T4 | `pos_tag_pick` | Adjective · careful about risks |
+| `P5-V-023` | **generous** | T3 | `reading_mcq` | Meaning / Usage |
+| `P5-V-024` | **reliable** | T4 | `pos_tag_pick` | Adjective · dependable and trustworthy |
+| `P5-V-025` | **confident** | T3 | `pos_tag_pick` | Adjective · sure of your own ability |
+| `P5-V-026` | **patient** | T3 | `reading_mcq` | Meaning / Usage |
+| `P5-V-027` | **cooperate** | T4 | `pos_tag_pick` | Verb · work together as a team |
+| `P5-V-028` | **encourage** | T4 | `pos_tag_pick` | Verb · give hope or confidence |
+| `P5-V-029` | **persuade** | T5 | `reading_mcq` | Meaning / Usage |
+| `P5-V-030` | **apologise** | T4 | `pos_tag_pick` | Verb (en-GB) · say sorry politely |
+| `P5-V-031` | **appreciate** | T5 | `reading_mcq` | Meaning / Usage |
+| `P5-V-032` | **hesitate** | T5 | `pos_tag_pick` | Verb · pause before acting |
+| `P5-V-033` | **determine** | T6 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-034` | **achieve** | T4 | `reading_mcq` | Meaning / Usage |
+| `P5-V-035` | **effort** | T4 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-036` | **attitude** | T5 | `pos_tag_pick` | Noun · way of thinking or feeling |
+| `P5-V-037` | **courage** | T5 | `reading_mcq` | Meaning / Usage |
+| `P5-V-038` | **honesty** | T5 | `pos_tag_pick` | Noun · telling the truth |
+| `P5-V-039` | **respect** | T4 | `reading_mcq` | Meaning / Usage |
+| `P5-V-040` | **leadership** | T6 | `match_pairs` | Meaning / Usage |
+| `P5-V-041` | **environment** | T5 | `pos_tag_pick` | Noun · air, water, land, and nature around us |
+| `P5-V-042` | **pollute** | T5 | `pos_tag_pick` | Verb · make dirty or harmful |
+| `P5-V-043` | **conserve** | T6 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-044` | **recycle** | T5 | `reading_mcq` | Meaning / Usage |
+| `P5-V-045` | **protect** | T5 | `pos_tag_pick` | Verb · keep safe from danger |
+| `P5-V-046` | **resource** | T6 | `reading_mcq` | Meaning / Usage |
+| `P5-V-047` | **energy** | T6 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-048` | **discover** | T5 | `pos_tag_pick` | Verb · find something previously unknown |
+| `P5-V-049` | **experiment** | T6 | `reading_mcq` | Meaning / Usage |
+| `P5-V-050` | **invent** | T6 | `pos_tag_pick` | Verb · design and create something new |
+| `P5-V-051` | **observe** | T7 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-052` | **investigate** | T7 | `reading_mcq` | Meaning / Usage |
+| `P5-V-053` | **solution** | T6 | `pos_tag_pick` | Noun · answer to a problem |
+| `P5-V-054` | **consequence** | T8 | `reading_mcq` | Meaning / Usage |
+| `P5-V-055` | **equipment** | T7 | `pos_tag_pick` | Uncountable noun · tools/gear (no -s) |
+| `P5-V-056` | **community** | T6 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-057` | **volunteer** | T6 | `reading_mcq` | Meaning / Usage |
+| `P5-V-058` | **citizen** | T7 | `pos_tag_pick` | Noun · member of a city or nation |
+| `P5-V-059` | **charity** | T7 | `reading_mcq` | Meaning / Usage |
+| `P5-V-060` | **tradition** | T8 | `match_pairs` | Meaning / Usage |
+| `P5-V-061` | **gradually** | T7 | `pos_tag_pick` | Adverb · slowly over time |
+| `P5-V-062` | **occasionally** | T8 | `pos_tag_pick` | Adverb · from time to time |
+| `P5-V-063` | **frequently** | T8 | `reading_mcq` | Meaning / Usage |
+| `P5-V-064` | **eventually** | T8 | `pos_tag_pick` | Adverb · finally, after delay |
+| `P5-V-065` | **fortunately** | T7 | `pos_tag_pick` | Adverb · by good luck |
+| `P5-V-066` | **obviously** | T8 | `reading_mcq` | Meaning / Usage |
+| `P5-V-067` | **therefore** | T9 | `pos_tag_pick` | Connective · for that reason / as a result |
+| `P5-V-068` | **moreover** | T9 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-069` | **nevertheless** | T10 | `reading_mcq` | Meaning / Usage |
+| `P5-V-070` | **meanwhile** | T9 | `pos_tag_pick` | Linking adverb · at the same time |
+| `P5-V-071` | **enormous** | T7 | `pos_tag_pick` | Adjective · extremely large |
+| `P5-V-072` | **essential** | T8 | `pos_tag_pick` | Adjective · absolutely needed |
+| `P5-V-073` | **familiar** | T8 | `reading_mcq` | Meaning / Usage |
+| `P5-V-074` | **curious** | T7 | `pos_tag_pick` | Adjective · keen to explore or know |
+| `P5-V-075` | **anxious** | T9 | `pos_tag_pick` | Adjective · worried or uneasy |
+| `P5-V-076` | **grateful** | T7 | `reading_mcq` | Meaning / Usage |
+| `P5-V-077` | **exhausted** | T8 | `cloze_bank_fill` | Meaning / Usage |
+| `P5-V-078` | **fascinating** | T9 | `reading_mcq` | Meaning / Usage |
+| `P5-V-079` | **convenient** | T9 | `pos_tag_pick` | Adjective · handy, easy, saves effort |
+| `P5-V-080` | **permanent** | T10 | `match_pairs` | Meaning / Usage |
+
 ---
 
-## Part 2 — 20% 分層抽樣審批題（共 63 / 310 題，橫跨全部 16 類與 10 關）
+## Part 2 — 20% 分層抽樣審批題（共 97 / 480 題，橫跨全部 19 類與 10 關）
 
 | ID | Tier | 類別 | 渲染器 | 題幹 Prompt | 正解 Answer | 簡短解釋 |
 |----|------|------|--------|-------------|-------------|----------|
@@ -93,6 +181,40 @@
 | `P5-U-175` | T1 | I.10 Labelling | `svg_labelling` | Read the clues and label Pins A–D on the school floor plan: | **Library / Music Room / Tuck Shop / Art Room** | Use position words ('top-left', 'opposite', 'below', 'beside') to match each room to its pin. |
 | `P5-U-180` | T4 | I.10 Labelling | `svg_labelling` | Match each Hong Kong recycling bin (Pins A–D) to the waste it collects: | **waste paper / aluminium cans / plastic bottles / glass bottles** | Remember Hong Kong's recycling bin colours: blue = paper, yellow = aluminium cans, brown = plastic bottles. |
 | `P5-U-183` | T7 | I.10 Labelling | `svg_labelling` | Label the four waterfront landmarks from West (A) to East (D): | **Clocktower / Cultural Centre / Ferry Terminal / Space Museum** | Notice the pier juts out into Victoria Harbour directly above Pin C! |
+| `P5-V-001` | T1 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the best word for the blank in this New Year goal: | **improve** | 'Improve' is a verb meaning to make something better or get better at a skill. |
+| `P5-V-007` | T1 | I.11 High-Frequency Vocab | `reading_mcq` | Dad set his alarm for 6:30 a.m. so we would not miss the ferry. What is an 'alarm' in this sentence? | **A loud sound or clock signal to wake someone up** | An 'alarm' is a warning sound or clock bell that wakes you up or alerts you to danger. |
+| `P5-V-010` | T2 | I.11 High-Frequency Vocab | `reading_mcq` | Before choosing a club, please consider how much free time you have. Which word is closest to 'consider'? | **Think carefully about** | 'Consider' means to think carefully about something before making a decision. |
+| `P5-V-019` | T2 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the noun that fits the phrase 'pay close ___': | **attention** | 'Pay attention to' is a key collocation meaning to listen or watch carefully. |
+| `P5-V-021` | T3 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the adjective describing a hard-working pupil: | **diligent** | 'Diligent' means showing steady, careful effort in your studies or work. |
+| `P5-V-024` | T4 | I.11 High-Frequency Vocab | `pos_tag_pick` | Choose the best adjective for a friend you can trust: | **reliable** | 'Reliable' means someone you can count on to keep promises and do the job well. |
+| `P5-V-035` | T4 | I.11 High-Frequency Vocab | `cloze_bank_fill` | A positive (1) ___ and steady (2) ___ turn hard topics into easy wins. | **attitude / effort** | 'Attitude' is your mindset toward something; 'effort' is the hard energy you put in. |
+| `P5-V-036` | T5 | I.11 High-Frequency Vocab | `pos_tag_pick` | Select the noun describing someone's outlook or mindset: | **attitude** | An 'attitude' is the way you think and behave towards people or tasks. |
+| `P5-V-044` | T5 | I.11 High-Frequency Vocab | `reading_mcq` | What does it mean to 'recycle' empty aluminium drink cans? | **Turn used materials into new useful products** | To 'recycle' means to sort and reprocess waste materials so they can be used again. |
+| `P5-V-043` | T6 | I.11 High-Frequency Vocab | `cloze_bank_fill` | We should (1) ___ clean water by taking shorter showers and (2) ___ clean paper in the blue bin. | **conserve / recycle** | 'Conserve' means save and avoid wasting; 'recycle' means process used items into new ones. |
+| `P5-V-053` | T6 | I.11 High-Frequency Vocab | `pos_tag_pick` | Select the noun for a way to solve a problem: | **solution** | A 'solution' is the answer or plan that successfully fixes a problem. |
+| `P5-V-055` | T7 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the uncountable noun for tools needed in a sport: | **equipment** | 'Equipment' is an uncountable noun in English — never add '-s' to make 'equipments'! |
+| `P5-V-071` | T7 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the stronger adjective for 'very huge': | **enormous** | 'Enormous' means extremely big — a stronger upgrade from 'big' for P.6 compositions. |
+| `P5-V-062` | T8 | I.11 High-Frequency Vocab | `pos_tag_pick` | Select the adverb meaning now and then, not often: | **occasionally** | 'Occasionally' means sometimes, but not regularly or very often. |
+| `P5-V-073` | T8 | I.11 High-Frequency Vocab | `reading_mcq` | Her cheerful voice sounded familiar, though I could not recall her name. What does 'familiar' mean? | **Well known to you from before** | Something 'familiar' is easy to recognise because you have seen or heard it before. |
+| `P5-V-075` | T9 | I.11 High-Frequency Vocab | `pos_tag_pick` | Pick the adjective meaning worried and nervous: | **anxious** | 'Anxious' means feeling worried, nervous, or uneasy about what might happen. |
+| `P5-P-001` | T1 | I.12 Parts of Speech | `pos_tag_pick` | Identify the part of speech of the highlighted word: | **Noun** | It comes after 'your kind' (possessive + adjective), so 'support' acts as a noun here. |
+| `P5-P-016` | T2 | I.12 Parts of Speech | `pos_tag_pick` | Choose the right word form from the 'decide' family: | **decision** | After the article and adjective 'a wonderful', English needs the noun 'decision'. |
+| `P5-P-018` | T3 | I.12 Parts of Speech | `pos_tag_pick` | Select the right word-family form to fit the slot: | **revision** | After the possessive noun phrase 'your exam', use the noun 'revision'. |
+| `P5-P-021` | T4 | I.12 Parts of Speech | `pos_tag_pick` | Pick the adverb that modifies 'waited': | **patiently** | To explain HOW the crowd waited, add -ly to make the adverb 'patiently'. |
+| `P5-P-011` | T5 | I.12 Parts of Speech | `pos_tag_pick` | What part of speech is the highlighted word in this clause? | **Adjective** | It sits before the noun 'jacket' and describes its weight, so it is an adjective. |
+| `P5-P-040` | T5 | I.12 Parts of Speech | `error_correction_tap` | Fix the confused adjective describing a dull movie: | **boring** | Use -ing ('boring') to describe the thing that causes the feeling, and -ed ('bored') for how a person feels. |
+| `P5-P-029` | T6 | I.12 Parts of Speech | `pos_tag_pick` | Select the abstract noun from the 'honest' family: | **honesty** | A possessive name ('Maya's') is followed by a noun: 'honesty'. |
+| `P5-P-033` | T7 | I.12 Parts of Speech | `cloze_bank_fill` | Good habits (1) ___ over time, and steady (2) ___ needs (3) ___ practice every week. | **develop / development / regular** | Subject 'Good habits' takes plural verb 'develop'; 'steady' needs noun 'development'; 'practice' needs adjective 'regular'. |
+| `P5-P-030` | T8 | I.12 Parts of Speech | `pos_tag_pick` | Pick the adjective from the 'courage' family: | **courageous** | Use the adjective 'courageous' to describe the noun 'firefighter'. |
+| `P5-S-001` | T1 | I.13 Sentence Structure | `error_correction_tap` | Fix the missing linking verb in this sentence: | **is very** | Every English clause needs a verb — never skip 'is/am/are' before an adjective! |
+| `P5-S-004` | T2 | I.13 Sentence Structure | `error_correction_tap` | Fix the double-connective mistake: | **he** | Never write 'Although ... but' together. Choose one connective only. |
+| `P5-S-006` | T3 | I.13 Sentence Structure | `error_correction_tap` | Fix the extra preposition before 'home': | **home** | Never say 'go/walk to home' — drop 'to' and simply say 'walked home'. |
+| `P5-S-041` | T3 | I.13 Sentence Structure | `match_pairs` | Match each starting clause with its logical ending: | **4 pairs matched** | Check the connective word first: reason ('Because'), contrast ('Although'), negative condition ('Unless'), time ('After'). |
+| `P5-S-010` | T5 | I.13 Sentence Structure | `error_correction_tap` | Check the noun after 'one of': | **friends.** | After 'one of the / my ...', always use a plural noun ('friends')! |
+| `P5-S-012` | T6 | I.13 Sentence Structure | `error_correction_tap` | Fix the pattern after 'suggest': | **visiting** | After 'suggest', use an -ing verb ('suggested visiting'), not 'to + verb'. |
+| `P5-S-043` | T6 | I.13 Sentence Structure | `match_pairs` | Match each sentence start with the right relative clause: | **4 pairs matched** | Use 'who' (people), 'where' (places), 'which' (things), and 'whose' (possession). |
+| `P5-S-027` | T8 | I.13 Sentence Structure | `grammar_fix_order` | Watch word order inside an embedded question: | **Do you know where the library is?** | After 'Do you know where', use statement order ('the library is'), NOT 'is the library'! |
+| `P5-S-029` | T9 | I.13 Sentence Structure | `grammar_fix_order` | Arrange the passive sentence cleanly: | **Two new bridges were built last year.** | Passive order: Subject + 'were' + past participle ('built') + time phrase ('last year'). |
 | `P5-U-021` | T1 | I.2 Error correction | `error_correction_tap` | Find the grammar mistake and pick the correct replacement: | **bought** | 'Buy' is an irregular verb — its past simple form is 'bought', not 'buyed'. |
 | `P5-U-026` | T3 | I.2 Error correction | `error_correction_tap` | Find the grammar mistake and pick the correct replacement: | **do** | 'Unless' already means 'if not' — say 'Unless you hurry' (do hurry), never 'Unless you don't'! |
 | `P5-U-031` | T6 | I.2 Error correction | `error_correction_tap` | Find the grammar mistake and pick the correct replacement: | **still** | Never use 'but' together with 'although' — drop 'but' or replace it with 'still'. |

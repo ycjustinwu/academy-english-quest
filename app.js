@@ -13,6 +13,24 @@
   const PROFILES_KEY = "aeq_profiles_v1";
   const MAX_HERO_SLOTS = 4;
   const SFX_KEY = "aeq_sfx_enabled";
+  const FONT_SCALE_KEY = "aeq_font_scale";
+  const ALLOWED_FONT_SCALES = new Set(["1", "1.12", "1.24"]);
+
+  function applyFontScale(scale) {
+    let val = String(scale || "");
+    if (!ALLOWED_FONT_SCALES.has(val)) {
+      try { val = localStorage.getItem(FONT_SCALE_KEY) || "1"; } catch (_e) { val = "1"; }
+    }
+    if (!ALLOWED_FONT_SCALES.has(val)) val = "1";
+    document.documentElement.style.setProperty("--font-scale", val);
+    try { localStorage.setItem(FONT_SCALE_KEY, val); } catch (_e) {}
+    document.querySelectorAll(".font-scale-btn[data-fscale]").forEach((btn) => {
+      const isAct = btn.dataset.fscale === val;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", String(isAct));
+    });
+  }
+
   const PACK_URLS = {
     diagnostic: "packs/v1-diagnostic.json",
     track_a: "packs/v1-track-a.json",
@@ -31,7 +49,7 @@
   const TRACK_META = {
     track_a: { id: "track_a", name: "Track A · Academy Core", range: "A1–B1", packId: "v1-track-a", defaultCount: 120 },
     track_b: { id: "track_b", name: "Track B · Academy Vanguard", range: "B1–C1", packId: "v1-track-b", defaultCount: 120 },
-    track_p5: { id: "track_p5", name: "Primary 5 · HK Syllabus", range: "16 Cats", packId: "v2-track-p5", defaultCount: 310 }
+    track_p5: { id: "track_p5", name: "Primary 5–6 · HK Syllabus", range: "19 Cats", packId: "v2-track-p5", defaultCount: 480 }
   };
 
   function normalizeTrackId(tr) {
@@ -739,7 +757,7 @@
       };
     }
     if (p.track !== "track_a" && p.track !== "track_b" && p.track !== "track_p5") p.track = "track_a";
-    if (p.p5_mode !== "all" && p.p5_mode !== "usage" && p.p5_mode !== "reading") p.p5_mode = "all";
+    if (!["all", "usage", "reading", "vocab", "weakness"].includes(p.p5_mode)) p.p5_mode = "all";
     if (!p.category_stats || typeof p.category_stats !== "object") p.category_stats = {};
     if (!FRAME_CATALOG.some((f) => f.id === p.frame)) p.frame = "bronze";
     if (!p.slots || typeof p.slots !== "object") {
@@ -2104,6 +2122,8 @@
 
     // 1. Pull up to 2 due Leitner items (respecting P.5 mode filter) with a 1-battle cooldown
     const p5Mode = activeTrack === "track_p5" ? (save.profile.p5_mode || "all") : "all";
+    const isP5VocabQ = (q) => q.curriculum_tag === "I.11 High-Frequency Vocab";
+    const isP5WeaknessQ = (q) => q.curriculum_tag === "I.12 Parts of Speech" || q.curriculum_tag === "I.13 Sentence Structure";
     const dueSorted = poolKeys
       .filter((k) => {
         const q = questionByKey[k];
@@ -2111,6 +2131,8 @@
         if (activeTrack === "track_p5") {
           if (p5Mode === "usage" && q.domain === "reading") return false;
           if (p5Mode === "reading" && q.domain !== "reading") return false;
+          if (p5Mode === "vocab" && !isP5VocabQ(q)) return false;
+          if (p5Mode === "weakness" && !isP5WeaknessQ(q)) return false;
         }
         return true;
       })
@@ -2126,6 +2148,8 @@
     if (activeTrack === "track_p5") {
       const usagePool = allTrackQs.filter((q) => q.domain !== "reading");
       const readingPool = allTrackQs.filter((q) => q.domain === "reading");
+      const vocabPool = allTrackQs.filter(isP5VocabQ);
+      const structurePosPool = allTrackQs.filter(isP5WeaknessQ);
 
       const pickFrom = (pool, count) => {
         const picked = [];
@@ -2217,6 +2241,20 @@
       }
       if (p5Mode === "reading") {
         return groupByPassage([...selected, ...pickReadingGrouped(rem)]);
+      }
+      if (p5Mode === "vocab") {
+        const vPicked = pickFrom(vocabPool, rem);
+        if (selected.length + vPicked.length < targetSize) {
+          vPicked.push(...pickFrom(usagePool, targetSize - selected.length - vPicked.length));
+        }
+        return interleaveMechanics([...selected, ...vPicked]);
+      }
+      if (p5Mode === "weakness") {
+        const wPicked = pickFrom(structurePosPool, rem);
+        if (selected.length + wPicked.length < targetSize) {
+          wPicked.push(...pickFrom(usagePool, targetSize - selected.length - wPicked.length));
+        }
+        return interleaveMechanics([...selected, ...wPicked]);
       }
       // Mix mode: target 5 Usage + 5 Reading (accounting for Leitner items & backfilling any deficit)
       const lwUsage = selected.filter((q) => q.domain !== "reading");
@@ -2769,7 +2807,7 @@
         if (pPaperTitle) pPaperTitle.textContent = passage.title;
         if (pPaperType) pPaperType.textContent = String(passage.text_type || "reading").toUpperCase();
         if (pPaperBody) {
-          const metaLine = passage.meta ? `<p style="font-size:11px;color:#4a5568;font-style:italic;margin-bottom:6px;">${escapeHtml(passage.meta)}</p>` : "";
+          const metaLine = passage.meta ? `<p class="passage-meta-line">${escapeHtml(passage.meta)}</p>` : "";
           const paras = (Array.isArray(passage.body) ? passage.body : [String(passage.body || "")])
             .map((line) => `<p>${escapeHtml(line)}</p>`).join("");
           pPaperBody.innerHTML = metaLine + paras;
@@ -4257,6 +4295,54 @@
       });
     }
 
+    function openPassageReaderModal() {
+      if (!session) return;
+      const q = session.queue[session.idx];
+      const passage = q && q.passage_id ? passageById[q.passage_id] : null;
+      if (!passage) return;
+      const modal = $("modal-passage-reader");
+      if (!modal) return;
+      const rTitle = $("reader-modal-title");
+      const rType = $("reader-modal-type");
+      const rBody = $("reader-modal-body");
+      if (rTitle) rTitle.textContent = passage.title || "Reading Passage";
+      if (rType) rType.textContent = String(passage.text_type || "reading").toUpperCase();
+      if (rBody) {
+        const metaLine = passage.meta ? `<p class="passage-meta-line">${escapeHtml(passage.meta)}</p>` : "";
+        const paras = (Array.isArray(passage.body) ? passage.body : [String(passage.body || "")])
+          .map((line) => `<p>${escapeHtml(line)}</p>`).join("");
+        rBody.innerHTML = metaLine + paras;
+        rBody.scrollTop = 0;
+      }
+      modal.classList.add("show");
+      playSfx("tap");
+    }
+
+    const btnExpandPassage = $("btn-expand-passage");
+    if (btnExpandPassage) btnExpandPassage.addEventListener("click", openPassageReaderModal);
+    const closeReader = () => {
+      const modal = $("modal-passage-reader");
+      if (modal) modal.classList.remove("show");
+      playSfx("tap");
+    };
+    const btnCloseReader = $("btn-close-reader");
+    if (btnCloseReader) btnCloseReader.addEventListener("click", closeReader);
+    const btnCloseReaderX = $("btn-close-reader-x");
+    if (btnCloseReaderX) btnCloseReaderX.addEventListener("click", closeReader);
+    const modalReader = $("modal-passage-reader");
+    if (modalReader) {
+      modalReader.addEventListener("click", (e) => {
+        if (e.target === modalReader) closeReader();
+      });
+    }
+
+    document.querySelectorAll(".font-scale-btn[data-fscale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFontScale(btn.dataset.fscale || "1");
+        playSfx("tap");
+      });
+    });
+
     document.querySelectorAll(".p5-mode-btn[data-p5mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         save.profile.p5_mode = btn.dataset.p5mode || "all";
@@ -4447,6 +4533,7 @@
   }
 
   /* ---------------- Boot ---------------- */
+  applyFontScale();
   renderHome();
   bindEvents();
   initServiceWorker();

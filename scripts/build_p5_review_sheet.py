@@ -34,18 +34,18 @@ def main():
             passage_tier[pid] = min(passage_tier.get(pid, 99), q["level_tier"])
 
     lines = [
-        "# HK Primary 5 題庫審批清單 — Phase C (`v3.4` · 310 Qs)",
+        "# HK Primary 5–6 題庫審批清單 — Phase E–G (`v3.9` · 480 Qs)",
         "",
-        "- **生成日期：** 2026-12-27 HKT (UTC+8)",
+        "- **生成日期：** 2026-12-30 HKT (UTC+8)",
         f"- **題包版本：** `{pack['pack_id']}` v`{pack['pack_version']}` (`approval.status = {pack['approval']['status']}`)",
-        f"- **總覽統計：** **{len(qs)} 題**（Section I Usage **{len(usage_qs)} 題** ＋ Section II Reading **{len(reading_qs)} 題**）、**{len(passages)} 篇原創篇章**、**{len(ALL_SVGS)} 張白底離線 SVG 圖**、**{len(cats_map)} / 16 類別**、**{len(tiers_map)} / 10 關卡**",
-        "- **靜音與品質保障：** 全部 310 題均為非聽力題型（`0` 音訊洩漏劇透），統一採用 `en-GB` 英式拼字與香港小學課程標準。家長抽查確認後即可講聲 `approve` 轉為 `approved`。",
+        f"- **總覽統計：** **{len(qs)} 題**（Section I Usage **{len(usage_qs)} 題** ＋ Section II Reading **{len(reading_qs)} 題**）、**{len(passages)} 篇原創篇章**、**{len(ALL_SVGS)} 張白底離線 SVG 圖**、**{len(cats_map)} / 19 類別**、**{len(tiers_map)} / 10 關卡**",
+        f"- **靜音與品質保障：** 全部 {len(qs)} 題均為非聽力題型（`0` 音訊洩漏劇透），統一採用 `en-GB` 英式拼字與香港小學課程標準。",
         "",
         "---",
         "",
         "## Part 1 — 總覽表",
         "",
-        "### 表 1：全部 16 類課程類別分佈",
+        "### 表 1：全部 19 類課程類別分佈",
         "",
         "| 課程類別 | 題數 | 渲染器 (`mechanic`) | 涵蓋關卡 (Tier) |",
         "|----------|------|---------------------|-----------------|",
@@ -105,7 +105,19 @@ def main():
     for idx, (name, title, _) in enumerate(ALL_SVGS, 1):
         lines.append(f"| {idx} | `{name}` | {title} | {svg_count[name]} |")
 
-    # Stratified 20% Sample (~62 Qs, ~4 per category across all 10 tiers)
+    vocab_qs = [q for q in qs if q["curriculum_tag"] == "I.11 High-Frequency Vocab"]
+    lines += [
+        "",
+        f"### 表 5：P.5–P.6 高頻必學詞彙表（共 {len(vocab_qs)} 字，`I.11 High-Frequency Vocab`）",
+        "",
+        "| ID | 單字 (`target_word`) | Tier | 題型 (`mechanic`) | 詞性 / 提示 |",
+        "|----|----------------------|------|-------------------|-------------|",
+    ]
+    for q in sorted(vocab_qs, key=lambda x: x["id"]):
+        clue = (q.get("pos_clue") or "Meaning / Usage").replace("|", "/")
+        lines.append(f"| `{q['id']}` | **{q.get('target_word', '')}** | T{q['level_tier']} | `{q['mechanic']}` | {clue} |")
+
+    # Stratified 20% Sample across all 19 categories
     sample = []
     for cat in sorted(cats_map.keys()):
         items = sorted(cats_map[cat], key=lambda q: (q["level_tier"], q["id"]))
@@ -122,7 +134,7 @@ def main():
         "",
         "---",
         "",
-        f"## Part 2 — 20% 分層抽樣審批題（共 {len(sample)} / {len(qs)} 題，橫跨全部 16 類與 10 關）",
+        f"## Part 2 — 20% 分層抽樣審批題（共 {len(sample)} / {len(qs)} 題，橫跨全部 19 類與 10 關）",
         "",
         "| ID | Tier | 類別 | 渲染器 | 題幹 Prompt | 正解 Answer | 簡短解釋 |",
         "|----|------|------|--------|-------------|-------------|----------|",

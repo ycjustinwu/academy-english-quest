@@ -1,8 +1,8 @@
 {
   "pack_id": "v2-track-p5",
-  "pack_version": "1.0.0",
+  "pack_version": "2.0.0",
   "track": "track_p5",
-  "title": "Primary 5 Quest — HK Exam Full Pack (310 Qs)",
+  "title": "Primary 5–6 Quest — Complete HK Exam Pack (480 Qs)",
   "cefr_range": [
     "A2",
     "B1"
@@ -11,7 +11,7 @@
   "approval": {
     "status": "approved",
     "approved_by": "Justin Wu",
-    "approved_at": "2026-12-27T13:20:00+08:00",
+    "approved_at": "2026-12-30T01:00:00+08:00",
     "review_method": "wordlist_scan_plus_20pct_sample"
   },
   "passages": [
@@ -8826,6 +8826,4420 @@
       "evidence_quote": "I will keep practising my reading aloud every evening, and I hope to enter the solo verse speaking class again next autumn.",
       "answer": "True",
       "explanation_brief": "Paragraph 3 directly states his evening practice plan.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-001",
+      "leitner_key": "p5:voc_improve",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "improve",
+      "prompt": "Pick the best word for the blank in this New Year goal:",
+      "sentence_context": "Leo writes neatly every evening because he wants to [___] his handwriting.",
+      "pos_clue": "Verb · make better",
+      "choices": [
+        "improve",
+        "damage",
+        "ignore",
+        "borrow"
+      ],
+      "hint_eliminates": [
+        "damage",
+        "ignore"
+      ],
+      "answer": "improve",
+      "explanation_brief": "'Improve' is a verb meaning to make something better or get better at a skill.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-002",
+      "leitner_key": "p5:voc_strive",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "strive",
+      "prompt": "Choose the word that matches trying very hard:",
+      "sentence_context": "The choir members [___] to sing every note clearly before the school concert.",
+      "pos_clue": "Verb · work very hard to reach a goal",
+      "choices": [
+        "strive",
+        "whisper",
+        "forget",
+        "delay"
+      ],
+      "hint_eliminates": [
+        "whisper",
+        "forget"
+      ],
+      "answer": "strive",
+      "explanation_brief": "'Strive' means to make a great, determined effort to achieve something.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-003",
+      "leitner_key": "p5:voc_punctual",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "punctual",
+      "prompt": "Select the right adjective for someone who arrives on time:",
+      "sentence_context": "Maya is always [___]; she enters the classroom five minutes before the bell rings.",
+      "pos_clue": "Adjective · arriving on time",
+      "choices": [
+        "punctual",
+        "careless",
+        "sleepy",
+        "selfish"
+      ],
+      "hint_eliminates": [
+        "careless",
+        "sleepy"
+      ],
+      "answer": "punctual",
+      "explanation_brief": "'Punctual' describes someone who is never late and always arrives on time.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-004",
+      "leitner_key": "p5:voc_immediately",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "immediately",
+      "prompt": "Choose the best adverb for acting right away:",
+      "sentence_context": "When the fire alarm rang, the pupils lined up in the corridor [___].",
+      "pos_clue": "Adverb · at once, without waiting",
+      "choices": [
+        "immediately",
+        "rarely",
+        "slowly",
+        "politely"
+      ],
+      "hint_eliminates": [
+        "rarely",
+        "slowly"
+      ],
+      "answer": "immediately",
+      "explanation_brief": "'Immediately' means right away or without any delay.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-005",
+      "leitner_key": "p5:voc_practise",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "practise",
+      "prompt": "Pick the correct British English verb spelling for the blank:",
+      "sentence_context": "Before the gala, Ethan will [___] his violin piece for an hour every night.",
+      "pos_clue": "Verb (en-GB) · train regularly",
+      "choices": [
+        "practise",
+        "practice",
+        "promise",
+        "publish"
+      ],
+      "hint_eliminates": [
+        "practice",
+        "promise"
+      ],
+      "answer": "practise",
+      "explanation_brief": "In British English, 'practise' (with -s-) is the verb, while 'practice' (with -c-) is the noun.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-006",
+      "leitner_key": "p5:voc_result",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "result",
+      "prompt": "After weeks of revision, Anna was delighted with her test result. What does 'result' mean here?",
+      "choices": [
+        "The final score or outcome",
+        "A difficult homework sheet",
+        "A classroom rule",
+        "A quiet afternoon nap"
+      ],
+      "hint_eliminates": [
+        "A difficult homework sheet",
+        "A classroom rule"
+      ],
+      "answer": "The final score or outcome",
+      "explanation_brief": "A 'result' is the outcome, mark, or effect produced by an action or test.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-007",
+      "leitner_key": "p5:voc_alarm",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "alarm",
+      "prompt": "Dad set his alarm for 6:30 a.m. so we would not miss the ferry. What is an 'alarm' in this sentence?",
+      "choices": [
+        "A loud sound or clock signal to wake someone up",
+        "A waterproof raincoat",
+        "A ferry ticket machine",
+        "A heavy school bag"
+      ],
+      "hint_eliminates": [
+        "A waterproof raincoat",
+        "A ferry ticket machine"
+      ],
+      "answer": "A loud sound or clock signal to wake someone up",
+      "explanation_brief": "An 'alarm' is a warning sound or clock bell that wakes you up or alerts you to danger.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-008",
+      "leitner_key": "p5:voc_impressive",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "impressive",
+      "prompt": "Select the adjective describing an amazing science display:",
+      "sentence_context": "The judges praised Chloe's [___] model of Hong Kong's tram system.",
+      "pos_clue": "Adjective · causing admiration",
+      "choices": [
+        "impressive",
+        "ordinary",
+        "boring",
+        "broken"
+      ],
+      "hint_eliminates": [
+        "ordinary",
+        "boring"
+      ],
+      "answer": "impressive",
+      "explanation_brief": "'Impressive' describes something so good or well done that people admire it.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-009",
+      "leitner_key": "p5:voc_continue",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "continue",
+      "prompt": "Pick the verb that means to keep going:",
+      "sentence_context": "Even after a short drizzle, the scouts chose to [___] their hike to the lookout.",
+      "pos_clue": "Verb · keep doing without stopping",
+      "choices": [
+        "continue",
+        "cancel",
+        "hide",
+        "freeze"
+      ],
+      "hint_eliminates": [
+        "cancel",
+        "hide"
+      ],
+      "answer": "continue",
+      "explanation_brief": "'Continue' means to carry on doing something instead of stopping.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-010",
+      "leitner_key": "p5:voc_consider",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "consider",
+      "prompt": "Before choosing a club, please consider how much free time you have. Which word is closest to 'consider'?",
+      "choices": [
+        "Think carefully about",
+        "Shout loudly about",
+        "Laugh quickly at",
+        "Throw away"
+      ],
+      "hint_eliminates": [
+        "Shout loudly about",
+        "Laugh quickly at"
+      ],
+      "answer": "Think carefully about",
+      "explanation_brief": "'Consider' means to think carefully about something before making a decision.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-011",
+      "leitner_key": "p5:voc_support",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "support",
+      "prompt": "Choose the verb that shows friends cheering for you:",
+      "sentence_context": "Our whole class came to the hall to [___] Ben during the speech contest.",
+      "pos_clue": "Verb · help and encourage",
+      "choices": [
+        "support",
+        "scold",
+        "interrupt",
+        "refuse"
+      ],
+      "hint_eliminates": [
+        "scold",
+        "interrupt"
+      ],
+      "answer": "support",
+      "explanation_brief": "'Support' means to help, encourage, or stand by someone when they need it.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-012",
+      "leitner_key": "p5:voc_responsible",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "responsible",
+      "prompt": "Select the adjective for a trustworthy class monitor:",
+      "sentence_context": "As library monitor, Kelly is [___] for keeping the storybooks in neat order.",
+      "pos_clue": "Adjective · in charge and trustworthy",
+      "choices": [
+        "responsible",
+        "jealous",
+        "noisy",
+        "greedy"
+      ],
+      "hint_eliminates": [
+        "jealous",
+        "noisy"
+      ],
+      "answer": "responsible",
+      "explanation_brief": "If you are 'responsible' for a task, you have the duty to take care of it properly.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-013",
+      "leitner_key": "p5:voc_development",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "development",
+      "prompt": "Good sleep and daily reading are vital for the (1) ___ of young minds, while daily notes help with exam (2) ___.",
+      "blanks": [
+        "development",
+        "revision"
+      ],
+      "word_bank": [
+        "development",
+        "revision",
+        "pollution",
+        "mistake"
+      ],
+      "answer": "development / revision",
+      "explanation_brief": "'Development' means steady growth or progress; 'revision' means reviewing work before a test.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-014",
+      "leitner_key": "p5:voc_revision",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "revision",
+      "prompt": "Sam made colourful flashcards for his English revision. What is 'revision'?",
+      "choices": [
+        "Reviewing lessons you learnt before a test",
+        "Skipping classes on Friday",
+        "Decorating the sports hall",
+        "Packing for a picnic"
+      ],
+      "hint_eliminates": [
+        "Skipping classes on Friday",
+        "Decorating the sports hall"
+      ],
+      "answer": "Reviewing lessons you learnt before a test",
+      "explanation_brief": "'Revision' is the British English noun for studying notes again to prepare for exams.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-015",
+      "leitner_key": "p5:voc_however",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "however",
+      "prompt": "Choose the linking adverb that shows contrast:",
+      "sentence_context": "The hike was steep and tiring; [___], the sunset at the peak looked magical.",
+      "pos_clue": "Linking adverb · shows contrast",
+      "choices": [
+        "however",
+        "because",
+        "before",
+        "besides"
+      ],
+      "hint_eliminates": [
+        "because",
+        "before"
+      ],
+      "answer": "however",
+      "explanation_brief": "'However' introduces a contrasting idea and is usually followed by a comma.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-016",
+      "leitner_key": "p5:voc_snore",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "snore",
+      "prompt": "Grandpa began to snore gently in his armchair after lunch. What does 'snore' mean?",
+      "choices": [
+        "Make loud breathing sounds while asleep",
+        "Write neatly in a diary",
+        "Stir hot soup quietly",
+        "Hum a tune while running"
+      ],
+      "hint_eliminates": [
+        "Write neatly in a diary",
+        "Stir hot soup quietly"
+      ],
+      "answer": "Make loud breathing sounds while asleep",
+      "explanation_brief": "To 'snore' is to breathe loudly through the nose or mouth while sleeping.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-017",
+      "leitner_key": "p5:voc_exercise",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "exercise",
+      "prompt": "Doing morning (1) ___ keeps your heart strong, and a (2) ___ sleep schedule helps you stay alert.",
+      "blanks": [
+        "exercise",
+        "regular"
+      ],
+      "word_bank": [
+        "exercise",
+        "regular",
+        "homework",
+        "sudden"
+      ],
+      "answer": "exercise / regular",
+      "explanation_brief": "'Exercise' is physical activity for health; 'regular' means happening at steady, repeated times.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-018",
+      "leitner_key": "p5:voc_resolution",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "resolution",
+      "prompt": "On New Year's Day, Zoe made a resolution to read one book each week. What is a 'resolution'?",
+      "choices": [
+        "A firm promise to do something better",
+        "A secret password for a game",
+        "A rainy weather warning",
+        "A torn bus ticket"
+      ],
+      "hint_eliminates": [
+        "A secret password for a game",
+        "A rainy weather warning"
+      ],
+      "answer": "A firm promise to do something better",
+      "explanation_brief": "A 'resolution' is a strong decision or promise to change a habit or achieve a goal.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-019",
+      "leitner_key": "p5:voc_attention",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "attention",
+      "prompt": "Pick the noun that fits the phrase 'pay close ___':",
+      "sentence_context": "Please pay close [___] to the safety rules before entering the science lab.",
+      "pos_clue": "Noun · careful focus",
+      "choices": [
+        "attention",
+        "argument",
+        "holiday",
+        "accident"
+      ],
+      "hint_eliminates": [
+        "argument",
+        "holiday"
+      ],
+      "answer": "attention",
+      "explanation_brief": "'Pay attention to' is a key collocation meaning to listen or watch carefully.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-020",
+      "leitner_key": "p5:voc_regular",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "regular",
+      "prompt": "Match each New Year vocabulary word with its clear meaning:",
+      "pairs": [
+        {
+          "left": "regular",
+          "right": "Happening often at steady times"
+        },
+        {
+          "left": "punctual",
+          "right": "Arriving at the exact right time"
+        },
+        {
+          "left": "strive",
+          "right": "Try very hard to succeed"
+        },
+        {
+          "left": "impressive",
+          "right": "So good that people admire it"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Linking words to exact definitions strengthens recall for Cloze and Reading papers.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-021",
+      "leitner_key": "p5:voc_diligent",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "diligent",
+      "prompt": "Pick the adjective describing a hard-working pupil:",
+      "sentence_context": "Ryan is a [___] student who checks every maths answer twice before handing in his sheet.",
+      "pos_clue": "Adjective · hard-working and careful",
+      "choices": [
+        "diligent",
+        "lazy",
+        "clumsy",
+        "impatient"
+      ],
+      "hint_eliminates": [
+        "lazy",
+        "clumsy"
+      ],
+      "answer": "diligent",
+      "explanation_brief": "'Diligent' means showing steady, careful effort in your studies or work.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-022",
+      "leitner_key": "p5:voc_cautious",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "cautious",
+      "prompt": "Select the word meaning careful to avoid danger:",
+      "sentence_context": "Be [___] when cycling down the wet slope after a heavy rainstorm.",
+      "pos_clue": "Adjective · careful about risks",
+      "choices": [
+        "cautious",
+        "reckless",
+        "proud",
+        "noisy"
+      ],
+      "hint_eliminates": [
+        "reckless",
+        "proud"
+      ],
+      "answer": "cautious",
+      "explanation_brief": "'Cautious' describes someone who stays alert and avoids unnecessary danger.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-023",
+      "leitner_key": "p5:voc_generous",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "generous",
+      "prompt": "Nora donated half of her pocket money to the charity box. She is very generous. What does 'generous' mean?",
+      "choices": [
+        "Happy to share or give freely",
+        "Unwilling to talk to guests",
+        "Quick to lose her temper",
+        "Always arriving late"
+      ],
+      "hint_eliminates": [
+        "Unwilling to talk to guests",
+        "Quick to lose her temper"
+      ],
+      "answer": "Happy to share or give freely",
+      "explanation_brief": "A 'generous' person gladly shares time, help, or money with others.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-024",
+      "leitner_key": "p5:voc_reliable",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "reliable",
+      "prompt": "Choose the best adjective for a friend you can trust:",
+      "sentence_context": "Owen is [___]; whenever he promises to bring the art brushes, he never forgets.",
+      "pos_clue": "Adjective · dependable and trustworthy",
+      "choices": [
+        "reliable",
+        "forgetful",
+        "rude",
+        "nervous"
+      ],
+      "hint_eliminates": [
+        "forgetful",
+        "rude"
+      ],
+      "answer": "reliable",
+      "explanation_brief": "'Reliable' means someone you can count on to keep promises and do the job well.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-025",
+      "leitner_key": "p5:voc_confident",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "confident",
+      "prompt": "Pick the adjective showing belief in yourself:",
+      "sentence_context": "After practising her speech ten times, Mia felt [___] stepping onto the stage.",
+      "pos_clue": "Adjective · sure of your own ability",
+      "choices": [
+        "confident",
+        "frightened",
+        "jealous",
+        "bored"
+      ],
+      "hint_eliminates": [
+        "frightened",
+        "jealous"
+      ],
+      "answer": "confident",
+      "explanation_brief": "'Confident' means feeling calm and sure that you can handle a challenge.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-026",
+      "leitner_key": "p5:voc_patient",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "patient",
+      "prompt": "The art teacher remained patient while helping beginners thread their needles. What does 'patient' mean here?",
+      "choices": [
+        "Calm and willing to wait without anger",
+        "Feeling sick with a fever",
+        "Running very fast indoors",
+        "Always wanting to win first"
+      ],
+      "hint_eliminates": [
+        "Feeling sick with a fever",
+        "Running very fast indoors"
+      ],
+      "answer": "Calm and willing to wait without anger",
+      "explanation_brief": "As an adjective, 'patient' means staying calm when waiting or teaching slowly.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-027",
+      "leitner_key": "p5:voc_cooperate",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "cooperate",
+      "prompt": "Choose the verb meaning to work well together:",
+      "sentence_context": "Our four team members must [___] smoothly to build the paper bridge in ten minutes.",
+      "pos_clue": "Verb · work together as a team",
+      "choices": [
+        "cooperate",
+        "complain",
+        "argue",
+        "escape"
+      ],
+      "hint_eliminates": [
+        "complain",
+        "argue"
+      ],
+      "answer": "cooperate",
+      "explanation_brief": "'Cooperate' means to work jointly with others towards a shared goal.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-028",
+      "leitner_key": "p5:voc_encourage",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "encourage",
+      "prompt": "Select the verb for cheering someone up:",
+      "sentence_context": "Good teammates [___] each other instead of blaming someone after a missed goal.",
+      "pos_clue": "Verb · give hope or confidence",
+      "choices": [
+        "encourage",
+        "discourage",
+        "punish",
+        "tease"
+      ],
+      "hint_eliminates": [
+        "discourage",
+        "punish"
+      ],
+      "answer": "encourage",
+      "explanation_brief": "'Encourage' means to give someone confidence and motivation to keep trying.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-029",
+      "leitner_key": "p5:voc_persuade",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "persuade",
+      "prompt": "Which verb means to talk someone into agreeing with your idea?",
+      "choices": [
+        "persuade",
+        "whisper",
+        "borrow",
+        "vanish"
+      ],
+      "hint_eliminates": [
+        "whisper",
+        "borrow"
+      ],
+      "answer": "persuade",
+      "explanation_brief": "'Persuade' means to use clear reasons to convince someone to do or believe something.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-030",
+      "leitner_key": "p5:voc_apologise",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "apologise",
+      "prompt": "Pick the British English verb meaning to say sorry:",
+      "sentence_context": "Jason went straight to his neighbour to [___] for kicking the football over the fence.",
+      "pos_clue": "Verb (en-GB) · say sorry politely",
+      "choices": [
+        "apologise",
+        "boast",
+        "celebrate",
+        "pretend"
+      ],
+      "hint_eliminates": [
+        "boast",
+        "celebrate"
+      ],
+      "answer": "apologise",
+      "explanation_brief": "In British English, spell 'apologise' with -ise (not -ize).",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-031",
+      "leitner_key": "p5:voc_appreciate",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "appreciate",
+      "prompt": "We truly appreciate Grandpa's warm soup on a chilly evening. What does 'appreciate' mean?",
+      "choices": [
+        "Be thankful for and value something",
+        "Forget where you put something",
+        "Refuse to eat something new",
+        "Break something accidentally"
+      ],
+      "hint_eliminates": [
+        "Forget where you put something",
+        "Refuse to eat something new"
+      ],
+      "answer": "Be thankful for and value something",
+      "explanation_brief": "'Appreciate' means to recognise the value of kindness or effort and feel grateful.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-032",
+      "leitner_key": "p5:voc_hesitate",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "hesitate",
+      "prompt": "Choose the verb for pausing because you feel unsure:",
+      "sentence_context": "Do not [___] to ask the librarian if you cannot find the history shelf.",
+      "pos_clue": "Verb · pause before acting",
+      "choices": [
+        "hesitate",
+        "hurry",
+        "celebrate",
+        "shout"
+      ],
+      "hint_eliminates": [
+        "hurry",
+        "celebrate"
+      ],
+      "answer": "hesitate",
+      "explanation_brief": "'Hesitate' means to pause slightly because you are unsure or nervous.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-033",
+      "leitner_key": "p5:voc_determine",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "determine",
+      "prompt": "Before the race, Tessa paused to (1) ___ her best pace so she could (2) ___ a personal record.",
+      "blanks": [
+        "determine",
+        "achieve"
+      ],
+      "word_bank": [
+        "determine",
+        "achieve",
+        "destroy",
+        "whisper"
+      ],
+      "answer": "determine / achieve",
+      "explanation_brief": "'Determine' means decide or figure out firmly; 'achieve' means reach a goal through effort.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-034",
+      "leitner_key": "p5:voc_achieve",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "achieve",
+      "prompt": "After six months of swimming drills, Leo managed to achieve his silver badge. Which word replaces 'achieve'?",
+      "choices": [
+        "successfully reach",
+        "carelessly lose",
+        "quietly borrow",
+        "suddenly fear"
+      ],
+      "hint_eliminates": [
+        "carelessly lose",
+        "quietly borrow"
+      ],
+      "answer": "successfully reach",
+      "explanation_brief": "To 'achieve' a goal or award is to reach it by working hard.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-035",
+      "leitner_key": "p5:voc_effort",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "effort",
+      "prompt": "A positive (1) ___ and steady (2) ___ turn hard topics into easy wins.",
+      "blanks": [
+        "attitude",
+        "effort"
+      ],
+      "word_bank": [
+        "attitude",
+        "effort",
+        "excuse",
+        "accident"
+      ],
+      "answer": "attitude / effort",
+      "explanation_brief": "'Attitude' is your mindset toward something; 'effort' is the hard energy you put in.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-036",
+      "leitner_key": "p5:voc_attitude",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "attitude",
+      "prompt": "Select the noun describing someone's outlook or mindset:",
+      "sentence_context": "Even after losing the first set, Amy kept a cheerful [___] throughout the match.",
+      "pos_clue": "Noun · way of thinking or feeling",
+      "choices": [
+        "attitude",
+        "furniture",
+        "weather",
+        "luggage"
+      ],
+      "hint_eliminates": [
+        "furniture",
+        "weather"
+      ],
+      "answer": "attitude",
+      "explanation_brief": "An 'attitude' is the way you think and behave towards people or tasks.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-037",
+      "leitner_key": "p5:voc_courage",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "courage",
+      "prompt": "It took great courage for the shy boy to read his poem aloud in assembly. What is 'courage'?",
+      "choices": [
+        "Bravery when facing fear",
+        "Anger over a small toy",
+        "Hunger after PE class",
+        "Confusion during a quiz"
+      ],
+      "hint_eliminates": [
+        "Anger over a small toy",
+        "Hunger after PE class"
+      ],
+      "answer": "Bravery when facing fear",
+      "explanation_brief": "'Courage' is the strength to do something right even when you feel afraid.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-038",
+      "leitner_key": "p5:voc_honesty",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "honesty",
+      "prompt": "Choose the noun for always telling the truth:",
+      "sentence_context": "The shopkeeper thanked Sam for his [___] when Sam returned the extra twenty-dollar note.",
+      "pos_clue": "Noun · telling the truth",
+      "choices": [
+        "honesty",
+        "jealousy",
+        "laziness",
+        "curiosity"
+      ],
+      "hint_eliminates": [
+        "jealousy",
+        "laziness"
+      ],
+      "answer": "honesty",
+      "explanation_brief": "'Honesty' means being truthful and not cheating or stealing.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-039",
+      "leitner_key": "p5:voc_respect",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "respect",
+      "prompt": "Showing respect to elders means listening politely and speaking kindly. Which action shows 'respect'?",
+      "choices": [
+        "Giving up your MTR seat to an elderly passenger",
+        "Pushing ahead at the bus queue",
+        "Interrupting when a classmate speaks",
+        "Leaving litter on the park bench"
+      ],
+      "hint_eliminates": [
+        "Pushing ahead at the bus queue",
+        "Interrupting when a classmate speaks"
+      ],
+      "answer": "Giving up your MTR seat to an elderly passenger",
+      "explanation_brief": "'Respect' means treating other people with care, politeness, and fairness.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-040",
+      "leitner_key": "p5:voc_leadership",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "leadership",
+      "prompt": "Match each character quality with its best school example:",
+      "pairs": [
+        {
+          "left": "leadership",
+          "right": "Guiding a group calmly during a project"
+        },
+        {
+          "left": "honesty",
+          "right": "Admitting a mistake right away"
+        },
+        {
+          "left": "generous",
+          "right": "Sharing your spare coloured pencils"
+        },
+        {
+          "left": "cooperate",
+          "right": "Splitting tasks fairly with partners"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Notice how 'leadership', 'honesty', 'generous', and 'cooperate' match real school teamwork.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-041",
+      "leitner_key": "p5:voc_environment",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "environment",
+      "prompt": "Choose the noun referring to our natural surroundings:",
+      "sentence_context": "Picking up beach rubbish helps keep the marine [___] clean for sea turtles.",
+      "pos_clue": "Noun · air, water, land, and nature around us",
+      "choices": [
+        "environment",
+        "envelope",
+        "instrument",
+        "apartment"
+      ],
+      "hint_eliminates": [
+        "envelope",
+        "instrument"
+      ],
+      "answer": "environment",
+      "explanation_brief": "The 'environment' means the natural world around us — land, sea, air, and wildlife.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-042",
+      "leitner_key": "p5:voc_pollute",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "pollute",
+      "prompt": "Pick the verb meaning to make air or rivers dirty:",
+      "sentence_context": "Factories that dump chemicals into streams [___] the water used by nearby villages.",
+      "pos_clue": "Verb · make dirty or harmful",
+      "choices": [
+        "pollute",
+        "polish",
+        "protect",
+        "repair"
+      ],
+      "hint_eliminates": [
+        "polish",
+        "protect"
+      ],
+      "answer": "pollute",
+      "explanation_brief": "'Pollute' means to contaminate air, water, or soil with harmful waste.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-043",
+      "leitner_key": "p5:voc_conserve",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "conserve",
+      "prompt": "We should (1) ___ clean water by taking shorter showers and (2) ___ clean paper in the blue bin.",
+      "blanks": [
+        "conserve",
+        "recycle"
+      ],
+      "word_bank": [
+        "conserve",
+        "recycle",
+        "waste",
+        "burn"
+      ],
+      "answer": "conserve / recycle",
+      "explanation_brief": "'Conserve' means save and avoid wasting; 'recycle' means process used items into new ones.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-044",
+      "leitner_key": "p5:voc_recycle",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "recycle",
+      "prompt": "What does it mean to 'recycle' empty aluminium drink cans?",
+      "choices": [
+        "Turn used materials into new useful products",
+        "Throw them straight into the harbour",
+        "Hide them inside a locker",
+        "Buy brand new cans every day"
+      ],
+      "hint_eliminates": [
+        "Throw them straight into the harbour",
+        "Hide them inside a locker"
+      ],
+      "answer": "Turn used materials into new useful products",
+      "explanation_brief": "To 'recycle' means to sort and reprocess waste materials so they can be used again.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-045",
+      "leitner_key": "p5:voc_protect",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "protect",
+      "prompt": "Select the verb meaning to keep safe from harm:",
+      "sentence_context": "Country parks in Hong Kong [___] rare butterflies and native woodland trees.",
+      "pos_clue": "Verb · keep safe from danger",
+      "choices": [
+        "protect",
+        "ignore",
+        "frighten",
+        "damage"
+      ],
+      "hint_eliminates": [
+        "ignore",
+        "frighten"
+      ],
+      "answer": "protect",
+      "explanation_brief": "'Protect' means to defend or shield someone or something from harm.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-046",
+      "leitner_key": "p5:voc_resource",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "resource",
+      "prompt": "Fresh drinking water is a precious natural resource. What is a 'resource'?",
+      "choices": [
+        "A useful supply of something needed for life or work",
+        "A loud thunderclap",
+        "A forgotten umbrella",
+        "A broken bicycle chain"
+      ],
+      "hint_eliminates": [
+        "A loud thunderclap",
+        "A forgotten umbrella"
+      ],
+      "answer": "A useful supply of something needed for life or work",
+      "explanation_brief": "A 'resource' is a useful material, supply, or source of energy people rely on.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-047",
+      "leitner_key": "p5:voc_energy",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "energy",
+      "prompt": "Solar panels turn sunlight into clean (1) ___, helping pupils run lab (2) ___ without heavy smoke.",
+      "blanks": [
+        "energy",
+        "equipment"
+      ],
+      "word_bank": [
+        "energy",
+        "equipment",
+        "rubbish",
+        "traffic"
+      ],
+      "answer": "energy / equipment",
+      "explanation_brief": "'Energy' is power such as electricity or heat; 'equipment' means tools or machines needed for a task.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-048",
+      "leitner_key": "p5:voc_discover",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "discover",
+      "prompt": "Choose the verb for finding something for the first time:",
+      "sentence_context": "Marine biologists hope to [___] new coral species near the eastern islands.",
+      "pos_clue": "Verb · find something previously unknown",
+      "choices": [
+        "discover",
+        "forget",
+        "invent",
+        "spill"
+      ],
+      "hint_eliminates": [
+        "forget",
+        "invent"
+      ],
+      "answer": "discover",
+      "explanation_brief": "Use 'discover' for finding something that already existed; use 'invent' for creating something new.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-049",
+      "leitner_key": "p5:voc_experiment",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "experiment",
+      "prompt": "In Science, we ran an experiment to test which paper towel absorbed water fastest. What is an 'experiment'?",
+      "choices": [
+        "A careful test done to learn or prove something",
+        "A colourful birthday invitation",
+        "A quiet bus journey home",
+        "A bedtime fairy tale"
+      ],
+      "hint_eliminates": [
+        "A colourful birthday invitation",
+        "A quiet bus journey home"
+      ],
+      "answer": "A careful test done to learn or prove something",
+      "explanation_brief": "An 'experiment' is a scientific test carried out under controlled steps to observe results.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-050",
+      "leitner_key": "p5:voc_invent",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "invent",
+      "prompt": "Pick the verb meaning to create a brand-new device:",
+      "sentence_context": "The clever P.6 team wants to [___] a solar cap that cools runners on hot days.",
+      "pos_clue": "Verb · design and create something new",
+      "choices": [
+        "invent",
+        "borrow",
+        "discover",
+        "destroy"
+      ],
+      "hint_eliminates": [
+        "borrow",
+        "discover"
+      ],
+      "answer": "invent",
+      "explanation_brief": "'Invent' means to design or make a machine, tool, or idea that never existed before.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-051",
+      "leitner_key": "p5:voc_observe",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "observe",
+      "prompt": "Young scientists (1) ___ plant shoots closely and (2) ___ why one pot grows faster in sunlight.",
+      "blanks": [
+        "observe",
+        "investigate"
+      ],
+      "word_bank": [
+        "observe",
+        "investigate",
+        "ignore",
+        "scatter"
+      ],
+      "answer": "observe / investigate",
+      "explanation_brief": "'Observe' means watch carefully; 'investigate' means examine deeply to find the cause.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-052",
+      "leitner_key": "p5:voc_investigate",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "investigate",
+      "prompt": "Police officers arrived to investigate the missing bicycle behind the library. What does 'investigate' mean?",
+      "choices": [
+        "Look closely into facts to uncover the truth",
+        "Paint a picture of the wheel",
+        "Sell the bicycle online",
+        "Leave the area right away"
+      ],
+      "hint_eliminates": [
+        "Paint a picture of the wheel",
+        "Sell the bicycle online"
+      ],
+      "answer": "Look closely into facts to uncover the truth",
+      "explanation_brief": "To 'investigate' is to carefully examine clues and facts to solve a mystery or problem.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-053",
+      "leitner_key": "p5:voc_solution",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "solution",
+      "prompt": "Select the noun for a way to solve a problem:",
+      "sentence_context": "Adding more bike racks outside the MTR gate was a smart [___] to the crowded pavement.",
+      "pos_clue": "Noun · answer to a problem",
+      "choices": [
+        "solution",
+        "problem",
+        "argument",
+        "excuse"
+      ],
+      "hint_eliminates": [
+        "problem",
+        "argument"
+      ],
+      "answer": "solution",
+      "explanation_brief": "A 'solution' is the answer or plan that successfully fixes a problem.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-054",
+      "leitner_key": "p5:voc_consequence",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "consequence",
+      "prompt": "A serious consequence of littering on trails is that wild animals may swallow plastic. What is a 'consequence'?",
+      "choices": [
+        "A result that happens because of an earlier action",
+        "A pleasant surprise gift",
+        "A map of the railway line",
+        "A musical instrument"
+      ],
+      "hint_eliminates": [
+        "A pleasant surprise gift",
+        "A map of the railway line"
+      ],
+      "answer": "A result that happens because of an earlier action",
+      "explanation_brief": "A 'consequence' is an effect or outcome caused by a choice or action, often negative.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-055",
+      "leitner_key": "p5:voc_equipment",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "equipment",
+      "prompt": "Pick the uncountable noun for tools needed in a sport:",
+      "sentence_context": "Before kayaking, instructors check that all safety [___] such as helmets and vests fits tightly.",
+      "pos_clue": "Uncountable noun · tools/gear (no -s)",
+      "choices": [
+        "equipment",
+        "equipments",
+        "furniture",
+        "luggage"
+      ],
+      "hint_eliminates": [
+        "equipments",
+        "furniture"
+      ],
+      "answer": "equipment",
+      "explanation_brief": "'Equipment' is an uncountable noun in English — never add '-s' to make 'equipments'!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-056",
+      "leitner_key": "p5:voc_community",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "community",
+      "prompt": "Every neighbour in our (1) ___ joined hands to paint the hall and help a local (2) ___.",
+      "blanks": [
+        "community",
+        "charity"
+      ],
+      "word_bank": [
+        "community",
+        "charity",
+        "traffic",
+        "storm"
+      ],
+      "answer": "community / charity",
+      "explanation_brief": "'Community' means people living in the same area; a 'charity' helps people in need.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-057",
+      "leitner_key": "p5:voc_volunteer",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "volunteer",
+      "prompt": "Grace works as a volunteer at the animal shelter every Sunday morning without getting paid. What is a 'volunteer'?",
+      "choices": [
+        "Someone who offers to help freely without pay",
+        "A strict shop manager",
+        "A famous film director",
+        "A paid tour driver"
+      ],
+      "hint_eliminates": [
+        "A strict shop manager",
+        "A famous film director"
+      ],
+      "answer": "Someone who offers to help freely without pay",
+      "explanation_brief": "A 'volunteer' chooses to give time and help for free to support a good cause.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-058",
+      "leitner_key": "p5:voc_citizen",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "citizen",
+      "prompt": "Choose the noun for a responsible member of a city or country:",
+      "sentence_context": "A good [___] follows traffic lights, respects neighbours, and protects public parks.",
+      "pos_clue": "Noun · member of a city or nation",
+      "choices": [
+        "citizen",
+        "visitor",
+        "passenger",
+        "stranger"
+      ],
+      "hint_eliminates": [
+        "visitor",
+        "passenger"
+      ],
+      "answer": "citizen",
+      "explanation_brief": "A 'citizen' is a legal member of a town, city, or country who shares duties and rights.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-059",
+      "leitner_key": "p5:voc_charity",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "charity",
+      "prompt": "Our school flag-selling day raised money for a children's charity. What is a 'charity'?",
+      "choices": [
+        "An organisation set up to help people in need",
+        "A fast-food restaurant chain",
+        "A weekend shopping arcade",
+        "A video game tournament"
+      ],
+      "hint_eliminates": [
+        "A fast-food restaurant chain",
+        "A weekend shopping arcade"
+      ],
+      "answer": "An organisation set up to help people in need",
+      "explanation_brief": "A 'charity' collects donations and gives help to people, animals, or communities in need.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-060",
+      "leitner_key": "p5:voc_tradition",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "tradition",
+      "prompt": "Match each cultural or environmental word with its best meaning:",
+      "pairs": [
+        {
+          "left": "tradition",
+          "right": "A custom passed down for generations"
+        },
+        {
+          "left": "conserve",
+          "right": "Protect and save natural supplies"
+        },
+        {
+          "left": "volunteer",
+          "right": "Help others freely without payment"
+        },
+        {
+          "left": "citizen",
+          "right": "A member of a city or country"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Understanding 'tradition', 'conserve', 'volunteer', and 'citizen' boosts P.6 reading scores.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-061",
+      "leitner_key": "p5:voc_gradually",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "gradually",
+      "prompt": "Pick the adverb meaning slowly, step by step:",
+      "sentence_context": "With daily swimming lessons, Tim's fear of the deep pool [___] disappeared.",
+      "pos_clue": "Adverb · slowly over time",
+      "choices": [
+        "gradually",
+        "instantly",
+        "angrily",
+        "loudly"
+      ],
+      "hint_eliminates": [
+        "instantly",
+        "angrily"
+      ],
+      "answer": "gradually",
+      "explanation_brief": "'Gradually' means happening slowly little by little rather than all at once.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-062",
+      "leitner_key": "p5:voc_occasionally",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "occasionally",
+      "prompt": "Select the adverb meaning now and then, not often:",
+      "sentence_context": "We usually eat home-cooked dinners, though we [___] visit a noodle shop on Sundays.",
+      "pos_clue": "Adverb · from time to time",
+      "choices": [
+        "occasionally",
+        "constantly",
+        "never",
+        "suddenly"
+      ],
+      "hint_eliminates": [
+        "constantly",
+        "never"
+      ],
+      "answer": "occasionally",
+      "explanation_brief": "'Occasionally' means sometimes, but not regularly or very often.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-063",
+      "leitner_key": "p5:voc_frequently",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "frequently",
+      "prompt": "Heavy rain occurs frequently in Hong Kong during summer. Which word is closest to 'frequently'?",
+      "choices": [
+        "very often",
+        "hardly ever",
+        "almost never",
+        "only once"
+      ],
+      "hint_eliminates": [
+        "hardly ever",
+        "almost never"
+      ],
+      "answer": "very often",
+      "explanation_brief": "'Frequently' means happening many times or very often.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-064",
+      "leitner_key": "p5:voc_eventually",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "eventually",
+      "prompt": "Choose the adverb meaning in the end, after a long wait:",
+      "sentence_context": "After losing their way twice in the fog, the hikers [___] spotted the camp lights.",
+      "pos_clue": "Adverb · finally, after delay",
+      "choices": [
+        "eventually",
+        "immediately",
+        "barely",
+        "roughly"
+      ],
+      "hint_eliminates": [
+        "immediately",
+        "barely"
+      ],
+      "answer": "eventually",
+      "explanation_brief": "'Eventually' means finally, after a long time, effort, or series of problems.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-065",
+      "leitner_key": "p5:voc_fortunately",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "fortunately",
+      "prompt": "Pick the adverb meaning luckily:",
+      "sentence_context": "I dropped my tablet on the bus floor; [___], the thick case kept the screen safe.",
+      "pos_clue": "Adverb · by good luck",
+      "choices": [
+        "fortunately",
+        "sadly",
+        "carelessly",
+        "strangely"
+      ],
+      "hint_eliminates": [
+        "sadly",
+        "carelessly"
+      ],
+      "answer": "fortunately",
+      "explanation_brief": "'Fortunately' is the opposite of 'unfortunately' and means luckily.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-066",
+      "leitner_key": "p5:voc_obviously",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "obviously",
+      "prompt": "Ken is yawning non-stop, so he is obviously exhausted. What does 'obviously' mean?",
+      "choices": [
+        "clearly and easy to see",
+        "secretly and hidden",
+        "rudely and angrily",
+        "slowly and carefully"
+      ],
+      "hint_eliminates": [
+        "secretly and hidden",
+        "rudely and angrily"
+      ],
+      "answer": "clearly and easy to see",
+      "explanation_brief": "'Obviously' means in a way that is completely clear and easy to understand.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-067",
+      "leitner_key": "p5:voc_therefore",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "therefore",
+      "prompt": "Select the formal connective introducing a result:",
+      "sentence_context": "The storm damaged the power lines; [___], the outdoor concert was postponed until Friday.",
+      "pos_clue": "Connective · for that reason / as a result",
+      "choices": [
+        "therefore",
+        "however",
+        "meanwhile",
+        "although"
+      ],
+      "hint_eliminates": [
+        "however",
+        "meanwhile"
+      ],
+      "answer": "therefore",
+      "explanation_brief": "'Therefore' connects a cause to its logical result, similar to 'so' in formal writing.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-068",
+      "leitner_key": "p5:voc_moreover",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "moreover",
+      "prompt": "Cycling saves bus fares. (1) ___, it keeps your lungs healthy! (2) ___, you should always wear a helmet.",
+      "blanks": [
+        "Moreover",
+        "Nevertheless"
+      ],
+      "word_bank": [
+        "Moreover",
+        "Nevertheless",
+        "Suddenly",
+        "Yesterday"
+      ],
+      "answer": "Moreover / Nevertheless",
+      "explanation_brief": "'Moreover' adds another supporting point; 'Nevertheless' introduces a contrast/caution.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-069",
+      "leitner_key": "p5:voc_nevertheless",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "nevertheless",
+      "prompt": "The puzzle looked impossible at first; nevertheless, Maya refused to quit. What does 'nevertheless' signal?",
+      "choices": [
+        "A contrast — in spite of that",
+        "A repeated example",
+        "An ending time",
+        "A loud warning"
+      ],
+      "hint_eliminates": [
+        "A repeated example",
+        "An ending time"
+      ],
+      "answer": "A contrast — in spite of that",
+      "explanation_brief": "'Nevertheless' means 'even so' or 'despite that', showing surprising contrast.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-070",
+      "leitner_key": "p5:voc_meanwhile",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "meanwhile",
+      "prompt": "Choose the connective showing two actions at the same time:",
+      "sentence_context": "Dad sliced the mangoes in the kitchen; [___], Mum set the bowls on the dining table.",
+      "pos_clue": "Linking adverb · at the same time",
+      "choices": [
+        "meanwhile",
+        "therefore",
+        "instead",
+        "otherwise"
+      ],
+      "hint_eliminates": [
+        "therefore",
+        "instead"
+      ],
+      "answer": "meanwhile",
+      "explanation_brief": "'Meanwhile' shows that another action happens during the same moment.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-071",
+      "leitner_key": "p5:voc_enormous",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "enormous",
+      "prompt": "Pick the stronger adjective for 'very huge':",
+      "sentence_context": "An [___] whale shark glided peacefully past the glass wall of the aquarium.",
+      "pos_clue": "Adjective · extremely large",
+      "choices": [
+        "enormous",
+        "tiny",
+        "narrow",
+        "fragile"
+      ],
+      "hint_eliminates": [
+        "tiny",
+        "narrow"
+      ],
+      "answer": "enormous",
+      "explanation_brief": "'Enormous' means extremely big — a stronger upgrade from 'big' for P.6 compositions.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-072",
+      "leitner_key": "p5:voc_essential",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "essential",
+      "prompt": "Choose the adjective meaning completely necessary:",
+      "sentence_context": "Drinking clean water is [___] during a summer sports day in Hong Kong.",
+      "pos_clue": "Adjective · absolutely needed",
+      "choices": [
+        "essential",
+        "optional",
+        "silly",
+        "harmful"
+      ],
+      "hint_eliminates": [
+        "optional",
+        "silly"
+      ],
+      "answer": "essential",
+      "explanation_brief": "'Essential' means vital or absolutely necessary.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-073",
+      "leitner_key": "p5:voc_familiar",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "familiar",
+      "prompt": "Her cheerful voice sounded familiar, though I could not recall her name. What does 'familiar' mean?",
+      "choices": [
+        "Well known to you from before",
+        "Extremely frightening",
+        "Completely brand new",
+        "Impossible to hear"
+      ],
+      "hint_eliminates": [
+        "Extremely frightening",
+        "Completely brand new"
+      ],
+      "answer": "Well known to you from before",
+      "explanation_brief": "Something 'familiar' is easy to recognise because you have seen or heard it before.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-074",
+      "leitner_key": "p5:voc_curious",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "curious",
+      "prompt": "Select the adjective meaning eager to learn:",
+      "sentence_context": "The [___] puppy sniffed every cardboard box waiting by the front door.",
+      "pos_clue": "Adjective · keen to explore or know",
+      "choices": [
+        "curious",
+        "exhausted",
+        "furious",
+        "shy"
+      ],
+      "hint_eliminates": [
+        "exhausted",
+        "furious"
+      ],
+      "answer": "curious",
+      "explanation_brief": "'Curious' describes someone eager to discover, ask questions, or explore.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-075",
+      "leitner_key": "p5:voc_anxious",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "anxious",
+      "prompt": "Pick the adjective meaning worried and nervous:",
+      "sentence_context": "Ivy felt [___] before the piano exam, so she took three slow breaths to calm down.",
+      "pos_clue": "Adjective · worried or uneasy",
+      "choices": [
+        "anxious",
+        "delighted",
+        "confident",
+        "sleepy"
+      ],
+      "hint_eliminates": [
+        "delighted",
+        "confident"
+      ],
+      "answer": "anxious",
+      "explanation_brief": "'Anxious' means feeling worried, nervous, or uneasy about what might happen.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-076",
+      "leitner_key": "p5:voc_grateful",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "grateful",
+      "prompt": "Tom felt deeply grateful when his classmates lent him notes while he was ill. Which word matches 'grateful'?",
+      "choices": [
+        "thankful",
+        "impatient",
+        "careless",
+        "jealous"
+      ],
+      "hint_eliminates": [
+        "impatient",
+        "careless"
+      ],
+      "answer": "thankful",
+      "explanation_brief": "'Grateful' means feeling thankful for kindness or help someone has given you.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-077",
+      "leitner_key": "p5:voc_exhausted",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "exhausted",
+      "prompt": "After the 12-kilometre hike, we felt (1) ___, yet the harbour view at dusk was truly (2) ___.",
+      "blanks": [
+        "exhausted",
+        "fascinating"
+      ],
+      "word_bank": [
+        "exhausted",
+        "fascinating",
+        "curious",
+        "permanent"
+      ],
+      "answer": "exhausted / fascinating",
+      "explanation_brief": "'Exhausted' means extremely tired; 'fascinating' means extremely interesting or captivating.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-V-078",
+      "leitner_key": "p5:voc_fascinating",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "reading_mcq",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "fascinating",
+      "prompt": "The museum's dinosaur gallery was so fascinating that we stayed for two hours! What does 'fascinating' mean?",
+      "choices": [
+        "Extremely interesting and captivating",
+        "Dull and boring",
+        "Dangerously sharp",
+        "Easy to break"
+      ],
+      "hint_eliminates": [
+        "Dull and boring",
+        "Dangerously sharp"
+      ],
+      "answer": "Extremely interesting and captivating",
+      "explanation_brief": "'Fascinating' is a strong P.6 adjective meaning very interesting and holding your attention.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-079",
+      "leitner_key": "p5:voc_convenient",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "convenient",
+      "prompt": "Choose the adjective meaning easy to use or reach:",
+      "sentence_context": "Taking the MTR is very [___] because the station exit is right beside our school.",
+      "pos_clue": "Adjective · handy, easy, saves effort",
+      "choices": [
+        "convenient",
+        "awkward",
+        "expensive",
+        "dangerous"
+      ],
+      "hint_eliminates": [
+        "awkward",
+        "expensive"
+      ],
+      "answer": "convenient",
+      "explanation_brief": "'Convenient' describes something easy to reach, use, or fit into your schedule.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-V-080",
+      "leitner_key": "p5:voc_permanent",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.11 High-Frequency Vocab",
+      "target_word": "permanent",
+      "prompt": "Match each advanced P.6 adjective or connective to its meaning:",
+      "pairs": [
+        {
+          "left": "permanent",
+          "right": "Lasting forever, not temporary"
+        },
+        {
+          "left": "convenient",
+          "right": "Easy to use or close by"
+        },
+        {
+          "left": "essential",
+          "right": "Completely necessary"
+        },
+        {
+          "left": "nevertheless",
+          "right": "In spite of that / even so"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Mastering words like 'permanent' and 'nevertheless' prepares learners for P.6 and secondary reading.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-001",
+      "leitner_key": "p5:pos_id_support_n",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Identify the part of speech of the highlighted word:",
+      "sentence_context": "Thank you for your kind [support] during the charity walk.",
+      "pos_clue": "Dual-POS check: noun or verb?",
+      "choices": [
+        "Noun",
+        "Verb",
+        "Adjective",
+        "Adverb"
+      ],
+      "hint_eliminates": [
+        "Verb",
+        "Adjective"
+      ],
+      "answer": "Noun",
+      "explanation_brief": "It comes after 'your kind' (possessive + adjective), so 'support' acts as a noun here.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-002",
+      "leitner_key": "p5:pos_id_support_v",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Check how the highlighted word works in this sentence:",
+      "sentence_context": "Parents always [support] their children at sports day.",
+      "pos_clue": "Dual-POS check: what job does it do?",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Preposition"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "It tells what 'Parents' do right after the subject, so 'support' is a verb.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-003",
+      "leitner_key": "p5:pos_id_exercise_n",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "What part of speech is the highlighted word here?",
+      "sentence_context": "Daily [exercise] keeps both your body and mind healthy.",
+      "pos_clue": "Look at the adjective 'Daily' before it",
+      "choices": [
+        "Noun",
+        "Verb",
+        "Adverb",
+        "Conjunction"
+      ],
+      "hint_eliminates": [
+        "Verb",
+        "Adverb"
+      ],
+      "answer": "Noun",
+      "explanation_brief": "Here 'exercise' is the subject of 'keeps' and is described by 'Daily', so it is a noun.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-004",
+      "leitner_key": "p5:pos_id_exercise_v",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "What part of speech is the highlighted word in this tip?",
+      "sentence_context": "Doctors advise pupils to [exercise] for thirty minutes a day.",
+      "pos_clue": "Look right after 'to'",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Pronoun"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "After the infinitive marker 'to', we use a base verb, so 'exercise' is a verb.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-005",
+      "leitner_key": "p5:pos_id_result_n",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Name the part of speech of the highlighted word:",
+      "sentence_context": "His neat [result] showed months of steady revision.",
+      "pos_clue": "Follows 'His neat'",
+      "choices": [
+        "Noun",
+        "Verb",
+        "Adverb",
+        "Adjective"
+      ],
+      "hint_eliminates": [
+        "Verb",
+        "Adverb"
+      ],
+      "answer": "Noun",
+      "explanation_brief": "It follows the possessive 'His' and adjective 'neat', making 'result' a noun.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-006",
+      "leitner_key": "p5:pos_id_alarm_v",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Identify the role of the highlighted word:",
+      "sentence_context": "Did the sudden thunder [alarm] the sleeping kitten?",
+      "pos_clue": "Comes after 'Did + subject'",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Preposition"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "In a question starting with 'Did', the word after the subject is a base verb meaning 'frighten'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-007",
+      "leitner_key": "p5:pos_id_practise_v",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the correct part of speech label (en-GB):",
+      "sentence_context": "We [practise] badminton drills every Tuesday afternoon.",
+      "pos_clue": "Ends in -ise in British English",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Adverb"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "British English spells the verb 'practise' with -ise, whereas the noun is 'practice' with -ice.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-008",
+      "leitner_key": "p5:pos_id_hard_adv",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Be careful! What part of speech is the highlighted word?",
+      "sentence_context": "Chloe studied [hard] for her Primary 5 English exam.",
+      "pos_clue": "Describes HOW she studied",
+      "choices": [
+        "Adverb",
+        "Adjective",
+        "Noun",
+        "Verb"
+      ],
+      "hint_eliminates": [
+        "Adjective",
+        "Noun"
+      ],
+      "answer": "Adverb",
+      "explanation_brief": "'Hard' here modifies the verb 'studied' (NOT 'hardly', which means almost not!), so it is an adverb.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-009",
+      "leitner_key": "p5:pos_id_hard_adj",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Compare carefully: what is the highlighted word here?",
+      "sentence_context": "The [hard] wooden bench sat beneath the old banyan tree.",
+      "pos_clue": "Placed before 'wooden bench'",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Verb",
+        "Pronoun"
+      ],
+      "hint_eliminates": [
+        "Adverb",
+        "Verb"
+      ],
+      "answer": "Adjective",
+      "explanation_brief": "It describes the noun 'bench', so 'hard' acts as an adjective in this sentence.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-010",
+      "leitner_key": "p5:pos_id_fast_adv",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Identify the part of speech of this tricky word:",
+      "sentence_context": "The stray puppy ran [fast] across the grassy playground.",
+      "pos_clue": "Modifies the verb 'ran'",
+      "choices": [
+        "Adverb",
+        "Adjective",
+        "Noun",
+        "Conjunction"
+      ],
+      "hint_eliminates": [
+        "Adjective",
+        "Noun"
+      ],
+      "answer": "Adverb",
+      "explanation_brief": "English never says 'fastly' — 'fast' works as an adverb when it modifies 'ran'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-011",
+      "leitner_key": "p5:pos_id_light_adj",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "What part of speech is the highlighted word in this clause?",
+      "sentence_context": "Pack a [light] jacket because the evening breeze feels cool.",
+      "pos_clue": "Between 'a' and 'jacket'",
+      "choices": [
+        "Adjective",
+        "Noun",
+        "Verb",
+        "Adverb"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Verb"
+      ],
+      "answer": "Adjective",
+      "explanation_brief": "It sits before the noun 'jacket' and describes its weight, so it is an adjective.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-012",
+      "leitner_key": "p5:pos_id_water_v",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Spot the part of speech in this garden rule:",
+      "sentence_context": "Please [water] the rooftop herbs before the sun gets too hot.",
+      "pos_clue": "Action verb right after 'Please'",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Preposition"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "'Please' introduces a command verb, so 'water' means 'pour water onto' here.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-013",
+      "leitner_key": "p5:pos_id_present_n",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "What part of speech is the highlighted word?",
+      "sentence_context": "Grandma wrapped a thoughtful [present] in golden paper.",
+      "pos_clue": "Comes after 'a thoughtful'",
+      "choices": [
+        "Noun",
+        "Verb",
+        "Adjective",
+        "Adverb"
+      ],
+      "hint_eliminates": [
+        "Verb",
+        "Adjective"
+      ],
+      "answer": "Noun",
+      "explanation_brief": "Here 'present' means a gift, coming after 'a thoughtful', so it is a noun.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-014",
+      "leitner_key": "p5:pos_id_record_v",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the part of speech for this science instruction:",
+      "sentence_context": "Always [record] the temperature carefully at noon each day.",
+      "pos_clue": "Follows the frequency adverb 'Always'",
+      "choices": [
+        "Verb",
+        "Noun",
+        "Adjective",
+        "Conjunction"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Adjective"
+      ],
+      "answer": "Verb",
+      "explanation_brief": "'Record' means 'write down data' here, acting as a verb in an instruction.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-015",
+      "leitner_key": "p5:pos_id_back_adv",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Tricky word! What part of speech is the highlighted word?",
+      "sentence_context": "Remember to hand the library DVD [back] by Friday.",
+      "pos_clue": "Pairs with 'hand ...' to show direction",
+      "choices": [
+        "Adverb",
+        "Noun",
+        "Pronoun",
+        "Conjunction"
+      ],
+      "hint_eliminates": [
+        "Noun",
+        "Pronoun"
+      ],
+      "answer": "Adverb",
+      "explanation_brief": "'Hand back' is a phrasal verb; 'back' shows direction of the action, so it is an adverb.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-016",
+      "leitner_key": "p5:pos_wf_decision",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the right word form from the 'decide' family:",
+      "sentence_context": "Buying a rescue dog was a wonderful [___] for our family.",
+      "pos_clue": "Need a NOUN after 'a wonderful'",
+      "choices": [
+        "decision",
+        "decide",
+        "decisive",
+        "decidedly"
+      ],
+      "hint_eliminates": [
+        "decide",
+        "decisive"
+      ],
+      "answer": "decision",
+      "explanation_brief": "After the article and adjective 'a wonderful', English needs the noun 'decision'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-017",
+      "leitner_key": "p5:pos_wf_development",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the correct form of 'develop' for the blank:",
+      "sentence_context": "Healthy meals support the steady [___] of growing bones.",
+      "pos_clue": "Need a NOUN after 'the steady'",
+      "choices": [
+        "development",
+        "develop",
+        "developed",
+        "developingly"
+      ],
+      "hint_eliminates": [
+        "develop",
+        "developed"
+      ],
+      "answer": "development",
+      "explanation_brief": "Notice 'the steady ___ of' requires the noun form 'development'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-018",
+      "leitner_key": "p5:pos_wf_revision",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Select the right word-family form to fit the slot:",
+      "sentence_context": "Start your exam [___] two weeks early instead of cramming at midnight.",
+      "pos_clue": "Need a NOUN after 'your exam'",
+      "choices": [
+        "revision",
+        "revise",
+        "revised",
+        "revising"
+      ],
+      "hint_eliminates": [
+        "revise",
+        "revised"
+      ],
+      "answer": "revision",
+      "explanation_brief": "After the possessive noun phrase 'your exam', use the noun 'revision'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-019",
+      "leitner_key": "p5:pos_wf_impressive",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the best adjective from the 'impress' family:",
+      "sentence_context": "The acrobats gave an [___] performance at the school hall.",
+      "pos_clue": "Need an ADJECTIVE before 'performance'",
+      "choices": [
+        "impressive",
+        "impress",
+        "impression",
+        "impressively"
+      ],
+      "hint_eliminates": [
+        "impress",
+        "impression"
+      ],
+      "answer": "impressive",
+      "explanation_brief": "Describe the noun 'performance' with the adjective 'impressive'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-020",
+      "leitner_key": "p5:pos_wf_responsibility",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Select the noun form for this class duty:",
+      "sentence_context": "Taking care of the class goldfish is a big [___].",
+      "pos_clue": "Need a NOUN after 'a big'",
+      "choices": [
+        "responsibility",
+        "responsible",
+        "responsibly",
+        "respond"
+      ],
+      "hint_eliminates": [
+        "responsible",
+        "responsibly"
+      ],
+      "answer": "responsibility",
+      "explanation_brief": "After 'a big', use the noun 'responsibility' (not the adjective 'responsible').",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-021",
+      "leitner_key": "p5:pos_wf_patiently",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the adverb that modifies 'waited':",
+      "sentence_context": "The crowd waited [___] outside the ferry pier during the rain.",
+      "pos_clue": "Need an ADVERB to describe 'waited'",
+      "choices": [
+        "patiently",
+        "patient",
+        "patience",
+        "impatient"
+      ],
+      "hint_eliminates": [
+        "patient",
+        "patience"
+      ],
+      "answer": "patiently",
+      "explanation_brief": "To explain HOW the crowd waited, add -ly to make the adverb 'patiently'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-022",
+      "leitner_key": "p5:pos_wf_confidence",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the noun from the 'confident' family:",
+      "sentence_context": "Daily reading aloud builds speaking [___] quickly.",
+      "pos_clue": "Need a NOUN as object of 'builds'",
+      "choices": [
+        "confidence",
+        "confident",
+        "confidently",
+        "confide"
+      ],
+      "hint_eliminates": [
+        "confident",
+        "confidently"
+      ],
+      "answer": "confidence",
+      "explanation_brief": "The verb 'builds' needs a noun object: 'confidence'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-023",
+      "leitner_key": "p5:pos_wf_pollution",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Select the right word form to complete the eco-poster:",
+      "sentence_context": "Too many idling engines increase air [___] along busy roads.",
+      "pos_clue": "Need a NOUN after 'air'",
+      "choices": [
+        "pollution",
+        "pollute",
+        "polluted",
+        "polluting"
+      ],
+      "hint_eliminates": [
+        "pollute",
+        "polluted"
+      ],
+      "answer": "pollution",
+      "explanation_brief": "'Air pollution' is a noun phrase acting as the object of 'increase'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-024",
+      "leitner_key": "p5:pos_wf_protective",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the adjective describing the lab goggles:",
+      "sentence_context": "Pupils must wear [___] goggles while mixing solutions.",
+      "pos_clue": "Need an ADJECTIVE before 'goggles'",
+      "choices": [
+        "protective",
+        "protect",
+        "protection",
+        "protectively"
+      ],
+      "hint_eliminates": [
+        "protect",
+        "protection"
+      ],
+      "answer": "protective",
+      "explanation_brief": "Describe the noun 'goggles' using the adjective 'protective'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-025",
+      "leitner_key": "p5:pos_wf_curiosity",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the noun form from the 'curious' family:",
+      "sentence_context": "His natural [___] led him to ask clever questions about magnets.",
+      "pos_clue": "Need a NOUN after 'His natural'",
+      "choices": [
+        "curiosity",
+        "curious",
+        "curiously",
+        "cure"
+      ],
+      "hint_eliminates": [
+        "curious",
+        "curiously"
+      ],
+      "answer": "curiosity",
+      "explanation_brief": "After 'His natural', English requires the abstract noun 'curiosity'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-026",
+      "leitner_key": "p5:pos_wf_gratitude",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the exact noun matching 'thankfulness':",
+      "sentence_context": "We wrote thank-you cards to show our deep [___] to the janitor.",
+      "pos_clue": "Need a NOUN after 'our deep'",
+      "choices": [
+        "gratitude",
+        "grateful",
+        "gratefully",
+        "great"
+      ],
+      "hint_eliminates": [
+        "grateful",
+        "gratefully"
+      ],
+      "answer": "gratitude",
+      "explanation_brief": "'Deep gratitude' pairs an adjective with the noun form of 'grateful'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-027",
+      "leitner_key": "p5:pos_wf_regularly",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Choose the adverb telling how often you should stretch:",
+      "sentence_context": "Runners should stretch [___] so their leg muscles stay flexible.",
+      "pos_clue": "Need an ADVERB modifying 'stretch'",
+      "choices": [
+        "regularly",
+        "regular",
+        "regularity",
+        "regulate"
+      ],
+      "hint_eliminates": [
+        "regular",
+        "regularity"
+      ],
+      "answer": "regularly",
+      "explanation_brief": "Modify the verb 'stretch' with the adverb 'regularly'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-028",
+      "leitner_key": "p5:pos_wf_immediate",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the adjective that describes 'action':",
+      "sentence_context": "The leaking pipe needed [___] repair before it flooded the hall.",
+      "pos_clue": "Need an ADJECTIVE before 'repair'",
+      "choices": [
+        "immediate",
+        "immediately",
+        "immediacy",
+        "imitate"
+      ],
+      "hint_eliminates": [
+        "immediately",
+        "immediacy"
+      ],
+      "answer": "immediate",
+      "explanation_brief": "Use the adjective 'immediate' directly before the noun 'repair'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-029",
+      "leitner_key": "p5:pos_wf_honesty",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Select the abstract noun from the 'honest' family:",
+      "sentence_context": "Everyone admired Maya's [___] when she admitted breaking the vase.",
+      "pos_clue": "Need a NOUN after possessive 'Maya's'",
+      "choices": [
+        "honesty",
+        "honest",
+        "honestly",
+        "dishonest"
+      ],
+      "hint_eliminates": [
+        "honest",
+        "honestly"
+      ],
+      "answer": "honesty",
+      "explanation_brief": "A possessive name ('Maya's') is followed by a noun: 'honesty'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-030",
+      "leitner_key": "p5:pos_wf_courageous",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "pos_tag_pick",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Pick the adjective from the 'courage' family:",
+      "sentence_context": "The [___] firefighter climbed the ladder to rescue the trapped cat.",
+      "pos_clue": "Need an ADJECTIVE before 'firefighter'",
+      "choices": [
+        "courageous",
+        "courage",
+        "courageously",
+        "encourage"
+      ],
+      "hint_eliminates": [
+        "courage",
+        "courageously"
+      ],
+      "answer": "courageous",
+      "explanation_brief": "Use the adjective 'courageous' to describe the noun 'firefighter'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-031",
+      "leitner_key": "p5:pos_cloze_impress",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "The choir sang (1) ___ on stage, leaving an (2) ___ memory that truly (3) ___ the judges.",
+      "blanks": [
+        "confidently",
+        "impressive",
+        "impressed"
+      ],
+      "word_bank": [
+        "confidently",
+        "impressive",
+        "impressed",
+        "confident",
+        "impressively"
+      ],
+      "answer": "confidently / impressive / impressed",
+      "explanation_brief": "Slot (1) needs an adverb ('confidently'), (2) an adjective ('impressive'), and (3) a past verb ('impressed').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-032",
+      "leitner_key": "p5:pos_cloze_protect",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "To (1) ___ sea life, every citizen must understand the importance of ocean (2) ___.",
+      "blanks": [
+        "protect",
+        "protection"
+      ],
+      "word_bank": [
+        "protect",
+        "protection",
+        "protective",
+        "protectively"
+      ],
+      "answer": "protect / protection",
+      "explanation_brief": "After 'To' use base verb 'protect'; after 'ocean' use noun 'protection'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-033",
+      "leitner_key": "p5:pos_cloze_develop",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Good habits (1) ___ over time, and steady (2) ___ needs (3) ___ practice every week.",
+      "blanks": [
+        "develop",
+        "development",
+        "regular"
+      ],
+      "word_bank": [
+        "develop",
+        "development",
+        "regular",
+        "developed",
+        "regularly"
+      ],
+      "answer": "develop / development / regular",
+      "explanation_brief": "Subject 'Good habits' takes plural verb 'develop'; 'steady' needs noun 'development'; 'practice' needs adjective 'regular'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-034",
+      "leitner_key": "p5:pos_cloze_patient",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Teaching puppies takes great (1) ___, so trainers always speak (2) ___ and stay (3) ___.",
+      "blanks": [
+        "patience",
+        "calmly",
+        "patient"
+      ],
+      "word_bank": [
+        "patience",
+        "calmly",
+        "patient",
+        "calm",
+        "patiently"
+      ],
+      "answer": "patience / calmly / patient",
+      "explanation_brief": "Use noun 'patience' after 'great', adverb 'calmly' after 'speak', and adjective 'patient' after 'stay'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-035",
+      "leitner_key": "p5:pos_cloze_pollute",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "cloze_bank_fill",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Burning plastic creates harmful (1) ___ that can (2) ___ nearby streams and kill (3) ___ fish.",
+      "blanks": [
+        "pollution",
+        "pollute",
+        "freshwater"
+      ],
+      "word_bank": [
+        "pollution",
+        "pollute",
+        "freshwater",
+        "polluted",
+        "polluting"
+      ],
+      "answer": "pollution / pollute / freshwater",
+      "explanation_brief": "Slot (1) is a noun ('pollution'), (2) is a base verb after 'can' ('pollute'), and (3) is a describing adjective ('freshwater').",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-036",
+      "leitner_key": "p5:pos_err_beautiful",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Tap the wrong word form and replace it with an adverb:",
+      "error_segments": [
+        "The",
+        "flautist",
+        "played",
+        "beautiful",
+        "at",
+        "the",
+        "concert."
+      ],
+      "error_index": 3,
+      "fix_choices": [
+        "beautifully",
+        "beauty",
+        "beautify",
+        "more beauty"
+      ],
+      "answer": "beautifully",
+      "explanation_brief": "Use the adverb 'beautifully' to describe the verb 'played'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-037",
+      "leitner_key": "p5:pos_err_careful",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Find the adjective used wrongly instead of an adverb:",
+      "error_segments": [
+        "Please",
+        "carry",
+        "the",
+        "glass",
+        "jar",
+        "careful",
+        "upstairs."
+      ],
+      "error_index": 5,
+      "fix_choices": [
+        "carefully",
+        "care",
+        "caring",
+        "careless"
+      ],
+      "answer": "carefully",
+      "explanation_brief": "Describe HOW to carry the jar using the adverb 'carefully'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-038",
+      "leitner_key": "p5:pos_err_success",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Tap the wrong noun where an adjective is needed:",
+      "error_segments": [
+        "Our",
+        "book",
+        "fair",
+        "was",
+        "a",
+        "very",
+        "success",
+        "event."
+      ],
+      "error_index": 6,
+      "fix_choices": [
+        "successful",
+        "succeed",
+        "successfully",
+        "successes"
+      ],
+      "answer": "successful",
+      "explanation_brief": "Before the noun 'event', use the adjective 'successful' (not the noun 'success').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-039",
+      "leitner_key": "p5:pos_err_happiness",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Spot the POS mistake after the linking verb 'felt':",
+      "error_segments": [
+        "The",
+        "children",
+        "felt",
+        "happiness",
+        "after",
+        "the",
+        "picnic."
+      ],
+      "error_index": 3,
+      "fix_choices": [
+        "happy",
+        "happily",
+        "happierly",
+        "happen"
+      ],
+      "answer": "happy",
+      "explanation_brief": "After linking verbs like 'feel', 'look', and 'sound', use an adjective ('happy').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-040",
+      "leitner_key": "p5:pos_err_bored_boring",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Fix the confused adjective describing a dull movie:",
+      "error_segments": [
+        "The",
+        "documentary",
+        "was",
+        "so",
+        "bored",
+        "that",
+        "Leo",
+        "yawned."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "boring",
+        "bore",
+        "boredom",
+        "boringly"
+      ],
+      "answer": "boring",
+      "explanation_brief": "Use -ing ('boring') to describe the thing that causes the feeling, and -ed ('bored') for how a person feels.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-041",
+      "leitner_key": "p5:pos_err_excited_exciting",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Tap the wrong participle adjective describing the pupils:",
+      "error_segments": [
+        "All",
+        "the",
+        "pupils",
+        "were",
+        "exciting",
+        "about",
+        "the",
+        "camp."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "excited",
+        "excite",
+        "excitement",
+        "excitingly"
+      ],
+      "answer": "excited",
+      "explanation_brief": "Use 'excited' (-ed) for people experiencing the feeling!",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-042",
+      "leitner_key": "p5:pos_err_health",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Replace the noun with an adjective before 'habits':",
+      "error_segments": [
+        "Sleeping",
+        "early",
+        "is",
+        "a",
+        "health",
+        "habit",
+        "for",
+        "kids."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "healthy",
+        "healthily",
+        "heal",
+        "healths"
+      ],
+      "answer": "healthy",
+      "explanation_brief": "Modify the noun 'habit' with the adjective 'healthy'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-043",
+      "leitner_key": "p5:pos_err_loud_adv",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Find the word that needs an adverb ending:",
+      "error_segments": [
+        "The",
+        "referee",
+        "blew",
+        "his",
+        "whistle",
+        "loud",
+        "twice."
+      ],
+      "error_index": 5,
+      "fix_choices": [
+        "loudly",
+        "louder",
+        "loudness",
+        "aloudly"
+      ],
+      "answer": "loudly",
+      "explanation_brief": "Describe HOW the referee blew the whistle with the adverb 'loudly'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-P-044",
+      "leitner_key": "p5:pos_err_noise_adj",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Tap the wrong word form describing the construction site:",
+      "error_segments": [
+        "The",
+        "market",
+        "lane",
+        "was",
+        "too",
+        "noise",
+        "to",
+        "study."
+      ],
+      "error_index": 5,
+      "fix_choices": [
+        "noisy",
+        "noisily",
+        "noises",
+        "noisiness"
+      ],
+      "answer": "noisy",
+      "explanation_brief": "After 'was too', we need the adjective 'noisy', not the noun 'noise'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-P-045",
+      "leitner_key": "p5:pos_err_practise_n",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.12 Parts of Speech",
+      "prompt": "Fix the British English noun/verb mix-up:",
+      "error_segments": [
+        "Daily",
+        "reading",
+        "practise",
+        "builds",
+        "confidence",
+        "over",
+        "time."
+      ],
+      "error_index": 2,
+      "fix_choices": [
+        "practice",
+        "practising",
+        "practical",
+        "practised"
+      ],
+      "answer": "practice",
+      "explanation_brief": "Here 'reading ___' is a noun phrase subject of 'builds', so en-GB uses 'practice' with -c-!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-001",
+      "leitner_key": "p5:str_err_missing_be",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the missing linking verb in this sentence:",
+      "error_segments": [
+        "My",
+        "sister",
+        "very",
+        "excited",
+        "today."
+      ],
+      "error_index": 2,
+      "fix_choices": [
+        "is very",
+        "are very",
+        "be very",
+        "very is"
+      ],
+      "answer": "is very",
+      "explanation_brief": "Every English clause needs a verb — never skip 'is/am/are' before an adjective!",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-002",
+      "leitner_key": "p5:str_err_there_have",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix this common 'there have' mistake:",
+      "error_segments": [
+        "There",
+        "have",
+        "many",
+        "boats",
+        "in",
+        "the",
+        "harbour."
+      ],
+      "error_index": 1,
+      "fix_choices": [
+        "are",
+        "is",
+        "has",
+        "be"
+      ],
+      "answer": "are",
+      "explanation_brief": "Say 'There is / There are' for existence, never 'There have'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-003",
+      "leitner_key": "p5:str_err_double_because",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Remove the extra connective from this sentence:",
+      "error_segments": [
+        "Because",
+        "it",
+        "rained,",
+        "so we",
+        "stayed",
+        "indoors."
+      ],
+      "error_index": 3,
+      "fix_choices": [
+        "we",
+        "but we",
+        "and so",
+        "therefore we"
+      ],
+      "answer": "we",
+      "explanation_brief": "In English, use 'Because' OR 'so', never both in the same sentence!",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-004",
+      "leitner_key": "p5:str_err_double_although",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the double-connective mistake:",
+      "error_segments": [
+        "Although",
+        "he",
+        "was",
+        "tired,",
+        "but he",
+        "finished."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "he",
+        "so he",
+        "and but",
+        "because he"
+      ],
+      "answer": "he",
+      "explanation_brief": "Never write 'Although ... but' together. Choose one connective only.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-005",
+      "leitner_key": "p5:str_err_very_like",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Tap the word-order error with 'very like':",
+      "error_segments": [
+        "I",
+        "very",
+        "like",
+        "reading",
+        "mystery",
+        "stories."
+      ],
+      "error_index": 1,
+      "fix_choices": [
+        "really",
+        "very much",
+        "much",
+        "too"
+      ],
+      "answer": "really",
+      "explanation_brief": "Never put 'very' directly before a verb. Say 'really like' or 'like ... very much'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-006",
+      "leitner_key": "p5:str_err_go_to_home",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the extra preposition before 'home':",
+      "error_segments": [
+        "We",
+        "walked",
+        "to home",
+        "after",
+        "football",
+        "training."
+      ],
+      "error_index": 2,
+      "fix_choices": [
+        "home",
+        "at home",
+        "into home",
+        "on home"
+      ],
+      "answer": "home",
+      "explanation_brief": "Never say 'go/walk to home' — drop 'to' and simply say 'walked home'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-007",
+      "leitner_key": "p5:str_err_sv_agreement",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the subject-verb agreement mistake:",
+      "error_segments": [
+        "The",
+        "box",
+        "of",
+        "chocolates",
+        "are",
+        "on",
+        "the",
+        "shelf."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "is",
+        "were",
+        "be",
+        "am"
+      ],
+      "answer": "is",
+      "explanation_brief": "The true subject is singular 'The box' (not 'chocolates'), so use 'is'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-008",
+      "leitner_key": "p5:str_err_open_light",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix this direct-translation verb phrase:",
+      "error_segments": [
+        "Please",
+        "open",
+        "the",
+        "light",
+        "because",
+        "it",
+        "is",
+        "dark."
+      ],
+      "error_index": 1,
+      "fix_choices": [
+        "switch on",
+        "close",
+        "open up",
+        "push"
+      ],
+      "answer": "switch on",
+      "explanation_brief": "In English, we 'switch on' or 'turn on' electrical lights (not 'open' them!).",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-009",
+      "leitner_key": "p5:str_err_in_yesterday",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the time expression mistake:",
+      "error_segments": [
+        "My",
+        "cousin",
+        "arrived",
+        "in yesterday",
+        "morning."
+      ],
+      "error_index": 3,
+      "fix_choices": [
+        "yesterday",
+        "on yesterday",
+        "at yesterday",
+        "for yesterday"
+      ],
+      "answer": "yesterday",
+      "explanation_brief": "Do not use 'in/on/at' before 'yesterday', 'today', or 'tomorrow'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-010",
+      "leitner_key": "p5:str_err_one_of",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Check the noun after 'one of':",
+      "error_segments": [
+        "Amy",
+        "is",
+        "one",
+        "of",
+        "my",
+        "best",
+        "friend."
+      ],
+      "error_index": 6,
+      "fix_choices": [
+        "friends.",
+        "friendship.",
+        "friend's.",
+        "friendly."
+      ],
+      "answer": "friends.",
+      "explanation_brief": "After 'one of the / my ...', always use a plural noun ('friends')!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-011",
+      "leitner_key": "p5:str_err_dont_afraid",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Tap the verb missing before the adjective 'afraid':",
+      "error_segments": [
+        "Don't",
+        "afraid",
+        "to",
+        "speak",
+        "up",
+        "in",
+        "English."
+      ],
+      "error_index": 1,
+      "fix_choices": [
+        "be afraid",
+        "is afraid",
+        "very afraid",
+        "afraidness"
+      ],
+      "answer": "be afraid",
+      "explanation_brief": "'Afraid' is an adjective, so imperative needs 'be': 'Don't be afraid!'",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-012",
+      "leitner_key": "p5:str_err_suggest_to",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the pattern after 'suggest':",
+      "error_segments": [
+        "Kelly",
+        "suggested",
+        "to visit",
+        "the",
+        "Science",
+        "Museum."
+      ],
+      "error_index": 2,
+      "fix_choices": [
+        "visiting",
+        "visited",
+        "visits",
+        "to visiting"
+      ],
+      "answer": "visiting",
+      "explanation_brief": "After 'suggest', use an -ing verb ('suggested visiting'), not 'to + verb'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-013",
+      "leitner_key": "p5:str_err_neither_nor",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Check subject-verb agreement with 'neither ... nor':",
+      "error_segments": [
+        "Neither",
+        "Ben",
+        "nor",
+        "his",
+        "sisters",
+        "was",
+        "late."
+      ],
+      "error_index": 5,
+      "fix_choices": [
+        "were",
+        "is",
+        "has",
+        "be"
+      ],
+      "answer": "were",
+      "explanation_brief": "With 'neither ... nor', match the verb to the closer subject ('his sisters' → 'were')!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-014",
+      "leitner_key": "p5:str_err_used_to",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the verb form after 'look forward to':",
+      "error_segments": [
+        "We",
+        "look",
+        "forward",
+        "to",
+        "see",
+        "our",
+        "grandparents."
+      ],
+      "error_index": 4,
+      "fix_choices": [
+        "seeing",
+        "saw",
+        "seen",
+        "sees"
+      ],
+      "answer": "seeing",
+      "explanation_brief": "In 'look forward to', 'to' is a preposition, so follow it with -ing ('seeing')!",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-015",
+      "leitner_key": "p5:str_err_relative_pronoun",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "error_correction_tap",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Fix the double pronoun inside this relative clause:",
+      "error_segments": [
+        "This",
+        "is",
+        "the",
+        "book",
+        "which",
+        "I",
+        "borrowed it."
+      ],
+      "error_index": 6,
+      "fix_choices": [
+        "borrowed.",
+        "borrowing it.",
+        "borrow it.",
+        "borrowed them."
+      ],
+      "answer": "borrowed.",
+      "explanation_brief": "Never repeat 'it' when 'which' already stands for 'the book' in the clause!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-016",
+      "leitner_key": "p5:str_ord_svopt_1",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Order Subject + Verb + Object + Place + Time:",
+      "tiles": [
+        "park",
+        "on",
+        "football",
+        "We",
+        "Sundays.",
+        "play",
+        "in",
+        "the"
+      ],
+      "answer": "We play football in the park on Sundays.",
+      "explanation_brief": "Remember SVOPT word order: Subject (We) + Verb (play) + Object (football) + Place + Time.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-017",
+      "leitner_key": "p5:str_ord_svopt_2",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 1,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Build a clean sentence with Place before Time:",
+      "tiles": [
+        "at",
+        "read",
+        "books",
+        "noon.",
+        "the",
+        "in",
+        "library",
+        "They"
+      ],
+      "answer": "They read books in the library at noon.",
+      "explanation_brief": "Place ('in the library') normally comes before Time ('at noon') in English.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-018",
+      "leitner_key": "p5:str_ord_adv_freq",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Place the frequency adverb in the right spot:",
+      "tiles": [
+        "his",
+        "teeth",
+        "before",
+        "brushes",
+        "Leo",
+        "always",
+        "bed."
+      ],
+      "answer": "Leo always brushes his teeth before bed.",
+      "explanation_brief": "Frequency adverbs ('always', 'usually', 'never') go BEFORE action verbs.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-019",
+      "leitner_key": "p5:str_ord_adv_be",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Place the frequency adverb with 'is':",
+      "tiles": [
+        "late",
+        "class.",
+        "for",
+        "Maya",
+        "never",
+        "is"
+      ],
+      "answer": "Maya is never late for class.",
+      "explanation_brief": "With the verb 'to be' ('is/am/are'), put the frequency adverb AFTER it.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-020",
+      "leitner_key": "p5:str_ord_adj_order",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Arrange opinion, shape, and material adjectives neatly:",
+      "tiles": [
+        "wooden",
+        "table.",
+        "bought",
+        "Mum",
+        "a",
+        "round",
+        "nice"
+      ],
+      "answer": "Mum bought a nice round wooden table.",
+      "explanation_brief": "Adjective order follows OSASCOMP: opinion ('nice') → shape ('round') → material ('wooden').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-021",
+      "leitner_key": "p5:str_ord_question",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Build a correct past simple question:",
+      "tiles": [
+        "did",
+        "buy",
+        "Where",
+        "notebook?",
+        "you",
+        "that"
+      ],
+      "answer": "Where did you buy that notebook?",
+      "explanation_brief": "Question order: Wh-word + 'did' + subject + base verb ('buy').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-022",
+      "leitner_key": "p5:str_ord_because",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Put the cause-and-effect sentence in order:",
+      "tiles": [
+        "rained.",
+        "home",
+        "stayed",
+        "because",
+        "it",
+        "We"
+      ],
+      "answer": "We stayed home because it rained.",
+      "explanation_brief": "Main clause ('We stayed home') + 'because' + reason clause ('it rained').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-023",
+      "leitner_key": "p5:str_ord_although",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Arrange this contrast sentence correctly:",
+      "tiles": [
+        "the",
+        "won",
+        "cold,",
+        "he",
+        "was",
+        "race.",
+        "Although",
+        "he"
+      ],
+      "answer": "Although he was cold, he won the race.",
+      "explanation_brief": "'Although' starts the subordinate clause, followed by a comma and the main clause.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-024",
+      "leitner_key": "p5:str_ord_not_only",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Build a sentence using 'either ... or':",
+      "tiles": [
+        "take",
+        "can",
+        "You",
+        "or",
+        "tram.",
+        "the",
+        "bus",
+        "either",
+        "the"
+      ],
+      "answer": "You can take either the bus or the tram.",
+      "explanation_brief": "Keep paired nouns balanced after 'either' and 'or' ('the bus' / 'the tram').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-025",
+      "leitner_key": "p5:str_ord_rel_who",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Arrange the defining relative clause:",
+      "tiles": [
+        "who",
+        "helped",
+        "That",
+        "the",
+        "is",
+        "me.",
+        "girl"
+      ],
+      "answer": "That is the girl who helped me.",
+      "explanation_brief": "Place the relative clause ('who helped me') right after the noun it describes ('the girl').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-026",
+      "leitner_key": "p5:str_ord_rel_where",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Build a sentence with 'where' describing a place:",
+      "tiles": [
+        "This",
+        "where",
+        "is",
+        "shop",
+        "the",
+        "buy",
+        "maps.",
+        "we"
+      ],
+      "answer": "This is the shop where we buy maps.",
+      "explanation_brief": "Use 'where' right after the place noun ('the shop').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-027",
+      "leitner_key": "p5:str_ord_indirect_q",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Watch word order inside an embedded question:",
+      "tiles": [
+        "know",
+        "where",
+        "Do",
+        "library",
+        "the",
+        "is?",
+        "you"
+      ],
+      "answer": "Do you know where the library is?",
+      "explanation_brief": "After 'Do you know where', use statement order ('the library is'), NOT 'is the library'!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-028",
+      "leitner_key": "p5:str_ord_so_that",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Build a sentence showing purpose with 'so that':",
+      "tiles": [
+        "earphones",
+        "disturb",
+        "he",
+        "so",
+        "that",
+        "wore",
+        "Sam",
+        "wouldn't",
+        "others."
+      ],
+      "answer": "Sam wore earphones so that he wouldn't disturb others.",
+      "explanation_brief": "'So that' connects an action to the full clause explaining its purpose.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-029",
+      "leitner_key": "p5:str_ord_passive_adv",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Arrange the passive sentence cleanly:",
+      "tiles": [
+        "built",
+        "were",
+        "bridges",
+        "Two",
+        "year.",
+        "last",
+        "new"
+      ],
+      "answer": "Two new bridges were built last year.",
+      "explanation_brief": "Passive order: Subject + 'were' + past participle ('built') + time phrase ('last year').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-030",
+      "leitner_key": "p5:str_ord_cond_2",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "grammar_fix_order",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "audio_en_gb": null,
+      "allow_pre_audio": false,
+      "prompt": "Construct a Type 2 conditional sentence:",
+      "tiles": [
+        "had",
+        "If",
+        "would",
+        "I",
+        "I",
+        "wings,",
+        "fly",
+        "home."
+      ],
+      "answer": "If I had wings, I would fly home.",
+      "explanation_brief": "Imaginary present uses 'If + past simple, ... would + base verb'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-031",
+      "leitner_key": "p5:str_wr_so",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 2,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Combine into one sentence using 'so': It was cold. + I wore a jumper.",
+      "tiles": [
+        "cold,",
+        "It",
+        "jumper.",
+        "a",
+        "so",
+        "was",
+        "I",
+        "wore"
+      ],
+      "accepted_answers": [
+        "It was cold, so I wore a jumper.",
+        "It was cold so I wore a jumper."
+      ],
+      "answer": "It was cold, so I wore a jumper.",
+      "explanation_brief": "Join cause and result with ', so' (no 'because' needed).",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-032",
+      "leitner_key": "p5:str_wr_because",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Join with 'because': Mia smiled. + She won the prize.",
+      "tiles": [
+        "prize.",
+        "won",
+        "smiled",
+        "the",
+        "Mia",
+        "because",
+        "she"
+      ],
+      "accepted_answers": [
+        "Mia smiled because she won the prize.",
+        "Because she won the prize, Mia smiled."
+      ],
+      "answer": "Mia smiled because she won the prize.",
+      "explanation_brief": "Place 'because' before the reason clause ('she won the prize').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-033",
+      "leitner_key": "p5:str_wr_although",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 4,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Combine using 'Although' (never add 'but'!): The bus was slow. + We arrived on time.",
+      "tiles": [
+        "was",
+        "slow,",
+        "time.",
+        "on",
+        "Although",
+        "the",
+        "bus",
+        "we",
+        "arrived"
+      ],
+      "accepted_answers": [
+        "Although the bus was slow, we arrived on time.",
+        "We arrived on time although the bus was slow."
+      ],
+      "answer": "Although the bus was slow, we arrived on time.",
+      "explanation_brief": "Remember: 'Although' and 'but' never sit in the same English sentence.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-034",
+      "leitner_key": "p5:str_wr_passive",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Rewrite in the passive voice: Workers painted the wall.",
+      "tiles": [
+        "workers.",
+        "painted",
+        "by",
+        "The",
+        "wall",
+        "was"
+      ],
+      "accepted_answers": [
+        "The wall was painted by workers.",
+        "The wall was painted by the workers."
+      ],
+      "answer": "The wall was painted by workers.",
+      "explanation_brief": "Move the object ('The wall') to the front and use 'was + past participle + by'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-035",
+      "leitner_key": "p5:str_wr_too_to",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Join with 'too ... to': The tea is very hot. + I cannot drink it.",
+      "tiles": [
+        "hot",
+        "too",
+        "to",
+        "is",
+        "drink.",
+        "The",
+        "tea"
+      ],
+      "accepted_answers": [
+        "The tea is too hot to drink.",
+        "The tea is too hot for me to drink."
+      ],
+      "answer": "The tea is too hot to drink.",
+      "explanation_brief": "'Too + adjective + to + base verb' expresses a negative result clearly.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-036",
+      "leitner_key": "p5:str_wr_who",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Combine using 'who': I met a nurse. + She works in Sha Tin.",
+      "tiles": [
+        "in",
+        "a",
+        "works",
+        "I",
+        "Sha",
+        "Tin.",
+        "who",
+        "nurse",
+        "met"
+      ],
+      "accepted_answers": [
+        "I met a nurse who works in Sha Tin."
+      ],
+      "answer": "I met a nurse who works in Sha Tin.",
+      "explanation_brief": "Replace 'She' with the relative pronoun 'who' for people.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-037",
+      "leitner_key": "p5:str_wr_enough",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 7,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Rewrite using 'enough to': Leo is very tall. + He can reach the shelf.",
+      "tiles": [
+        "shelf.",
+        "tall",
+        "to",
+        "enough",
+        "is",
+        "Leo",
+        "reach",
+        "the"
+      ],
+      "accepted_answers": [
+        "Leo is tall enough to reach the shelf."
+      ],
+      "answer": "Leo is tall enough to reach the shelf.",
+      "explanation_brief": "Always place 'enough' AFTER the adjective ('tall enough'), never before it!",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-038",
+      "leitner_key": "p5:str_wr_unless",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Rewrite using 'Unless': If you do not hurry, you will be late.",
+      "tiles": [
+        "you",
+        "Unless",
+        "will",
+        "be",
+        "late.",
+        "hurry,",
+        "you"
+      ],
+      "accepted_answers": [
+        "Unless you hurry, you will be late.",
+        "You will be late unless you hurry."
+      ],
+      "answer": "Unless you hurry, you will be late.",
+      "explanation_brief": "'Unless' means 'if ... not', so remove 'do not' when switching to 'Unless'.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-039",
+      "leitner_key": "p5:str_wr_reported",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Change to reported speech: Tom said, \"I am hungry.\"",
+      "tiles": [
+        "Tom",
+        "was",
+        "that",
+        "said",
+        "hungry.",
+        "he"
+      ],
+      "accepted_answers": [
+        "Tom said that he was hungry.",
+        "Tom said he was hungry."
+      ],
+      "answer": "Tom said that he was hungry.",
+      "explanation_brief": "Shift pronoun ('I' → 'he') and backshift present 'am' to past 'was'.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-040",
+      "leitner_key": "p5:str_wr_so_that_adj",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 10,
+      "mechanic": "guided_sentence_write",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Join with 'so ... that': The fog was thick. + Nobody could see the pier.",
+      "tiles": [
+        "pier.",
+        "fog",
+        "that",
+        "see",
+        "the",
+        "could",
+        "so",
+        "nobody",
+        "thick",
+        "The",
+        "was"
+      ],
+      "accepted_answers": [
+        "The fog was so thick that nobody could see the pier."
+      ],
+      "answer": "The fog was so thick that nobody could see the pier.",
+      "explanation_brief": "Use 'so + adjective + that + full clause' to show a dramatic result.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-041",
+      "leitner_key": "p5:str_mat_cause_contrast",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 3,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Match each starting clause with its logical ending:",
+      "pairs": [
+        {
+          "left": "Because the lift was broken,",
+          "right": "we walked up the stairs."
+        },
+        {
+          "left": "Although it was chilly,",
+          "right": "Sam still wore shorts."
+        },
+        {
+          "left": "Unless you set an alarm,",
+          "right": "you may oversleep tomorrow."
+        },
+        {
+          "left": "After the bell rang,",
+          "right": "pupils packed their bags."
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Check the connective word first: reason ('Because'), contrast ('Although'), negative condition ('Unless'), time ('After').",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-042",
+      "leitner_key": "p5:str_mat_labels",
+      "domain": "usage",
+      "cefr": "A2",
+      "level_tier": 5,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Match each sentence part to its grammatical structure role:",
+      "pairs": [
+        {
+          "left": "The smiling girl",
+          "right": "Subject (who does the action)"
+        },
+        {
+          "left": "ate noodles",
+          "right": "Verb + Object"
+        },
+        {
+          "left": "in the canteen",
+          "right": "Place phrase"
+        },
+        {
+          "left": "before recess",
+          "right": "Time phrase"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Knowing Subject + Verb + Object + Place + Time makes rearranging sentences effortless.",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-043",
+      "leitner_key": "p5:str_mat_rel_clauses",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 6,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Match each sentence start with the right relative clause:",
+      "pairs": [
+        {
+          "left": "That is the boy",
+          "right": "who found my wallet."
+        },
+        {
+          "left": "This is the park",
+          "right": "where we fly kites."
+        },
+        {
+          "left": "I lost the ruler",
+          "right": "which my aunt gave me."
+        },
+        {
+          "left": "Meet the artist",
+          "right": "whose mural won first prize."
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Use 'who' (people), 'where' (places), 'which' (things), and 'whose' (possession).",
+      "boss_eligible": false
+    },
+    {
+      "id": "P5-S-044",
+      "leitner_key": "p5:str_mat_errors",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 8,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Match each common error with its proper English fix:",
+      "pairs": [
+        {
+          "left": "There have two cats.",
+          "right": "There are two cats."
+        },
+        {
+          "left": "I very like swimming.",
+          "right": "I really like swimming."
+        },
+        {
+          "left": "Although sick, but he came.",
+          "right": "Although sick, he came."
+        },
+        {
+          "left": "Open the TV, please.",
+          "right": "Switch on the TV, please."
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Spotting these four classic HK learner mistakes instantly improves writing accuracy.",
+      "boss_eligible": true
+    },
+    {
+      "id": "P5-S-045",
+      "leitner_key": "p5:str_mat_clause_types",
+      "domain": "usage",
+      "cefr": "B1",
+      "level_tier": 9,
+      "mechanic": "match_pairs",
+      "curriculum_tag": "I.13 Sentence Structure",
+      "prompt": "Match each sentence with its sentence-structure type:",
+      "pairs": [
+        {
+          "left": "Birds sing at dawn.",
+          "right": "Simple sentence (1 clause)"
+        },
+        {
+          "left": "Birds sing and dogs bark.",
+          "right": "Compound (joined by 'and')"
+        },
+        {
+          "left": "Because it rained, we waited.",
+          "right": "Complex (subordinate + main)"
+        },
+        {
+          "left": "While walking home alone",
+          "right": "Fragment (incomplete thought!)"
+        }
+      ],
+      "answer": "4 pairs matched",
+      "explanation_brief": "Avoid fragments in writing — every sentence needs a complete subject and finite verb.",
       "boss_eligible": true
     }
   ]

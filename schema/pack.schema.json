@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://academy-english-quest.local/schemas/pack.schema.json",
-  "title": "Academy English Quest — Offline Question Pack Schema (v2.0)",
+  "title": "Academy English Quest — Offline Question Pack Schema (v2.1)",
   "description": "Backward-compatible v2.0 contract supporting v1 legacy packs plus all 16 HK Primary 5 Usage & Reading Comprehension categories. Zero runtime LLM calls allowed.",
   "type": "object",
   "required": [
@@ -69,7 +69,7 @@
     "questions": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 500,
+      "maxItems": 800,
       "items": { "$ref": "#/$defs/question" }
     }
   },
@@ -170,7 +170,8 @@
             "form_fill_extract",
             "svg_labelling",
             "punctuation_editor",
-            "true_false_check"
+            "true_false_check",
+            "pos_tag_pick"
           ]
         },
         "curriculum_tag": {
@@ -191,7 +192,10 @@
             "II.3 Sequencing",
             "II.4 Multiple choice",
             "II.5 Matching",
-            "II.6 True/False"
+            "II.6 True/False",
+            "I.11 High-Frequency Vocab",
+            "I.12 Parts of Speech",
+            "I.13 Sentence Structure"
           ]
         },
         "passage_id": { "type": ["string", "null"] },
@@ -298,6 +302,8 @@
         },
         "statement": { "type": "string", "minLength": 4 },
         "evidence_quote": { "type": "string" },
+        "sentence_context": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "pos_clue": { "type": "string", "minLength": 2, "maxLength": 80 },
         "answer": { "type": "string", "minLength": 1 },
         "hint_eliminates": {
           "type": "array",
@@ -310,6 +316,7 @@
       },
       "allOf": [
         { "if": { "properties": { "mechanic": { "enum": ["mcq_audio_context", "reading_mcq"] } } }, "then": { "required": ["choices"] } },
+        { "if": { "properties": { "mechanic": { "const": "pos_tag_pick" } } }, "then": { "required": ["choices", "sentence_context"] } },
         { "if": { "properties": { "mechanic": { "enum": ["tile_cloze_spell", "grammar_fix_order"] } } }, "then": { "required": ["tiles"] } },
         { "if": { "properties": { "mechanic": { "const": "cloze_bank_fill" } } }, "then": { "required": ["blanks", "word_bank"] } },
         { "if": { "properties": { "mechanic": { "const": "error_correction_tap" } } }, "then": { "required": ["error_segments", "error_index", "fix_choices"] } },

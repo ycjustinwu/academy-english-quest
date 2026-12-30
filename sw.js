@@ -1,10 +1,10 @@
-/* Academy English Quest — v3.6 Multi-Hero Adventures + 310-Q Primary 5 Service Worker
- * - SHELL_CACHE (aeq-shell-v3.6): Core app shell + mechanics-v2.js + all 4 static JSON packs (Network-First online / offline fallback).
+/* Academy English Quest — v3.9 Larger Reading Fonts, P.5-6 Vocab & POS/Structure (480 Qs) Service Worker
+ * - SHELL_CACHE (aeq-shell-v3.9): Core app shell + mechanics-v2.js + all 4 static JSON packs (Network-First online / offline fallback).
  * - MEDIA_CACHE (aeq-media-v3): Bumped to deliver all 15 new Gemini v4 Magic Wand/Mythic/Spell WebPs alongside 20 white-bg v3 assets.
  *   Full HTTP 206 Range support for iOS Safari.
  */
 
-const SHELL_CACHE = "aeq-shell-v3.6";
+const SHELL_CACHE = "aeq-shell-v3.9";
 const MEDIA_CACHE = "aeq-media-v3";
 const LAZY_CACHE = "aeq-lazy-v1";
 

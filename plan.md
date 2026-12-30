@@ -1,8 +1,8 @@
 # Improvement Plan — v3.1–v4.0: Primary 5 Multi-Format Exam Engine, Bright White Gear/Pets & Anti-Spoiler Audio
 
-- **最後更新：** 2026-12-27 HKT (UTC+8)
-- **依據：** [human.md](human.md)（Johannes Playtest Session #2 反饋與 HK Primary 5 16 類題型藍圖）
-- **版本承接：** 本計劃取代已上線嘅 Phase 1.2 計劃（`d6de9cb`，舊版完整保留於 git 歷史），並直接建基於現有 `v3.0 Full Campaign`（`634af8d`）。
+- **最後更新：** 2026-12-30 HKT (UTC+8)
+- **依據：** [human.md](human.md)（Johannes Playtest Session #2 & #3 反饋、HK Primary 5–6 19 類題型藍圖）
+- **版本承接：** `v3.5`（310 題）、`v3.6`（Multi-Hero Adventures，`d272c31`）及 **`v3.7–v3.9`（Phases E–G：護眼大字＋全屏閱讀器＋80 P.5–6 高頻生字＋90 詞性／句構專訓，合共 480 題／19 類）** 已全數完成並上線。
 
 ---
 
@@ -185,10 +185,10 @@
 
 ```mermaid
 flowchart LR
-  A["v3.1 (Done)<br/>100% Mute Rearrange<br/>+ Anti-Repeat Queue"] --> B["v3.2 (Done)<br/>20 White-Bg WebPs + aeq-media-v2<br/>+ 20 Gear / 8 Pets / 16-Node Tree"]
-  B --> C["Phase B / v3.3 (Done)<br/>15 Gemini v4 WebPs (aeq-media-v3)<br/>+ Live Hero Gear Overlays<br/>+ Schema v2.0 + 16/16 Engine"]
-  C --> D["Phase C / v3.4 (Done)<br/>track_p5 310 Qs / 15 Passages<br/>+ 10 SVGs + Review Pack"]
-  D --> E["Phase D / v3.5 (Done)<br/>Approved + 390x844 E2E 16/16<br/>+ Offline Verified & Live"]
+  A["v3.1–v3.5 (Done)<br/>Mute + Anti-Repeat + 35 WebPs<br/>+ 310-Q Approved P.5 Pack"] --> B["v3.6 (Done)<br/>Multi-Hero Adventures<br/>(Up to 4 Slots)"]
+  B --> C["Phase E / v3.7 (Done)<br/>Bigger Fonts + A/A+/A++<br/>+ Full-Screen Passage Reader"]
+  C --> D["Phase F / v3.8 (Done)<br/>+80 P.5–P.6 High-Freq Vocab<br/>(20 Benchmark + 60 Advanced)"]
+  D --> E["Phase G / v3.9 (Done)<br/>pos_tag_pick + 90 POS/Structure<br/>+ 19-Cat Parent Stats (480 Qs)"]
 ```
 
 | 階段 | 目標版本 | 核心交付 | 狀態／重點 |
@@ -197,14 +197,104 @@ flowchart LR
 | **Phase A+** | `v3.2` | 同步 Drive **20 張純白底武器／寵物 (`512×512` WebP)** + `aeq-media-v2` + **3 支魔杖、Spellbook、20 件裝備、8 隻寵物（解鎖 Frost Pup）、16 節點 4 分支技能樹** | ✅ 已完成 |
 | **Phase B** | `v3.3` | 同步 **15 張 Gemini v4 魔杖／神裝／法術圖示 WebP（`aeq-media-v3`）** + **零補圖 Hero 動態裝備光環／浮空徽章疊層** + Schema v2.0、Validator/QA 升級、`mechanics-v2.js` 10 個渲染器、可摺合篇章抽屜、P.5 Focus 篩選、Parent Vault 16 類準確率 | ✅ 已完成 |
 | **Phase C** | `v3.4` | 模組化 `scripts/p5_data/` → `packs/v2-track-p5.json`（**310 題 = 190 Usage + 120 Reading、15 篇篇章、10 張白底 SVG、16/16 類別、10/10 關卡**）+ `docs/p5-review-pack.md` + 關卡難度分層抽題＋篇章連續分組 | ✅ 已完成並由 Justin Wu 簽核 `approved` |
-| **Phase D** | `v3.5` | 修正 `cloze_bank_fill` 題幹重複及紙娃娃浮空裝備徽章 CSS 覆蓋、實機 `390×844` Playwright E2E（全部 16/16 類＋8 張截圖核查）＋飛航離線測試（`aeq-shell-v3.5` / `aeq-media-v3`）＋推送至 GitHub Pages | ✅ 已完成上線，可進行 **Johannes Playtest #3** |
+| **Phase D** | `v3.5` | 修正 `cloze_bank_fill` 題幹重複及紙娃娃浮空裝備徽章 CSS 覆蓋、實機 `390×844` Playwright E2E（16/16 類＋8 張截圖核查）＋飛航離線測試＋推送至 GitHub Pages | ✅ 已完成上線 |
+| **Multi-Hero** | `v3.6` | 多角色獨立冒險存檔（`👥 Heroes (1/4)` 支援切換／開新角色／獨立重設／刪除，向下兼容 `aeq_save_v1`） | ✅ 已完成上線（`d272c31`） |
+| **Phase E** | `v3.7` | **全站字體放大＋`A / A+ / A++` 一鍵切換＋Comprehension 全螢幕閱讀器＋電腦版加寬（`560px`）** | ✅ 已完成上線 |
+| **Phase F** | `v3.8` | Schema v2.1（`maxItems: 800`）＋ **`vocab_p56.py`（+80 個 P.5–P.6 高頻進階生字，全包家長 20 基準字）** ＋ `🔤 Vocab (P5–6)` 專訓模式 | ✅ 已完成上線 |
+| **Phase G** | `v3.9` | **`pos_tag_pick` 新渲染器** ＋ **`pos_drill.py`（+45 題詞性）** ＋ **`structure_drill.py`（+45 題句子結構）** ＋ `🧱 Structure & POS` 弱項專訓模式 ＋ Parent **19 類**準確率 ＋ 重建 `docs/p5-review-pack.md` ＋ `390×844` / `1280×800` E2E ＋ SW `aeq-shell-v3.9` 離線驗證（總題數升至 **480 題**） | ✅ 已完成上線 |
 
 ---
 
-## 已拍板決定（Confirmed Decisions — 2026-12-27）
+## Playtest #3 升級藍圖（`v3.7–v3.9` · Phases E–G）
 
-1. **重組句子全程完全禁音：** 提交前與提交後皆禁止英文發音；擴展至全部 P.5 非聽力題型（`310/310` 靜音，實機 16/16 雙向確認）。
-2. **35 張 Gemini Nano Banana 新圖全部同步上線：** 20 張 v3 白底裝備／寵物＋15 張 v4 魔杖／神裝／法術圖示 WebP（`MEDIA_CACHE = aeq-media-v3`、`SHELL_CACHE = aeq-shell-v3.5`）。
-3. **Hero 上裝即時外觀變化（零額外角色大圖）：** CSS/DOM 疊層實作（`gear-aura-fire/ice/arcane/mythic`、浮空武器與副手徽章、頭飾冠冕徽章、換裝閃光），已修正紙娃娃圖片尺寸 scoping 並截圖確認。
-4. **`v2-track-p5.json` 已簽核 `approved`（Justin Wu）並部署至 GitHub Pages：** 舊手機開 app 後請喺 Parent Vault 撳 **Force App Update**（或聯網下拉重整一次）即刻載入 `v3.5`。
+**依據：** [human.md](human.md) Playtest Session #3（2026-12-30）— 解決字體太細（尤其 Comprehension passage）、新增 P.5/P.6 高頻實用生字，以及強化 **Parts of Speech（詞性）** 與 **Sentence Structure（句子結構）** 兩大弱項。
+
+---
+
+### Workstream 5（Phase E · `v3.7` — P0）：全站字體放大與 Comprehension 舒適閱讀系統
+
+#### 1. 實測前後字體對照表（`styles.css`）
+
+| UI 元件／CSS Selector | 現時數值 | `v3.7` 預設目標 (`1.0×`) | 開啟 `A++` (`1.24×`) 效果 |
+|----------------------|----------|--------------------------|--------------------------|
+| `.passage-paper-body` | `13.5px / lh 1.58` | **`16.5px / lh 1.72`** | **`~20.5px`** |
+| `.passage-paper` (`max-height`) | `205px` | **`310px`**（加全屏彈窗無限高） | 全螢幕白紙舒適閱讀 |
+| `.passage-paper-head strong` | `13px` | **`15.5px`** | `~19px` |
+| `.passage-meta-line` | `11px` | **`13px`** | `~16px` |
+| `.q-prompt` | `16px` | **`17.5px`** | `~21.5px` |
+| `.choice-btn` | `16px` | **`16.5px`** | `~20.5px` |
+| `.rune-tile` | `15px` | **`16px`** | `~19.8px` |
+| `.v2-cloze-box` | `14.5px` | **`16.5px`** | `~20.5px` |
+| `.cloze-blank-slot` | `13px` | **`15px`** | `~18.5px` |
+| `.err-token` | `14px` | **`16px`** | `~19.8px` |
+| `.seq-card` | `13px` | **`15px`** | `~18.5px` |
+| `.match-card` | `12px` | **`14px`** | `~17.3px` |
+| `.form-card-title` | `13px` | **`15px`** | `~18.5px` |
+| `.form-card-line` / `.form-lbl` | `12px` | **`14px`** | `~17.3px` |
+| `.label-clues-box` | `11.5px` | **`13.5px`** | `~16.7px` |
+| `.punct-word` / `.tf-statement-box` | `15px` | **`16.5px`** | `~20.5px` |
+| `.feedback-expl` / `.feedback-answer` | `13px` | **`15px`** | `~18.5px` |
+
+#### 2. 三大護眼互動功能（`index.html`, `styles.css`, `app.js`）
+1. **一鍵字體級數切換（`A` `1.0×` / `A+` `1.12×` / `A++` `1.24×`）：** 置於戰鬥頂列與篇章抽屜標題列，透過 CSS 變數 `--font-scale` 縮放上述題目／篇章／選項／解釋，並持久化至 `localStorage["aeq_font_scale"]`。
+2. **Comprehension 全螢幕閱讀彈窗（`#modal-passage-reader` ＋ `🔍 Full Screen` 掣）：** 篇章抽屜右上角新增全屏掣，點擊即彈出 **米白紙張全屏閱讀視圖**（無戰鬥舞台擠壓），附設 `A- / A+` 調整掣同大號 `Back to Question` 按鈕。
+3. **電腦網站閱讀加寬（`@media (min-width: 720px)`）：** `.app-shell` 由 `480px` 擴至 **`560px`**，提升桌面閱讀寬度，同時確保手機 `390×844` 零水平爆版。
+- **快取升版：** `sw.js` `SHELL_CACHE` 升至 **`aeq-shell-v3.7`**（圖片不變，維持 `aeq-media-v3`）。
+
+---
+
+### Workstream 6（Phase F · `v3.8` — P1）：Primary 5–6 高頻進階生字庫（+80 題）
+
+- **難度與範圍：** 對齊香港小學 **P.5–P.6（Band 1 延伸，CEFR B1）**，**100% 涵蓋家長提供嘅 20 個 P.4 基準字**（其中 9 個原本於 `v2-track-p5.json` 缺席），並向上拓展 **60 個 P.5–P.6 高頻進階字（合共 80 核心字）**。
+- **完整 80 字四大主題清單（供家長審閱增刪）：**
+  1. **學習習慣與新年計劃（家長 20 基準字全包）：** `improve`, `strive`, `punctual`, `immediately`, `practise`, `result`, `alarm`, `impressive`, `continue`, `consider`, `support`, `responsible`, `development`, `revision`, `however`, `snore`, `exercise`, `resolution`, `attention`, `regular`
+  2. **品格、毅力與團隊合作（20 字）：** `diligent`, `cautious`, `generous`, `reliable`, `confident`, `patient`, `cooperate`, `encourage`, `persuade`, `apologise`, `appreciate`, `hesitate`, `determine`, `achieve`, `effort`, `attitude`, `courage`, `honesty`, `respect`, `leadership`
+  3. **社區、科學與環保（20 字）：** `environment`, `pollute`, `conserve`, `recycle`, `protect`, `resource`, `energy`, `discover`, `experiment`, `invent`, `observe`, `investigate`, `solution`, `consequence`, `equipment`, `community`, `volunteer`, `citizen`, `charity`, `tradition`
+  4. **時間連接與精準描述（20 字）：** `gradually`, `occasionally`, `frequently`, `eventually`, `fortunately`, `obviously`, `therefore`, `moreover`, `nevertheless`, `meanwhile`, `enormous`, `essential`, `familiar`, `curious`, `anxious`, `grateful`, `exhausted`, `fascinating`, `convenient`, `permanent`
+- **題型與模組設計（`scripts/p5_data/vocab_p56.py`）：**
+  - 共 **80 題**（`curriculum_tag: "I.11 High-Frequency Vocab"`，橫跨 Tier 1–10，每字 1 題核心考點）。
+  - 混合 **語境選詞（`reading_mcq`）**、**語境填空（`cloze_bank_fill`）** 與 **同義詞／常用搭配配對（`match_pairs`）**（例：`make a resolution`、`strive for excellence`、`pay attention`、`practise` 動詞 vs `practice` 名詞、`take responsibility`）。
+  - 每題保留 `target_word` 及精煉「詞性＋用法／搭配」解釋，嚴守 `en-GB` 英式拼字及反劇透靜音規則。
+
+---
+
+### Workstream 7（Phase G · `v3.9` — P1）：Johannes 弱項專攻 — Parts of Speech（詞性）＋ Sentence Structure（句子結構）（+90 題）
+
+#### 1. Schema v2.1 向下兼容擴充與新渲染器
+- **`schema/pack.schema.json`、`scripts/validate_pack.py`：**
+  - `questions.maxItems` 由 `500` 升至 **`800`**（`v2-track-p5.json` 由 `310` 題升至 **`480 題`**）。
+  - `curriculum_tag` 由 16 類擴充至 **19 類**（向下兼容舊存檔及舊題包）：
+    - **`I.11 High-Frequency Vocab`**（+80 題）
+    - **`I.12 Parts of Speech`**（+45 題）
+    - **`I.13 Sentence Structure`**（+45 題）
+  - 新增渲染器枚舉 **`pos_tag_pick`**（支援可選 `highlight_word` 欄位標記句子目標詞或詞性提示槽）。
+- **`mechanics-v2.js` — `pos_tag_pick`（詞性與詞族實驗室）：**
+  - 大字句框以金色／青色高亮標籤呈現目標詞（如 `Johannes always works [regularly].`）或詞性空槽（如 `[Need: NOUN]`）。
+  - 下方 4 個大字選擇掣（詞性 `Noun / Verb / Adjective / Adverb` 或同族字形 `impress / impressive / impressively / impression`），支援 `50/50 Prism` 刪 2 錯項。
+  - 答後顯示一行詞性口訣（例：「`regular` 係形容詞，後面要接名詞 `revision`；`regularly` 係副詞，修飾動詞 `practise`。」）。
+
+#### 2. 兩大弱項實戰模組（共 +90 題，均勻覆蓋 Tier 1–10）
+1. **`scripts/p5_data/pos_drill.py`（+45 題 `I.12 Parts of Speech`）：**
+   - **15 題句中辨識詞性（`pos_tag_pick`）：** 專練「一詞多性」（如 `support` [n./v.]、`exercise` [n./v.]、`result` [n./v.]、`alarm` [n./v.]）及形容詞／副詞／連詞辨析。
+   - **20 題詞族字形填空（`pos_tag_pick` / `cloze_bank_fill`）：** `develop → development`、`revise → revision`、`resolve → resolution`、`attend → attention`、`impress → impressive`、`responsible → responsibility`、`punctual → punctually`、`immediate → immediately`、`regular → regularly`、`practise (v.) vs practice (n.)`、`succeed / success / successful`、`careful / carefully / careless` 等。
+   - **10 題詞性錯用改錯（`error_correction_tap`）：** 例 `"She answered immediate."` → `immediately`、`"He is a responsibility prefect."` → `responsible`。
+2. **`scripts/p5_data/structure_drill.py`（+45 題 `I.13 Sentence Structure`）：**
+   - **15 題中式英語語序＆缺動詞改錯（`error_correction_tap`）：** 針對缺 `be` 動詞（`"Johannes very punctual."`）、雙連詞（`"Although ... but"` / `"Because ... so"`）、`"very like"` 錯用及時間地點倒置。
+   - **15 題 SVOPT 複雜句重組（`grammar_fix_order`，100% 靜音）：** 主謂賓＋地點＋時間順序、從屬子句、`so ... that`、`not only ... but also`、間接問句（`"Could you tell me where the library is?"`）。
+   - **15 題句子結構合併與改寫（`guided_sentence_write` + `match_pairs`）：** 辨別 `Fragment` 殘缺句 vs `Complete Sentence`、主句＋從句配對、合併兩句短句成 P.5/P.6 高分複句。
+
+#### 3. UI、篩選模式與家長審批
+- **主頁 P.5 Focus 篩選條（`index.html`, `app.js`）：** 由 3 個擴充為 **5 個大字膠囊**（2 行清晰排列）：`🎯 Mix` / `📝 Usage` / `📖 Reading` / **`🔤 Vocab (P5–6)`** / **`🧱 Structure & POS`**，讓 Johannes 一按即可專攻弱項！
+- **Parent Vault 升級：** 準確率總表由 16 類升級至 **19 類**（`I.11` / `I.12` / `I.13` 獨立追蹤）。
+- **品質與簽核：** 重跑 `scripts/validate_pack.py`、`scripts/qa_packs.py --check-audio` 及更新 `docs/p5-review-pack.md`，並經 Playwright `390×844` + `1280×800` 截圖驗證字體與閱讀器無爆版，經家長簽核後轉為 `approved`。
+
+---
+
+## 已拍板決定（Confirmed Decisions — 2026-12-27 至 2026-12-30）
+
+1. **重組句子與非聽力題全程禁音：** 提交前與提交後皆禁止英文發音（`310/310` 靜音；後續新增 170 題亦維持嚴格靜音）。
+2. **35 張 Gemini Nano Banana 新圖已全部上線：** 20 張 v3 白底裝備／寵物＋15 張 v4 魔杖／神裝／法術 WebP（`MEDIA_CACHE = aeq-media-v3`）。
+3. **Hero 上裝即時外觀變化（零額外角色大圖）與 `v3.6` Multi-Hero Adventures 已上線（`d272c31`）：** 支援最多 4 個獨立冒險存檔位。
+4. **`v2-track-p5.json`（310 題）已簽核 `approved`（Justin Wu）。**
+5. **Playtest #3 計劃待確認：** 請家長檢視上面 `v3.7–v3.9`（字體放大＋全螢幕閱讀器＋80 字 P.5–P.6 高頻字表＋90 題詞性與句子結構弱項專訓），確認後即可優先落地 **Phase E (`v3.7`)** 或連續完成 **Phases E→G**。
 

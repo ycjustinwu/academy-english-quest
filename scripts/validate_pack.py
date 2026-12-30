@@ -23,6 +23,7 @@ ALL_MECHANICS = {
     "svg_labelling",
     "punctuation_editor",
     "true_false_check",
+    "pos_tag_pick",
 }
 
 CURRICULUM_TAGS = {
@@ -42,6 +43,9 @@ CURRICULUM_TAGS = {
     "II.4 Multiple choice",
     "II.5 Matching",
     "II.6 True/False",
+    "I.11 High-Frequency Vocab",
+    "I.12 Parts of Speech",
+    "I.13 Sentence Structure",
 }
 
 PASSAGE_TYPES = {"diary", "notice", "story", "email", "leaflet", "article", "dialogue", "news", "blog", "poster"}
@@ -136,8 +140,8 @@ def validate_pack(pack_path, check_audio=True):
             errors.append(f"{ptag}: body must be non-empty list of strings")
 
     questions = pack.get("questions", [])
-    if not isinstance(questions, list) or not (1 <= len(questions) <= 500):
-        errors.append("questions must be an array of 1..500 items")
+    if not isinstance(questions, list) or not (1 <= len(questions) <= 800):
+        errors.append("questions must be an array of 1..800 items")
 
     q_req = {
         "id", "leitner_key", "domain", "cefr", "level_tier",
@@ -148,7 +152,7 @@ def validate_pack(pack_path, check_audio=True):
         "choices", "tiles", "blanks", "word_bank", "error_segments", "error_index",
         "fix_choices", "sequence_items", "accepted_answers", "pairs", "form_card",
         "form_fields", "svg_diagram", "label_clues", "label_pins", "punctuation_tokens",
-        "punctuation_slots", "statement", "evidence_quote", "hint_eliminates", "boss_eligible"
+        "punctuation_slots", "statement", "evidence_quote", "sentence_context", "pos_clue", "hint_eliminates", "boss_eligible"
     }
     seen_ids = set()
     seen_keys = set()
@@ -219,7 +223,7 @@ def validate_pack(pack_path, check_audio=True):
                     errors.append(f"{tag}: missing or tiny audio file '{audio}'")
 
         ans = q.get("answer", "")
-        if mech in {"mcq_audio_context", "reading_mcq"}:
+        if mech in {"mcq_audio_context", "reading_mcq", "pos_tag_pick"}:
             choices = q.get("choices")
             if not isinstance(choices, list) or len(choices) != 4 or len(set(choices)) != 4:
                 errors.append(f"{tag}: mcq requires 4 unique choices")
@@ -231,6 +235,10 @@ def validate_pack(pack_path, check_audio=True):
                     errors.append(f"{tag}: hint_eliminates must have 2 distinct strings")
                 elif choices and (any(x not in choices for x in he) or ans in he):
                     errors.append(f"{tag}: hint_eliminates must be 2 non-answer choices")
+            if mech == "pos_tag_pick":
+                sc = q.get("sentence_context", "")
+                if not isinstance(sc, str) or not (4 <= len(sc) <= 400):
+                    errors.append(f"{tag}: pos_tag_pick requires sentence_context (4..400 chars)")
         elif mech in {"tile_cloze_spell", "grammar_fix_order"}:
             tiles = q.get("tiles")
             if not isinstance(tiles, list) or not (3 <= len(tiles) <= 14):
